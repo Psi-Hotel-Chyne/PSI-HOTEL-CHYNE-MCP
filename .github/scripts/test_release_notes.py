@@ -33,6 +33,31 @@ class RegistryCheck(unittest.TestCase):
                     self.assertRaisesRegex(SystemExit, "MCP Registry"):
                 runpy.run_path(str(SCRIPT))
 
+    def test_missing_empty_or_duplicate_notes_block_release(self):
+        heading = f"## {VERSION} (2026-01-01)\n"
+        original = Path.read_text
+        for notes in (None, "# No release", heading, (heading + "body\n") * 2):
+            def read(path, *args, **kwargs):
+                if path == Path("CHANGELOG.md"):
+                    if notes is None:
+                        raise FileNotFoundError("CHANGELOG.md")
+                    return notes
+                return original(path, *args, **kwargs)
+
+            with self.subTest(notes=notes), patch.object(Path, "read_text", read), \
+                    patch("urllib.request.urlopen") as fetch, \
+                    patch.object(sys, "argv", [str(SCRIPT), "v" + VERSION]), \
+                    self.assertRaisesRegex((FileNotFoundError, SystemExit), "CHANGELOG.md"):
+                runpy.run_path(str(SCRIPT))
+            fetch.assert_not_called()
+
+    def test_registry_outage_or_invalid_json_blocks_release(self):
+        for reply in (TimeoutError("timeout"), io.BytesIO(b"{")):
+            with self.subTest(reply=reply), patch("urllib.request.urlopen", side_effect=[reply]), \
+                    patch.object(sys, "argv", [str(SCRIPT), "v" + VERSION]), \
+                    self.assertRaisesRegex(SystemExit, "Cannot verify MCP Registry"):
+                runpy.run_path(str(SCRIPT))
+
 
 if __name__ == "__main__":
     unittest.main()

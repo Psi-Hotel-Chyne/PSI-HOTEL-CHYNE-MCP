@@ -250,3 +250,137 @@ test("the prefill tool forwards stay fields and keeps unknown dog fields and con
     await server.close();
   }
 });
+
+// Checks at the client boundary, with no network or disk writes by the example.
+async function session(t, upstream = createFakeUpstream()) {
+  const { client, server } = await connectThroughMemory(upstream);
+  t.after(async () => { await client.close(); await server.close(); });
+  return { client, upstream };
+}
+
+const dog = { name: "Rex", breed: "mix", size: "small", bite: "no" };
+const form = { from: "2027-02-14", variant: "classic", dogCount: 1, dogs: [dog] };
+
+test("Unicode contact data stays out of form links", async (t) => {
+  const { client, upstream } = await session(t);
+  for (const value of ["owner＠example.com", "１２３４５６", "¹²³⁴⁵⁶", "١٢٣-٤٥٦", "1a2b3c4d5e6"]) {
+    for (const fields of [{ promoCode: value }, { dogs: [{ ...dog, breed: value }] }]) {
+      const result = await client.callTool({ name: "prepare_inquiry_form", arguments: { ...form, ...fields } });
+      assert.equal(result.isError, true);
+      assert.ok(!JSON.stringify(result).includes(value));
+    }
+  }
+  assert.deepEqual(upstream.calls, []);
+  const args = { ...form, promoCode: "ＳＡＶＥ12345" };
+  await client.callTool({ name: "prepare_inquiry_form", arguments: args });
+  assert.deepEqual(upstream.calls, [{ name: "prepare_inquiry_form", arguments: args }]);
+});
+
+test("contact in a second dog's name blocks the whole form", async (t) => {
+  const { client, upstream } = await session(t);
+  const args = { ...form, dogCount: 2, dogs: [dog, { ...dog, name: INQUIRY_FIELDS.email }] };
+  const result = await client.callTool({ name: "prepare_inquiry_form", arguments: args });
+  assert.equal(result.isError, true);
+  assert.ok(!JSON.stringify(result).includes(INQUIRY_FIELDS.email));
+  assert.deepEqual(upstream.calls, []);
+});
+
+test("only boolean true confirms a simulated inquiry", async (t) => {
+  const { client, upstream } = await session(t);
+  for (const confirmedByUser of ["true", 1, false, null]) {
+    const result = await client.callTool({ name: "send_inquiry", arguments: { ...INQUIRY_FIELDS, confirmedByUser } });
+    assert.equal(result.isError, true);
+    assert.match(result.content[0].text, /approve the inquiry first/);
+  }
+  assert.deepEqual(upstream.calls, []);
+});
+
+test("repeated simulations remain independent and never reach the hotel", async (t) => {
+  const { client, upstream } = await session(t);
+  for (let i = 0; i < 2; i++) {
+    const result = await client.callTool({ name: "send_inquiry", arguments: { ...INQUIRY_FIELDS, confirmedByUser: true } });
+    assert.equal(result.structuredContent.inquiryNumber, null);
+    assert.equal(result.structuredContent.repeated, false);
+    assert.match(result.content[0].text, /simulation/);
+  }
+  assert.deepEqual(upstream.calls, []);
+});
+
+test("upstream exception details never appear in a tool reply", async (t) => {
+  const { client } = await session(t, { async callTool() { throw new Error(INQUIRY_FIELDS.email); } });
+  const result = await client.callTool({ name: "get_hotel_info", arguments: {} });
+  assert.deepEqual(result, { isError: true, content: [
+    { type: "text", text: "The hotel server did not answer. Please try again later." },
+  ] });
+});
+
+test("prototype-related keys never pass through to the hotel", async (t) => {
+  const { client, upstream } = await session(t);
+  for (const key of ["constructor", "__proto__"]) {
+    const args = { ...form, dogs: [{ ...dog, [key]: INQUIRY_FIELDS.email }] };
+    const result = await client.callTool({ name: "prepare_inquiry_form", arguments: args });
+    assert.equal(result.isError, true);
+  }
+  const rejected = await client.callTool({ name: "get_hotel_info", arguments: { constructor: "unexpected" } });
+  assert.equal(rejected.isError, true);
+  assert.deepEqual(upstream.calls, []);
+  // The SDK can strip this outer key before the handler receives it.
+  const result = await client.callTool({ name: "get_hotel_info", arguments: { ["__proto__"]: INQUIRY_FIELDS.email } });
+  if (result.isError) assert.deepEqual(upstream.calls, []);
+  else assert.deepEqual(upstream.calls, [{ name: "get_hotel_info", arguments: {} }]);
+  assert.ok(!JSON.stringify(result).includes(INQUIRY_FIELDS.email));
+});
+
+test("listing tools reports a fixed internal error and recovers", async (t) => {
+  const fake = createFakeUpstream();
+  const { client } = await session(t, {
+    async listTools() {
+      if (this.failed) return fake.listTools();
+      this.failed = true;
+      throw new Error("private diagnostic");
+    },
+  });
+  await assert.rejects(client.listTools(), (error) => {
+    assert.equal(error.code, -32603);
+    assert.match(error.message, /hotel server did not answer/);
+    assert.doesNotMatch(error.message, /private diagnostic/);
+    return true;
+  });
+  assert.equal((await client.listTools()).tools.length, 5);
+});
+
+test("a failed read is not retried and a later read succeeds", async (t) => {
+  let attempts = 0;
+  const { client } = await session(t, {
+    async callTool() {
+      if (++attempts === 1) throw new Error("unavailable");
+      return { content: [{ type: "text", text: "back online" }] };
+    },
+  });
+  const request = { name: "get_hotel_info", arguments: {} };
+  assert.equal((await client.callTool(request)).isError, true);
+  assert.equal(attempts, 1);
+  assert.equal((await client.callTool(request)).content[0].text, "back online");
+  assert.equal(attempts, 2);
+});
+
+test("two clients receive the right replies in reverse completion order", { timeout: 5000 }, async (t) => {
+  let release, ready;
+  const waiting = new Promise((resolve) => { ready = resolve; });
+  const slow = new Promise((resolve) => { release = resolve; });
+  const shared = {
+    async callTool({ arguments: args }) {
+      if (args.dogs === 1) { ready(); await slow; }
+      return { content: [{ type: "text", text: String(args.dogs) }] };
+    },
+  };
+  const a = await session(t, shared);
+  const b = await session(t, shared);
+  const request = (client, dogs) => client.callTool({ name: "check_availability", arguments: { dogs } });
+  const first = request(a.client, 1);
+  await waiting;
+  try {
+    assert.equal((await request(b.client, 2)).content[0].text, "2");
+  } finally { release(); }
+  assert.equal((await first).content[0].text, "1");
+});

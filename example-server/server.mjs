@@ -47,8 +47,12 @@ const availability = {
 };
 // Free text in a link is visible to anyone who has the URL. Reject obvious
 // e-mail addresses and phone numbers locally, even in a dog's details.
-const linkText = (limit) => (value) => typeof value === "string" && value.length <= limit &&
-  !value.includes("@") && !/(?:\d[ .()-]*){6}/.test(value);
+const linkText = (limit) => (value) => {
+  if (typeof value !== "string" || value.length > limit) return false;
+  // Match the hotel's rule without changing the text of accepted fields.
+  const folded = value.normalize("NFKC");
+  return !folded.includes("@") && (folded.match(/\p{Nd}/gu)?.length ?? 0) < 6;
+};
 const hour = (value) => value === "" || (typeof value === "string" && /^(?:0[89]|1\d|20):00$/.test(value));
 const dogFields = {
   name: linkText(60),
