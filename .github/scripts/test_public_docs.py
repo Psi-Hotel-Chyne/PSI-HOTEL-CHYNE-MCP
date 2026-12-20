@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 LANGUAGES = ('en', 'cs', 'sk', 'pl', 'de', 'uk')
+FRONT_PAGE = 'docs/README.md'
 READMES = tuple(f"docs/{language}/README.md" for language in LANGUAGES)
 CONNECTIONS = tuple(f"docs/{language}/connection.md" for language in LANGUAGES)
 READS = {"get_hotel_info", "check_availability", "get_price_quote", "prepare_inquiry_form"}
@@ -55,7 +56,7 @@ class PublicDocs(unittest.TestCase):
                                     for dog in form[0]["dogs"]))
 
     def test_tool_permissions(self):
-        for file, yes, no in zip((*READMES, "README.md"), ("Yes", "Ano", "Áno", "Tak", "Ja", "Так", "Yes"), ("No", "Ne", "Nie", "Nie", "Nein", "Ні", "No")):
+        for file, yes, no in zip((*READMES, FRONT_PAGE), ("Yes", "Ano", "Áno", "Tak", "Ja", "Так", "Yes"), ("No", "Ne", "Nie", "Nie", "Nein", "Ні", "No")):
             with self.subTest(file=file):
                 rows = re.findall(r"^\| `(\w+)` \| [^|\n]+ \| (\w+) \|", (ROOT / file).read_text(encoding="utf-8"), re.M)
                 self.assertCountEqual(rows, [(tool, yes) for tool in READS] + [("send_inquiry", no)])
@@ -77,7 +78,7 @@ class PublicDocs(unittest.TestCase):
              "https://incidents.betterstack.com/?utm_source=status_badge"),
             (f"{PULSE}/seal/{SERVER}.svg", f"{PULSE}/api/seal/{SERVER}"),
         ]
-        for file in (*READMES, 'README.md'):
+        for file in (*READMES, FRONT_PAGE):
             with self.subTest(file=file):
                 links = re.findall(r"\[!\[[^\]]*\]\(([^)]+)\)\]\(([^)]+)\)", (ROOT / file).read_text(encoding="utf-8"))
                 for pair in fixed:
@@ -122,6 +123,8 @@ class PublicDocs(unittest.TestCase):
                 self.assertEqual(versions(f"docs/{language}/release-changelog.md"), versions("docs/en/release-changelog.md"))
 
     def test_language_navigation_and_scope(self):
+        for path in ("README.md", ".github/README.md"):
+            self.assertFalse((ROOT / path).exists(), f"{path} takes precedence over {FRONT_PAGE}")
         names = ("English", "Česky", "Slovenčina", "Polski", "Deutsch", "Українська")
         files = ("README.md", "connection.md", "agent-guide.md", "tools.md",
                  "server-changelog.md", "release-changelog.md", "security.md")
