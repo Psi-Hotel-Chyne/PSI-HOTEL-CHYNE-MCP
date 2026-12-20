@@ -1,6 +1,6 @@
 {
   "name": "psi-hotel-chyne-mcp-example",
-  "version": "1.3.1",
+  "version": "2.13.2",
   "private": true,
   "description": "Example MCP server over stdio: reads live rooms, prices and availability of the dog hotel, only simulates an inquiry.",
   "type": "module",

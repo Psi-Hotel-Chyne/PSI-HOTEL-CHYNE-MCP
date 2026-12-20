@@ -3,6 +3,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.request import urlopen
 
 package = Path("example-server")
 version = json.loads((package / "package.json").read_text())["version"]
@@ -25,4 +26,15 @@ matches = [s.partition("\n")[2].strip() for s in sections[1:]
            if s.split(maxsplit=1)[:1] == [version]]
 if len(matches) != 1 or not matches[0]:
     sys.exit(f"Expected one non-empty CHANGELOG.md section for {version}")
+# Only a tagged release needs a live registry check. Ordinary CI stays offline.
+if len(sys.argv) > 1:
+    registry = ("https://registry.modelcontextprotocol.io/v0.1/servers/"
+                "cz.psihotelchyne%2Fdog-hotel/versions/latest")
+    try:
+        with urlopen(registry, timeout=15) as response:
+            server = json.loads(response.read(1_000_000))["server"]
+        if server["name"] != "cz.psihotelchyne/dog-hotel" or server["version"] != version:
+            sys.exit(f"MCP Registry entry does not match cz.psihotelchyne/dog-hotel {version}")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        sys.exit(f"Cannot verify MCP Registry entry: {error}")
 print(matches[0])

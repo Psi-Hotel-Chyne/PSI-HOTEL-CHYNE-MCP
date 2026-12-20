@@ -8,6 +8,7 @@
 // simulated. Two safety rules hold the whole file: the inquiry never leaves the
 // computer, and a read-only call with a parameter its tool does not know is refused.
 
+import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
@@ -21,6 +22,7 @@ import {
   McpError,
 } from "@modelcontextprotocol/sdk/types.js";
 
+const { version } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 const HOTEL_URL = "https://psihotelchyne.cz/mcp";
 // An assistant may add personal data the tool never asked for; it must not leave the computer.
 function isDate(value) {
@@ -102,7 +104,7 @@ function unknownParameter(key) {
 // so the test can pass a fake instead of a live connection.
 export function createExampleServer(upstream) {
   const server = new Server(
-    { name: "psi-hotel-chyne-example", version: "1.3.1" },
+    { name: "psi-hotel-chyne-example", version },
     {
       capabilities: { tools: {} },
       instructions:
@@ -187,7 +189,7 @@ function markSimulation(tool) {
 }
 
 async function startStdioServer() {
-  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.3.1" });
+  const client = new Client({ name: "psi-hotel-chyne-example", version });
   try {
     await client.connect(new StreamableHTTPClientTransport(new URL(HOTEL_URL)));
   } catch {

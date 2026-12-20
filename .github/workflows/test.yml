@@ -21,6 +21,8 @@ jobs:
           persist-credentials: false
       - name: Check documentation and community templates
         run: python3 .github/scripts/check_docs.py
+      - name: Test release checks with offline registry fixtures
+        run: python3 .github/scripts/test_release_notes.py
       - name: Verify release metadata without publishing
         run: python3 .github/scripts/release_notes.py
 

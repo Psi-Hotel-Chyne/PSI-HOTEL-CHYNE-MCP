@@ -32,6 +32,12 @@ The example reads live hotel data but must always simulate `send_inquiry`. Never
 
 By submitting a change, you confirm that you have the right to license it and do so under [AGPL-3.0-only](LICENSE) with the terms in [NOTICE.md](NOTICE.md).
 
+### Publishing a version
+
+Use the exact version in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Update the example package, both root version fields in its lockfile and the release notes in `CHANGELOG.md` together. Keep the live changelog for changes visible to MCP clients. Documentation-only fixes can go to `main` between releases.
+
+Run `python3 .github/scripts/release_notes.py vX.Y.Z` with the published number before tagging. Push `main` first. After Tests passes, push the matching tag separately. The Release workflow checks the registry again. If the registry is unavailable, retry the workflow once it recovers. Never reuse an existing tag. Verify the GitHub release and update both Wiki languages.
+
 ## Česky
 
 Pište česky nebo anglicky. Řiďte se prosím [kodexem chování](CODE_OF_CONDUCT.md#česky).
@@ -61,3 +67,9 @@ npm test
 Ukázkový server čte aktuální údaje hotelu, ale odeslání přes `send_inquiry` musí vždy jen simulovat. Na živém serveru tento nástroj nikdy netestujte. Odesílá skutečnou poptávku.
 
 Odesláním změny potvrzujete, že ji smíte poskytnout pod licencí [AGPL-3.0-only](LICENSE) a že ji pod touto licencí poskytujete za podmínek v [NOTICE.md](NOTICE.md#česky).
+
+### Vydání verze
+
+Použijte přesné číslo z [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Společně aktualizujte verzi ukázkového balíčku, obě verze kořenového balíčku v `package-lock.json` a poznámky v `CHANGELOG.md`. Do přehledu změn živého serveru patří změny viditelné pro klienty MCP. Opravy dokumentace mohou na `main` i mezi vydáními.
+
+Před vytvořením tagu spusťte `python3 .github/scripts/release_notes.py vX.Y.Z` s publikovaným číslem. Nejprve odešlete `main`. Po úspěchu Tests odešlete odpovídající tag samostatně. Release znovu ověří registr. Pokud je nedostupný, po obnovení služby spusťte workflow znovu. Existující tag nikdy nepřepisujte. Ověřte vydání na GitHubu a aktualizujte obě jazykové verze Wiki.

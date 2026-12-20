@@ -158,6 +158,7 @@ Postup rozhovoru najdete v [průvodci pro agenty AI](docs/agent-guide.cs.md).
 
 - [Průvodce pro agenty AI](docs/agent-guide.cs.md)
 - [Parametry nástrojů a jejich odpovědi](docs/tools.md)
+- [Vydání na GitHubu a ukázkový server](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/releases/latest). Od verze 2.13.2 používají vydání na GitHubu číslo z MCP Registry.
 - [Změny živého serveru podle verzí (anglicky)](docs/server-changelog.md)
 - [OpenAPI dokument stejných služeb jako REST API](https://psihotelchyne.cz/api/ai/openapi.json)
 - [Tato dokumentace ve wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/wiki)

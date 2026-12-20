@@ -30,6 +30,7 @@ Poptávka obsahuje osobní údaje. Jak s nimi hotel nakládá, najdete v [zásad
 
 - [Průvodce pro agenty AI](./agent-guide.cs.md)
 - [Parametry nástrojů a jejich odpovědi (anglicky)](./tools.md)
+- [Vydání na GitHubu a ukázkový server](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/releases/latest). Od verze 2.13.2 používají vydání na GitHubu číslo z MCP Registry.
 - [Změny živého serveru podle verzí (anglicky)](./server-changelog.md)
 - [České README](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/README.cs.md), [ukázkový server](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/tree/main/example-server) a [licence](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/LICENSE) na GitHubu
 - [English](./index.md)

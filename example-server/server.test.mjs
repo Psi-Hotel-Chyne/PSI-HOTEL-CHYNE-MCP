@@ -5,6 +5,7 @@
 // Tests for the example server. They never touch the network: the hotel server is
 // replaced by a fake upstream that records every callTool.
 
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -77,6 +78,8 @@ test("read-only tools are forwarded, the unknown tool is not", async () => {
   const upstream = createFakeUpstream();
   const { client, server } = await connectThroughMemory(upstream);
   try {
+    const manifest = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
+    assert.equal(client.getServerVersion().version, manifest.version);
     const { tools } = await client.listTools();
     assert.deepEqual(tools.map((tool) => tool.name).sort(), [...KNOWN_NAMES].sort());
 

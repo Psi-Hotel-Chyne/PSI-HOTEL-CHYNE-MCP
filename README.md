@@ -159,6 +159,7 @@ For a step-by-step conversation, see the [guide for AI agents](docs/agent-guide.
 
 - [Guide for AI agents](docs/agent-guide.md)
 - [Tool parameters and responses](docs/tools.md)
+- [GitHub release and example server](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/releases/latest). Starting with 2.13.2, GitHub releases use the MCP Registry version.
 - [Changes of the live server by version](docs/server-changelog.md)
 - [OpenAPI document of the same services as a REST API](https://psihotelchyne.cz/api/ai/openapi.json)
 - [This documentation in the wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/wiki)

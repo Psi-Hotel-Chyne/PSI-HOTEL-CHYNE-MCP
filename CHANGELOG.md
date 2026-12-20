@@ -1,6 +1,14 @@
 # Changelog
 
-Versions follow [Semantic Versioning](https://semver.org/). The version belongs to the example server and the documentation in this repository, not to the hotel's live server. Changes of the live server are in [docs/server-changelog.md](docs/server-changelog.md).
+Starting with 2.13.2, GitHub releases, documentation and the example server use the version published in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Earlier releases used independent numbering. See the [live server changelog](docs/server-changelog.md) for changes to the hosted tools.
+
+## 2.13.2 (2026-12-20)
+
+- GitHub now uses the MCP Registry version. The jump from 1.3.1 to 2.13.2 changes release numbering only. All five tool schemas and the inquiry simulation remain unchanged.
+- The example server and its client read their version from the package manifest. The release check compares the tag and package version with the registry entry before publishing.
+- The registry badge in both READMEs links to the public entry. The hosted server and registry entry are unchanged by this release.
+
+No known vulnerability was fixed in this version.
 
 ## 1.3.1 (2026-12-19)
 

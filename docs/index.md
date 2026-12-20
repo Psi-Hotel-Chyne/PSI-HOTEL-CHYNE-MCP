@@ -30,6 +30,7 @@ An inquiry contains personal data, and how the hotel handles it is described in 
 
 - [Guide for AI agents](./agent-guide.md)
 - [Tool parameters and responses](./tools.md)
+- [GitHub release and example server](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/releases/latest). Starting with 2.13.2, GitHub releases use the MCP Registry version.
 - [Changes of the live server by version](./server-changelog.md)
 - [README, example server and licence on GitHub](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP)
 - [Česky](./cs.md)
