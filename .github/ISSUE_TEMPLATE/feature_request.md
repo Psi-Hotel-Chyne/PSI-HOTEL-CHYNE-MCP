@@ -4,9 +4,9 @@ about: "Suggest a feature, correction or patch / Nová funkce, úprava textu neb
 title: "[Idea] "
 ---
 
-Issues are public. Use fictional data and remove secrets. [Report vulnerabilities privately](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/SECURITY.md).
+Issues are public. Use fictional data and remove secrets. [Report vulnerabilities privately](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/SECURITY.md).
 
-Hlášení jsou veřejná. Použijte smyšlené údaje a odstraňte přístupové klíče. [Zranitelnosti hlaste soukromě](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/SECURITY.md).
+Hlášení jsou veřejná. Použijte smyšlené údaje a odstraňte přístupové klíče. [Zranitelnosti hlaste soukromě](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/SECURITY.md).
 
 ## Problem and impact / Problém a jeho dopad
 
@@ -22,4 +22,4 @@ Hlášení jsou veřejná. Použijte smyšlené údaje a odstraňte přístupov�
 
 ## Optional patch and tests / Nepovinný patch a testy
 
-[Contribution guide](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/CONTRIBUTING.md) · [Pravidla přispívání](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/CONTRIBUTING.md#česky)
+[Contribution guide](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/CONTRIBUTING.md) · [Pravidla přispívání](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/CONTRIBUTING.md#česky)

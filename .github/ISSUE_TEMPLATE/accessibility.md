@@ -4,9 +4,9 @@ about: "Report a barrier in the docs, MCP output or website / Překážka v doku
 title: "[Accessibility] "
 ---
 
-Issues are public. Use fictional data and remove secrets. [Report vulnerabilities privately](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/SECURITY.md).
+Issues are public. Use fictional data and remove secrets. [Report vulnerabilities privately](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/SECURITY.md).
 
-Hlášení jsou veřejná. Použijte smyšlené údaje a odstraňte přístupové klíče. [Zranitelnosti hlaste soukromě](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/SECURITY.md).
+Hlášení jsou veřejná. Použijte smyšlené údaje a odstraňte přístupové klíče. [Zranitelnosti hlaste soukromě](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/SECURITY.md).
 
 You can also email info@psihotelchyne.cz. No diagnosis or screenshot is needed.
 

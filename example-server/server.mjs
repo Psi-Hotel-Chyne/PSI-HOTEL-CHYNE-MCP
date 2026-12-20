@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Psí hotel Chýně, https://psihotelchyne.cz
-// Additional terms under section 7 of the licence: see ../NOTICE.md
+// Additional terms under section 7 of the licence: see ../docs/NOTICE.md
 
 // Example MCP server for Psí hotel Chýně, a dog hotel near Prague.
 // It forwards four read-only tools to the hotel's public MCP server, so the user

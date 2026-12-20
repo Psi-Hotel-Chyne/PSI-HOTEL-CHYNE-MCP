@@ -10,4 +10,4 @@
 - [Приватне повідомлення](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/security/advisories/new)
 - [Контакт готелю](https://psihotelchyne.cz)
 - [Демонстраційний сервер](../../example-server)
-- [Умови використання](../../NOTICE.md#english)
+- [Умови використання](../NOTICE.md#english)

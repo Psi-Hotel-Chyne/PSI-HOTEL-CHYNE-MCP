@@ -72,13 +72,13 @@ Opis rozmowy krok po kroku znajduje się w [przewodniku dla agentów AI](agent-g
 ## Opinie i wkład
 
 - [Proszę zgłosić błąd, zaproponować zmianę lub zadać pytanie](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues/new/choose). Zgłoszenia są publiczne. Nie należy umieszczać w nich szczegółów zapytania.
-- [Proszę zgłosić barierę dostępności](../../ACCESSIBILITY.md) lub [poufnie zgłosić lukę](security.md).
-- [Jak współtworzyć projekt](../../CONTRIBUTING.md) wyjaśnia, jak przesłać poprawkę przez zgłoszenie i kto może otworzyć pull request.
-- [Kodeks postępowania](../../CODE_OF_CONDUCT.md) i [dziennik zmian](release-changelog.md).
+- [Proszę zgłosić barierę dostępności](../ACCESSIBILITY.md) lub [poufnie zgłosić lukę](security.md).
+- [Jak współtworzyć projekt](../CONTRIBUTING.md) wyjaśnia, jak przesłać poprawkę przez zgłoszenie i kto może otworzyć pull request.
+- [Kodeks postępowania](../CODE_OF_CONDUCT.md) i [dziennik zmian](release-changelog.md).
 
 ## Licencja
 
-Copyright © 2026 Psí hotel Chýně. Utwór jest udostępniany na licencji GNU Affero General Public License, wyłącznie w wersji 3, zob. [LICENSE](../../LICENSE): każdy, kto rozpowszechnia kopię, zmienioną lub nie, przekazuje jej odbiorcom kod źródłowy na tej samej licencji. Każdy, kto pozwala innym korzystać ze zmienionej wersji przez sieć, udostępnia tym użytkownikom kod źródłowy. Nazwa, logo i zdjęcia hotelu nie są objęte licencją. Dodatkowe warunki, warunki korzystania z działającego serwera i ograniczenia odpowiedzialności znajdują się w [NOTICE.md](../../NOTICE.md).
+Copyright © 2026 Psí hotel Chýně. Utwór jest udostępniany na licencji GNU Affero General Public License, wyłącznie w wersji 3, zob. [LICENSE](../../LICENSE): każdy, kto rozpowszechnia kopię, zmienioną lub nie, przekazuje jej odbiorcom kod źródłowy na tej samej licencji. Każdy, kto pozwala innym korzystać ze zmienionej wersji przez sieć, udostępnia tym użytkownikom kod źródłowy. Nazwa, logo i zdjęcia hotelu nie są objęte licencją. Dodatkowe warunki, warunki korzystania z działającego serwera i ograniczenia odpowiedzialności znajdują się w [NOTICE.md](../NOTICE.md).
 
 Wykonane przez Clamier.
 Za pomocą narzędzi: Claude, Codex i Google oraz mój mózg.

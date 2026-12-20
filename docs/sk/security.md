@@ -10,4 +10,4 @@ Zraniteľnosť oznámte súkromne prostredníctvom formulára GitHub na súkromn
 - [Súkromné hlásenie](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/security/advisories/new)
 - [Kontakt na hotel](https://psihotelchyne.cz)
 - [Ukážkový server](../../example-server)
-- [Podmienky používania](../../NOTICE.md#english)
+- [Podmienky používania](../NOTICE.md#english)

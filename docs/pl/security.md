@@ -10,4 +10,4 @@ Zgłoś podatność prywatnie za pomocą formularza GitHub do zgłoszeń prywatn
 - [Prywatne zgłoszenie](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/security/advisories/new)
 - [Kontakt z hotelem](https://psihotelchyne.cz)
 - [Serwer przykładowy](../../example-server)
-- [Warunki korzystania](../../NOTICE.md#english)
+- [Warunki korzystania](../NOTICE.md#english)

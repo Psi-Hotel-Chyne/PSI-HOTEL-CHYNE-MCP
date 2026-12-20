@@ -72,13 +72,13 @@ Einen schrittweisen Gesprächsablauf finden Sie im [Leitfaden für KI-Agenten](a
 ## Feedback und Beiträge
 
 - [Einen Fehler melden, eine Änderung vorschlagen oder eine Frage stellen](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues/new/choose). Issues sind öffentlich. Lassen Sie Anfragedetails weg.
-- [Eine Barriere bei der Barrierefreiheit melden](../../ACCESSIBILITY.md) oder [eine Sicherheitslücke vertraulich offenlegen](security.md).
-- [Wie man beiträgt](../../CONTRIBUTING.md) erklärt, wie man einen Patch über ein Issue einreicht und wer einen Pull-Request öffnen kann.
-- [Verhaltenskodex](../../CODE_OF_CONDUCT.md) und [Änderungsprotokoll](release-changelog.md).
+- [Eine Barriere bei der Barrierefreiheit melden](../ACCESSIBILITY.md) oder [eine Sicherheitslücke vertraulich offenlegen](security.md).
+- [Wie man beiträgt](../CONTRIBUTING.md) erklärt, wie man einen Patch über ein Issue einreicht und wer einen Pull-Request öffnen kann.
+- [Verhaltenskodex](../CODE_OF_CONDUCT.md) und [Änderungsprotokoll](release-changelog.md).
 
 ## Lizenz
 
-Copyright © 2026 Psí hotel Chýně. Lizenziert unter der GNU Affero General Public License, ausschließlich Version 3, siehe [LICENSE](../../LICENSE): Wer eine Kopie weitergibt, verändert oder nicht, gibt den Empfängern den Quellcode unter derselben Lizenz. Wer andere eine veränderte Version über ein Netzwerk nutzen lässt, bietet diesen Nutzern den Quellcode an. Name, Logo und Fotos des Hotels sind nicht lizenziert. Zusätzliche Bedingungen, die Bedingungen für die Nutzung des Live-Servers und die Haftungsgrenzen stehen in [NOTICE.md](../../NOTICE.md).
+Copyright © 2026 Psí hotel Chýně. Lizenziert unter der GNU Affero General Public License, ausschließlich Version 3, siehe [LICENSE](../../LICENSE): Wer eine Kopie weitergibt, verändert oder nicht, gibt den Empfängern den Quellcode unter derselben Lizenz. Wer andere eine veränderte Version über ein Netzwerk nutzen lässt, bietet diesen Nutzern den Quellcode an. Name, Logo und Fotos des Hotels sind nicht lizenziert. Zusätzliche Bedingungen, die Bedingungen für die Nutzung des Live-Servers und die Haftungsgrenzen stehen in [NOTICE.md](../NOTICE.md).
 
 Erstellt von Clamier.
 Mit Werkzeugen: Claude, Codex und Google sowie mein Gehirn.

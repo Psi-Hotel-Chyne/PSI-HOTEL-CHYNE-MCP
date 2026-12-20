@@ -83,8 +83,8 @@ Public Model Context Protocol (MCP) server for a dog hotel in Chýně near Pragu
 
 ## Feedback and contributions
 
-[Issues](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues) · [Private vulnerability reporting](../SECURITY.md) · [Contributing](../CONTRIBUTING.md) · [Live server changelog](en/server-changelog.md) · [Release history](../CHANGELOG.md).
+[Issues](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues) · [Private vulnerability reporting](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Live server changelog](en/server-changelog.md) · [Release history](en/release-changelog.md).
 
 ## Licence
 
-[AGPL-3.0-only](../LICENSE) · [Notice and terms](../NOTICE.md).
+[AGPL-3.0-only](../LICENSE) · [Notice and terms](NOTICE.md).

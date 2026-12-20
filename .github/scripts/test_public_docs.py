@@ -122,6 +122,19 @@ class PublicDocs(unittest.TestCase):
                 self.assertEqual(versions(f"docs/{language}/server-changelog.md"), versions("docs/en/server-changelog.md"))
                 self.assertEqual(versions(f"docs/{language}/release-changelog.md"), versions("docs/en/release-changelog.md"))
 
+    def test_community_documentation_layout(self):
+        for name in ("ACCESSIBILITY.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md",
+                     "NOTICE.md", "SECURITY.md"):
+            with self.subTest(name=name):
+                self.assertTrue((ROOT / "docs" / name).is_file())
+                self.assertFalse((ROOT / name).exists())
+
+        retired = {"CHANGELOG.md"}
+        for language in LANGUAGES:
+            if language != "en":
+                retired.update((f"README.{language}.md", f"CHANGELOG.{language}.md"))
+        self.assertFalse(retired.intersection(path.name for path in ROOT.iterdir()))
+
     def test_language_navigation_and_scope(self):
         for path in ("README.md", ".github/README.md"):
             self.assertFalse((ROOT / path).exists(), f"{path} takes precedence over {FRONT_PAGE}")
@@ -131,7 +144,6 @@ class PublicDocs(unittest.TestCase):
         config = json.loads((ROOT / "context7.json").read_text(encoding="utf-8"))
         self.assertEqual(config["folders"], ["docs/en"])
         self.assertEqual(set(config["excludeFolders"]), {f"docs/{lang}" for lang in LANGUAGES if lang != "en"})
-        self.assertEqual(set(config["excludeFiles"]), {f"README.{lang}.md" for lang in LANGUAGES if lang != "en"})
         for language in LANGUAGES:
             directory = ROOT / "docs" / language
             self.assertEqual({p.name for p in directory.glob("*.md")}, set(files))

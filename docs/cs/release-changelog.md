@@ -64,7 +64,7 @@ V této verzi nebyla opravena žádná známá zranitelnost.
 
 ## 1.0.5 (2026-12-16)
 
-- Změny se navrhují prostřednictvím issues, protože pull requesty jsou v tomto repozitáři vypnuté. Viz [CONTRIBUTING.md](../../CONTRIBUTING.md).
+- Změny se navrhují prostřednictvím issues, protože pull requesty jsou v tomto repozitáři vypnuté. Viz [CONTRIBUTING.md](../CONTRIBUTING.md).
 - Konfigurace nástroje Dependabot byla odstraněna.
 
 V této verzi nebyla opravena žádná známá zranitelnost.

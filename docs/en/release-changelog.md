@@ -64,7 +64,7 @@ No known vulnerability was fixed in this version.
 
 ## 1.0.5 (2026-12-16)
 
-- Changes are proposed through issues because pull requests are switched off in this repository. See [CONTRIBUTING.md](../../CONTRIBUTING.md).
+- Changes are proposed through issues because pull requests are switched off in this repository. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 - The Dependabot configuration was removed.
 
 No known vulnerability was fixed in this version.

@@ -8,7 +8,7 @@ Copyright © 2026 Psí hotel Chýně, [psihotelchyne.cz](https://psihotelchyne.c
 
 ### A. Licence of this repository
 
-1. **Licence.** The documentation and the code in this repository are licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only), see [LICENSE](LICENSE). In short: you may use, change and share them, but whoever shares a copy, changed or not, gives its recipients the source code under the same licence. Whoever lets others use a changed version over a network offers the source code to those users. Keep the copyright notices. The text of LICENSE is decisive, not this summary.
+1. **Licence.** The documentation and the code in this repository are licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only), see [LICENSE](../LICENSE). In short: you may use, change and share them, but whoever shares a copy, changed or not, gives its recipients the source code under the same licence. Whoever lets others use a changed version over a network offers the source code to those users. Keep the copyright notices. The text of LICENSE is decisive, not this summary.
 2. **Additional terms under section 7 of the licence.**
    - Keep this copyright notice and the link to [psihotelchyne.cz](https://psihotelchyne.cz) as the author attribution (7b).
    - Do not misrepresent the origin of the material, and mark changed versions clearly as changed and as not coming from us (7c).
@@ -34,7 +34,7 @@ Tento překlad je informativní. U licence rozhoduje anglický text souboru LICE
 
 ### A. Licence tohoto repozitáře
 
-1. **Licence.** Dokumentace a kód v tomto repozitáři jsou pod licencí GNU Affero General Public License, pouze verze 3 (AGPL-3.0-only), viz [LICENSE](LICENSE). Stručně: smíte je používat, upravovat a sdílet, ale kdo sdílí kopii, i upravenou, dá jejím příjemcům zdrojový kód pod stejnou licencí. Kdo dá upravenou verzi druhým k používání přes síť, nabídne zdrojový kód těmto uživatelům. Zachovejte údaje o autorovi. Rozhoduje text LICENSE, ne toto shrnutí.
+1. **Licence.** Dokumentace a kód v tomto repozitáři jsou pod licencí GNU Affero General Public License, pouze verze 3 (AGPL-3.0-only), viz [LICENSE](../LICENSE). Stručně: smíte je používat, upravovat a sdílet, ale kdo sdílí kopii, i upravenou, dá jejím příjemcům zdrojový kód pod stejnou licencí. Kdo dá upravenou verzi druhým k používání přes síť, nabídne zdrojový kód těmto uživatelům. Zachovejte údaje o autorovi. Rozhoduje text LICENSE, ne toto shrnutí.
 2. **Dodatečné podmínky podle článku 7 licence.**
    - Zachovejte tento údaj o autorovi a odkaz na [psihotelchyne.cz](https://psihotelchyne.cz) (7b).
    - Nezkreslujte původ materiálu a upravené verze zřetelně označte jako upravené a jako verze, které nejsou od nás (7c).

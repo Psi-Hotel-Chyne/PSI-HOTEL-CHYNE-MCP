@@ -64,7 +64,7 @@ In dieser Version wurde keine bekannte Sicherheitslücke behoben.
 
 ## 1.0.5 (2026-12-16)
 
-- Änderungen werden über Issues vorgeschlagen, weil Pull-Requests in diesem Repository deaktiviert sind. Siehe [CONTRIBUTING.md](../../CONTRIBUTING.md).
+- Änderungen werden über Issues vorgeschlagen, weil Pull-Requests in diesem Repository deaktiviert sind. Siehe [CONTRIBUTING.md](../CONTRIBUTING.md).
 - Die Dependabot-Konfiguration wurde entfernt.
 
 In dieser Version wurde keine bekannte Sicherheitslücke behoben.

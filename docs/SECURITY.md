@@ -8,50 +8,50 @@ Please report vulnerabilities privately using the [private report form](https://
 
 This document has moved. The current version is here.
 
-[Security](docs/en/security.md)
+[Security](en/security.md)
 
 ### Report a vulnerability
 
-[Report a vulnerability](docs/en/security.md#report-a-vulnerability)
+[Report a vulnerability](en/security.md#report-a-vulnerability)
 
 ### Scope
 
-[Scope](docs/en/security.md#scope)
+[Scope](en/security.md#scope)
 
 ## Česky
 
 Dokumentace byla přesunuta. Aktuální znění je zde.
 
-[Bezpečnost](docs/cs/security.md)
+[Bezpečnost](cs/security.md)
 
 ### Jak nahlásit zranitelnost
 
-[Jak nahlásit zranitelnost](docs/cs/security.md#jak-nahl%C3%A1sit-zranitelnost)
+[Jak nahlásit zranitelnost](cs/security.md#jak-nahl%C3%A1sit-zranitelnost)
 
 ### Čeho se zásady týkají
 
-[Čeho se zásady týkají](docs/cs/security.md#%C4%8Deho-se-z%C3%A1sady-t%C3%BDkaj%C3%AD)
+[Čeho se zásady týkají](cs/security.md#%C4%8Deho-se-z%C3%A1sady-t%C3%BDkaj%C3%AD)
 
 ## Slovenčina
 
 Dokumentácia bola presunutá. Aktuálna verzia je tu.
 
-[Bezpečnosť](docs/sk/security.md)
+[Bezpečnosť](sk/security.md)
 
 ## Polski
 
 Dokumentacja została przeniesiona. Aktualna wersja jest tutaj.
 
-[Bezpieczeństwo](docs/pl/security.md)
+[Bezpieczeństwo](pl/security.md)
 
 ## Deutsch
 
 Die Dokumentation wurde verschoben. Hier finden Sie die aktuelle Version.
 
-[Sicherheit](docs/de/security.md)
+[Sicherheit](de/security.md)
 
 ## Українська
 
 Документацію переміщено. Актуальна версія доступна тут.
 
-[Безпека](docs/uk/security.md)
+[Безпека](uk/security.md)

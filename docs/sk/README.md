@@ -72,13 +72,13 @@ Postup rozhovoru krok za krokom nájdete v [sprievodcovi pre AI agentov](agent-g
 ## Spätná väzba a príspevky
 
 - [Nahláste chybu, navrhnite zmenu alebo položte otázku](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues/new/choose). Problémy sú verejné. Neuvádzajte podrobnosti dopytu.
-- [Nahláste prekážku prístupnosti](../../ACCESSIBILITY.md) alebo [zverte zraniteľnosť dôverne](security.md).
-- [Ako prispieť](../../CONTRIBUTING.md) vysvetľuje, ako poslať patch cez problém a kto môže otvoriť pull request.
-- [Kódex správania](../../CODE_OF_CONDUCT.md) a [zoznam zmien](release-changelog.md).
+- [Nahláste prekážku prístupnosti](../ACCESSIBILITY.md) alebo [zverte zraniteľnosť dôverne](security.md).
+- [Ako prispieť](../CONTRIBUTING.md) vysvetľuje, ako poslať patch cez problém a kto môže otvoriť pull request.
+- [Kódex správania](../CODE_OF_CONDUCT.md) a [zoznam zmien](release-changelog.md).
 
 ## Licencia
 
-Copyright © 2026 Psí hotel Chýně. Licencované podľa GNU Affero General Public License, iba verzia 3, pozri [LICENSE](../../LICENSE): kto zdieľa kópiu, zmenenú alebo nezmenenú, dáva svojim príjemcom zdrojový kód pod tou istou licenciou. Kto umožní iným používať zmenenú verziu cez sieť, ponúkne zdrojový kód týmto používateľom. Názov, logo a fotografie hotela nie sú licencované. Doplňujúce podmienky, podmienky používania ostrého servera a obmedzenia zodpovednosti sú v [NOTICE.md](../../NOTICE.md).
+Copyright © 2026 Psí hotel Chýně. Licencované podľa GNU Affero General Public License, iba verzia 3, pozri [LICENSE](../../LICENSE): kto zdieľa kópiu, zmenenú alebo nezmenenú, dáva svojim príjemcom zdrojový kód pod tou istou licenciou. Kto umožní iným používať zmenenú verziu cez sieť, ponúkne zdrojový kód týmto používateľom. Názov, logo a fotografie hotela nie sú licencované. Doplňujúce podmienky, podmienky používania ostrého servera a obmedzenia zodpovednosti sú v [NOTICE.md](../NOTICE.md).
 
 Autor: Clamier.
 Prostredníctvom nástrojov: Claude, Codex a Google a môj mozog.

@@ -72,13 +72,13 @@ For a step-by-step conversation, see the [guide for AI agents](agent-guide.md).
 ## Feedback and contributions
 
 - [Report a bug, suggest a change or ask a question](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues/new/choose). Issues are public. Leave out inquiry details.
-- [Report an accessibility barrier](../../ACCESSIBILITY.md) or [disclose a vulnerability privately](security.md).
-- [How to contribute](../../CONTRIBUTING.md) explains how to submit a patch through an issue and who can open a pull request.
-- [Code of conduct](../../CODE_OF_CONDUCT.md) and [change log](release-changelog.md).
+- [Report an accessibility barrier](../ACCESSIBILITY.md) or [disclose a vulnerability privately](security.md).
+- [How to contribute](../CONTRIBUTING.md) explains how to submit a patch through an issue and who can open a pull request.
+- [Code of conduct](../CODE_OF_CONDUCT.md) and [change log](release-changelog.md).
 
 ## Licence
 
-Copyright © 2026 Psí hotel Chýně. Licensed under the GNU Affero General Public License, version 3 only, see [LICENSE](../../LICENSE): whoever shares a copy, changed or not, gives its recipients the source code under the same licence. Whoever lets others use a changed version over a network offers the source code to those users. The name, logo and photos of the hotel are not licensed. Additional terms, the terms for using the live server and the limits of liability are in [NOTICE.md](../../NOTICE.md).
+Copyright © 2026 Psí hotel Chýně. Licensed under the GNU Affero General Public License, version 3 only, see [LICENSE](../../LICENSE): whoever shares a copy, changed or not, gives its recipients the source code under the same licence. Whoever lets others use a changed version over a network offers the source code to those users. The name, logo and photos of the hotel are not licensed. Additional terms, the terms for using the live server and the limits of liability are in [NOTICE.md](../NOTICE.md).
 
 Made by Clamier.
 Via Tools: Claude, Codex and Google and my brain.

@@ -64,7 +64,7 @@ W tej wersji nie naprawiono żadnej znanej luki.
 
 ## 1.0.5 (2026-12-16)
 
-- Zmiany są proponowane przez zgłoszenia, ponieważ pull requesty są wyłączone w tym repozytorium. Zob. [CONTRIBUTING.md](../../CONTRIBUTING.md).
+- Zmiany są proponowane przez zgłoszenia, ponieważ pull requesty są wyłączone w tym repozytorium. Zob. [CONTRIBUTING.md](../CONTRIBUTING.md).
 - Usunięto konfigurację Dependabota.
 
 W tej wersji nie naprawiono żadnej znanej luki.

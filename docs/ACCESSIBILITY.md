@@ -8,7 +8,7 @@ This guide covers the documentation, example MCP server and feedback about the h
 
 ### Text alternatives
 
-The [English sample answers](docs/en/connection.md#what-the-answers-look-like) includes a text table of sample room prices, walks and daily photos. For current terms, use the [price list](https://psihotelchyne.cz/en/cenik). The [tool reference](docs/en/tools.md) describes the fields returned by the MCP server.
+The [English sample answers](en/connection.md#what-the-answers-look-like) include a text table of sample room prices, walks and daily photos. For current terms, use the [price list](https://psihotelchyne.cz/en/cenik). The [tool reference](en/tools.md) describes the fields returned by the MCP server.
 
 ### Report a barrier
 
@@ -26,7 +26,7 @@ Tento návod se týká dokumentace, ukázkového MCP serveru a hlášení přek�
 
 ### Textové alternativy
 
-[České README](README.cs.md#jak-vypadají-odpovědi) obsahuje textovou tabulku s ukázkovými cenami pokojů, počtem procházek a denními fotografiemi. Aktuální podmínky najdete v [ceníku](https://psihotelchyne.cz/cenik). Význam jednotlivých polí v odpovědích MCP serveru vysvětluje [popis nástrojů](docs/en/tools.md).
+[České ukázky odpovědí](cs/connection.md#jak-vypadají-odpovědi) obsahují textovou tabulku s ukázkovými cenami pokojů, počtem procházek a denními fotografiemi. Aktuální podmínky najdete v [ceníku](https://psihotelchyne.cz/cenik). Význam jednotlivých polí v odpovědích MCP serveru vysvětluje [popis nástrojů](en/tools.md).
 
 ### Jak nahlásit překážku
 

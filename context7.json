@@ -2,13 +2,6 @@
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Psí hotel Chýně MCP server",
   "description": "Public MCP server for a dog hotel in Chýně near Prague, Czech Republic. It provides hotel information, checks availability, gives indicative price ranges, prepares a link to the inquiry form and sends non-binding inquiries.",
-  "excludeFiles": [
-    "README.cs.md",
-    "README.sk.md",
-    "README.pl.md",
-    "README.de.md",
-    "README.uk.md"
-  ],
   "rules": [
     "Use the server only when a person asks you to look into or inquire about hotel services for their dog.",
     "Show the inquiry summary and get a clear yes before calling send_inquiry. Set confirmedByUser to true only then.",

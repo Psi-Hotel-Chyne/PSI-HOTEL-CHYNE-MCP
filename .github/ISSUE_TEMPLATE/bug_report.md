@@ -4,9 +4,9 @@ about: "Report unexpected behaviour or incorrect documentation / Chyba v chován
 title: "[Bug] "
 ---
 
-Issues are public. Use fictional data and remove secrets. [Report vulnerabilities privately](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/SECURITY.md).
+Issues are public. Use fictional data and remove secrets. [Report vulnerabilities privately](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/SECURITY.md).
 
-Hlášení jsou veřejná. Použijte smyšlené údaje a odstraňte přístupové klíče. [Zranitelnosti hlaste soukromě](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/SECURITY.md).
+Hlášení jsou veřejná. Použijte smyšlené údaje a odstraňte přístupové klíče. [Zranitelnosti hlaste soukromě](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/SECURITY.md).
 
 Do not test `send_inquiry` on the live server. Na živém serveru netestujte `send_inquiry`.
 

@@ -17,6 +17,6 @@ Uveďte, které části projektu se problém týká, jak se projevil, jak ho lze
 ### Čeho se zásady týkají
 
 - **Ukázkový server a dokumentace.** Zásady se vztahují na nejnovější verzi kódu ve složce [example-server](../../example-server) a dokumentace v tomto repozitáři.
-- **Živý server `https://psihotelchyne.cz/mcp`.** Hlaste prosím jen to, čeho jste si všimli při běžném používání. Zátěžové testy, automatizované skenování a odesílání falešných poptávek nejsou povoleny. Podrobnosti najdete v [podmínkách používání](../../NOTICE.md#česky).
+- **Živý server `https://psihotelchyne.cz/mcp`.** Hlaste prosím jen to, čeho jste si všimli při běžném používání. Zátěžové testy, automatizované skenování a odesílání falešných poptávek nejsou povoleny. Podrobnosti najdete v [podmínkách používání](../NOTICE.md#česky).
 
 Prosíme, nezveřejňujte podrobnosti o zranitelnosti, dokud ji neopravíme.
