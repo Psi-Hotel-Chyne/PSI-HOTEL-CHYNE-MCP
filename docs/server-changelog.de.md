@@ -1,77 +1,57 @@
 # Änderungsprotokoll des Live-Servers
 
-[English](server-changelog.md) · [Česky](server-changelog.cs.md) · [Slovenčina](server-changelog.sk.md) · [Polski](server-changelog.pl.md) · **Deutsch** · [Українська](server-changelog.uk.md)
+Die Dokumentation wurde verschoben. Hier finden Sie die aktuelle Version.
 
-Änderungen des Live-MCP-Servers des Hotels unter `https://psihotelchyne.cz/mcp`, die ein MCP-Client oder ein KI-Assistent bemerken kann. Seit 2.13.2 folgen der Beispielserver und die Dokumentation der Version der MCP Registry. Die Versionshinweise stehen in [CHANGELOG.de.md](../CHANGELOG.de.md).
-
-Der Live-Server teilt seine Versionsnummer mit der Website des Hotels; hier fehlende Nummern sind daher Releases ohne bemerkenswerte Änderung des MCP-Servers. Die laufende Version steht in `serverInfo.version` der `initialize`-Antwort. Preise und Verfügbarkeit ändern sich ohne neue Version. Datumsangaben beziehen sich auf tschechische Zeit.
+[Änderungen am Live-Server](de/server-changelog.md)
 
 ## 2.13.2 (2026-12-19)
 
-- `prepare_inquiry_form` lässt auch einen Aktionscode, der wie eine Telefonnummer oder eine E-Mail-Adresse aussieht (er enthält `@` oder mindestens sechs Ziffern), aus dem `inquiry`-Link heraus und nennt `promoCode` in `omitted`.
-- Die Prüfung des Hundenamens, der Rasse und des Aktionscodes zählt auch Vollbreitenzeichen und Ziffern jeder Schrift, sodass `+４２０ １２３ ４５６ ７８９` oder `jana＠example.com` ebenfalls aus dem Link herausbleiben. Die Werkzeugschemas sind unverändert.
+[2.13.2 (2026-12-19)](de/server-changelog.md#2132-2026-12-19)
 
 ## 2.13.1 (2026-12-19)
 
-- `prepare_inquiry_form` lässt einen Hundenamen oder eine Rasse, der oder die wie eine Telefonnummer oder eine E-Mail-Adresse aussieht (enthält `@` oder mindestens sechs Ziffern), aus dem `inquiry`-Link heraus und nennt den Pfad in `omitted`, sodass ein solcher Wert niemals im Link mitreist.
-- Das obere Ende einer Spanne von `get_price_quote` berücksichtigt auch den Zuschlag für einen Welpen bis 12 Monate, wenn die Läufigkeitsantwort nicht angegeben, `no` oder `male` ist; der Antworttext nennt einen unkastrierten Rüden oder einen Welpen.
-- Für die Leistung Meeting listet `fullDays` von `check_availability`, des Teils `availability` von `get_price_quote` und des REST-Verfügbarkeitsendpunkts auch die angefragten Tage, die die Meeting-Regeln ablehnen: Sonntage und Tage vor dem frühesten Meeting-Datum. Die Werkzeugschemas sind unverändert.
+[2.13.1 (2026-12-19)](de/server-changelog.md#2131-2026-12-19)
 
 ## 2.13.0 (2026-12-19)
 
-- Das neue schreibgeschützte Werkzeug `prepare_inquiry_form` gibt einen `inquiry`-Link und die Pfade der Felder in `omitted` zurück. Die Person kann das Formular ausfüllen, ohne dem Assistenten ihre Kontaktdaten zu geben.
-- Assistenten müssen vor dem Erfragen von Kontaktdaten die Einwilligung einholen. Ohne eindeutige Einwilligung geben sie der Person den Formularlink. Das Senden über `send_inquiry` verlangt weiterhin eine gesonderte Zustimmung zur Zusammenfassung der Anfrage. Sein Schema ist unverändert.
-- Formularlinks können Hundedetails, Übergabezeiten, zusätzliche Aufenthalte und einen Aktionscode enthalten. Das Formular ignoriert Kontaktdaten in der URL. Bestehende Links funktionieren weiterhin.
-- `check_availability`, `get_price_quote` und `prepare_inquiry_form` lehnen unbekannte Schlüssel unter Nennung ihres Namens ab, ohne ihre Werte zurückzugeben. Die REST-Endpunkte für Verfügbarkeit und Preisauskunft geben HTTP 400 mit `unknown_parameter` und dem Parameternamen zurück.
+[2.13.0 (2026-12-19)](de/server-changelog.md#2130-2026-12-19)
 
 ## 2.12.0 (2026-12-18)
 
-- `/mcp` bedient neben den bisher bedienten Revisionen (2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 und 2024-10-07) auch die MCP-Protokollrevision 2026-07-28. Ein Client, der 2026-07-28 anfragt, wird nicht mehr mit 400 abgelehnt und braucht keinen Rückfall auf das ältere `initialize`; ein älterer Client erhält dieselben Antworten wie zuvor.
-- Bei 2026-07-28 bietet der Server dieselben vier Werkzeuge mit denselben Schemas, denselben Serverinformationen und denselben Anweisungen an. Die Werkzeugeinträge enthalten kein `execution`, und jedes Ergebnis von `tools/call` ergänzt `resultType: "complete"`.
-- `subscriptions/listen` wird mit 404 und `-32601 Method not found` beantwortet: Die Werkzeuge ändern sich während des Serverbetriebs nie, es gibt also nichts zu abonnieren.
+[2.12.0 (2026-12-18)](de/server-changelog.md#2120-2026-12-18)
 
 ## 2.11.0 (2026-12-16)
 
-- `get_price_quote`: Die Anzahlung folgt der neuen Regel des Hotels, die in `deposit.rule` angegeben ist. `deposit.dueDays` ist die Anzahl der Tage, die tatsächlich noch zum Bezahlen blieben, bei einer nahen Anreise kann sie daher kürzer sein. Die Beschreibungen von `deposit` und `depositCzk` in `tools/list` beschreiben noch die vorherige Regel; folgen Sie `deposit.rule`.
-- `get_price_quote`: Ist eine `heat`-Antwort `no`, kann der Text ergänzen, dass eine Läufigkeit, die kurz vor dem Aufenthalt endete, nicht im Preis berücksichtigt wird.
-- `get_hotel_info`: Der Text nennt den Zuschlag für einen Welpen und die Tage nach einer Läufigkeit, die noch berechnet werden.
-- Die Werkzeuge haben kein Feld für einen Welpen oder für eine beendete Läufigkeit. Schreiben Sie solche Angaben in `message` von `send_inquiry`.
+[2.11.0 (2026-12-16)](de/server-changelog.md#2110-2026-12-16)
 
 ## 2.9.0 (2026-12-15)
 
-- Ein abgelehnter Werkzeugaufruf gibt nur den Text und `isError: true` zurück, ohne `structuredContent`. Clients, die `structuredContent` gegen das Ausgabeschema prüfen, melden nicht mehr den Fehler `-32602` statt des Grundes.
-- Eine abgelehnte `send_inquiry` nennt im Text jeden ausgebuchten Tag und jede belegte Stunde.
+[2.9.0 (2026-12-15)](de/server-changelog.md#290-2026-12-15)
 
 ## 2.8.0 (2026-12-12)
 
-- `check_availability`: Die Beschreibung erklärt, dass ein in `fullDays` fehlender Tag Platz hat, andere Regeln ihn aber dennoch ausschließen können.
-- `send_inquiry`: Die Feldbeschreibungen sagen, welche Antworten zum Hund jede Leistung benötigt, und dass das Weglassen von `newsletterOptOut` die frühere Wahl der Person beibehält.
-- `get_price_quote`: genauere Beschreibungen von `depositCzk` und `depositCzkMax`.
+[2.8.0 (2026-12-12)](de/server-changelog.md#280-2026-12-12)
 
 ## 2.7.10 (2026-12-12)
 
-- Jedes Werkzeug trägt seinen Titel in `annotations.title`.
-- `send_inquiry` hat `destructiveHint: true`, weil eine wiederholte Anfrage in die bestehende zusammengeführt wird und `newsletterOptOut` eine frühere Wahl ändern kann.
+[2.7.10 (2026-12-12)](de/server-changelog.md#2710-2026-12-12)
 
 ## 2.7.9 (2026-12-12)
 
-- `send_inquiry`: Beschreibungen für die Felder der Person und des Hundes, mit den Gewichtsgrenzen der Hundegrößen.
+[2.7.9 (2026-12-12)](de/server-changelog.md#279-2026-12-12)
 
 ## 2.7.7 (2026-12-11)
 
-- `get_price_quote` gibt die Anzahlung zurück: `deposit` mit seiner Regel sowie `depositCzk` und `depositCzkMax` für jedes Zimmer.
+[2.7.7 (2026-12-11)](de/server-changelog.md#277-2026-12-11)
 
 ## 2.7.5 (2026-12-11)
 
-- `get_price_quote`: neues `heatSuppliesCzkMax` für Höschen und Binden, `why` mit dem Grund in Worten für jeden Eintrag von `notOffered` und `ask` mit der Frage an die Person für jeden Eintrag von `missing`.
-- Die Texte erklären, dass heat (Läufigkeit) eine läufige Hündin bedeutet.
+[2.7.5 (2026-12-11)](de/server-changelog.md#275-2026-12-11)
 
 ## 2.7.1 (2026-12-11)
 
-- `check_availability` gibt `notOffered` zurück, die Zimmer oder die Leistung, die das Hotel für die angegebenen Daten und Hunde nicht verkauft, und nimmt die Antwort an, ob ein Hund anderen Hunden gegenüber aggressiv ist.
-- `get_price_quote`: `czkMax` rechnet eine unbeantwortete Größen- oder Läufigkeitsantwort mit ihrem teuersten Wert; neu `sizeCzkMax`.
-- `get_hotel_info` gibt die Größenzuschläge und die Preise für Höschen und Binden für eine läufige Hündin zurück.
+[2.7.1 (2026-12-11)](de/server-changelog.md#271-2026-12-11)
 
 ## 2.6.10 (2026-12-11)
 
-- Erste öffentliche Version: `get_hotel_info`, `check_availability`, `get_price_quote` und `send_inquiry` über Streamable HTTP, ohne Authentifizierung. JSON-RPC-Batches werden mit Status 400 abgelehnt.
+[2.6.10 (2026-12-11)](de/server-changelog.md#2610-2026-12-11)

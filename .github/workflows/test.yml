@@ -19,10 +19,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Test Markdown link rules
+        run: python3 .github/scripts/test_check_docs.py
       - name: Check documentation and community templates
         run: python3 .github/scripts/check_docs.py
-      - name: Check both READMEs and monitoring links offline
+      - name: Check six-language documentation and monitoring links offline
         run: python3 .github/scripts/test_public_docs.py
+      - name: Verify Wiki generation and navigation
+        run: python3 .github/scripts/test_wiki_generator.py
+      - name: Generate the Wiki for validation
+        run: python3 .github/scripts/wiki_generator.py "$RUNNER_TEMP/mcp-wiki"
       - name: Test release checks with offline registry fixtures
         run: python3 .github/scripts/test_release_notes.py
       - name: Verify release metadata without publishing

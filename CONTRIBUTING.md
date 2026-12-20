@@ -16,7 +16,7 @@ Issues and pull requests are public. Remove contact details, credentials and rea
 
 ### Before submitting
 
-Keep the English and Czech versions of affected documents in sync. Check links and examples against the [tool reference](docs/tools.md).
+Keep all six language versions of affected documents in sync. Edit the canonical files in `docs/<language>/`. The old paths are compatibility links. Check links and examples against the [tool reference](docs/en/tools.md).
 
 The [example server](example-server) uses plain JavaScript modules on Node.js 20 or later, with no build step. Explain any new dependency. Include an automated test for every new or changed behaviour. Run these commands from the repository root before submitting code.
 
@@ -34,9 +34,9 @@ By submitting a change, you confirm that you have the right to license it and do
 
 ### Publishing a version
 
-Use the exact version in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Update the example package, both root version fields in its lockfile and the release notes in `CHANGELOG.md` together. Keep the live changelog for changes visible to MCP clients. Documentation-only fixes can go to `main` between releases.
+Use the exact version in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Update the example package, both root version fields in its lockfile and the matching release notes in all six `docs/<language>/release-changelog.md` files together. Add the matching version link to the root `CHANGELOG.md`. Keep the live changelog for changes visible to MCP clients. Documentation-only fixes can go to `main` between releases.
 
-Run `python3 .github/scripts/release_notes.py vX.Y.Z` with the published number before tagging. Push `main` first. After Tests passes, push the matching tag separately. The Release workflow checks the registry again. If the registry is unavailable, retry the workflow once it recovers. Never reuse an existing tag. Verify the GitHub release and update both Wiki languages.
+Run `python3 .github/scripts/release_notes.py vX.Y.Z` with the published number before tagging. Push `main` first. After Tests passes, push the matching tag separately. The Release workflow checks the registry again. If the registry is unavailable, retry the workflow once it recovers. Never reuse an existing tag. Verify the GitHub release and regenerate all 42 Wiki pages from canonical documentation using `python3 .github/scripts/wiki_generator.py OUT_DIR`. The Tests workflow also builds the Wiki offline. Publish the generated pages through the separate Wiki repository when authorized.
 
 ## Česky
 
@@ -52,7 +52,7 @@ Issues i pull requesty jsou veřejné. Z ukázek, výpisů a snímků obrazovky 
 
 ### Před odesláním
 
-Pokud má upravovaný dokument českou i anglickou verzi, promítněte změnu do obou. Ověřte odkazy a porovnejte příklady s [popisem nástrojů](docs/tools.md).
+Promítněte změny dokumentace do všech šesti jazykových verzí. Upravujte zdrojové soubory v `docs/<jazyk>/`, původní cesty slouží jako kompatibilní odkazy. Ověřte odkazy a porovnejte příklady s [popisem nástrojů](docs/en/tools.md).
 
 [Ukázkový server](example-server) používá moduly JavaScriptu bez sestavování a vyžaduje Node.js 20 nebo novější. U nové závislosti vysvětlete, proč je potřeba. Každé nové nebo změněné chování pokryjte automatickým testem. Před odesláním kódu spusťte z kořene repozitáře tyto příkazy.
 
@@ -70,6 +70,6 @@ Odesláním změny potvrzujete, že ji smíte poskytnout pod licencí [AGPL-3.0-
 
 ### Vydání verze
 
-Použijte přesné číslo z [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Společně aktualizujte verzi ukázkového balíčku, obě verze kořenového balíčku v `package-lock.json` a poznámky v `CHANGELOG.md`. Do přehledu změn živého serveru patří změny viditelné pro klienty MCP. Opravy dokumentace mohou na `main` i mezi vydáními.
+Použijte přesné číslo z [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Společně aktualizujte verzi ukázkového balíčku, obě verze kořenového balíčku v `package-lock.json` a poznámky ve všech šesti souborech `docs/<jazyk>/release-changelog.md`. Do kořenového `CHANGELOG.md` přidejte odkaz na danou verzi. Do přehledu změn živého serveru patří změny viditelné pro klienty MCP. Opravy dokumentace mohou na `main` i mezi vydáními.
 
-Před vytvořením tagu spusťte `python3 .github/scripts/release_notes.py vX.Y.Z` s publikovaným číslem. Nejprve odešlete `main`. Po úspěchu Tests odešlete odpovídající tag samostatně. Release znovu ověří registr. Pokud je nedostupný, po obnovení služby spusťte workflow znovu. Existující tag nikdy nepřepisujte. Ověřte vydání na GitHubu a aktualizujte obě jazykové verze Wiki.
+Před vytvořením tagu spusťte `python3 .github/scripts/release_notes.py vX.Y.Z` s publikovaným číslem. Nejprve odešlete `main`. Po úspěchu Tests odešlete odpovídající tag samostatně. Release znovu ověří registr. Pokud je nedostupný, po obnovení služby spusťte workflow znovu. Existující tag nikdy nepřepisujte. Ověřte vydání na GitHubu a vygenerujte všech 42 stránek Wiki ze zdrojové dokumentace příkazem `python3 .github/scripts/wiki_generator.py OUT_DIR`. Workflow Tests sestavuje Wiki také offline. Vygenerované stránky publikujte přes samostatný repozitář Wiki po schválení.

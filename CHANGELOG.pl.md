@@ -1,101 +1,61 @@
 # Dziennik zmian
 
-[English](CHANGELOG.md) · [Česky](CHANGELOG.cs.md) · [Slovenčina](CHANGELOG.sk.md) · **Polski** · [Deutsch](CHANGELOG.de.md) · [Українська](CHANGELOG.uk.md)
+Dokumentacja została przeniesiona. Aktualna wersja jest tutaj.
 
-Od wersji 2.13.2 wydania na GitHubie, dokumentacja i serwer przykładowy używają wersji opublikowanej w [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Wcześniejsze wydania miały niezależną numerację. Zmiany w hostowanych narzędziach opisuje [dziennik zmian działającego serwera](docs/server-changelog.pl.md).
+[Historia wydań](docs/pl/release-changelog.md)
 
 ## 2.13.2 (2026-12-20)
 
-- GitHub używa teraz wersji z MCP Registry. Skok z 1.3.1 do 2.13.2 zmienia wyłącznie numerację wydań. Wszystkie pięć schematów narzędzi i symulacja zapytania pozostają bez zmian.
-- Serwer przykładowy i jego klient odczytują swoją wersję z manifestu pakietu. Kontrola wydania porównuje tag i wersję pakietu z wpisem w rejestrze przed publikacją.
-- Odznaka rejestru w obu plikach README prowadzi do publicznego wpisu. To wydanie nie zmienia hostowanego serwera ani wpisu w rejestrze.
-
-W tej wersji nie naprawiono żadnej znanej luki.
+[2.13.2 (2026-12-20)](docs/pl/release-changelog.md#2132-2026-12-20)
 
 ## 1.3.1 (2026-12-19)
 
-- [docs/agent-guide.md](docs/agent-guide.md) i jego czeska kopia mówią, że górny koniec wyceny może obejmować dopłatę za szczenię do 12 miesięcy oraz za niewykastrowanego psa.
-
-W tej wersji nie naprawiono żadnej znanej luki.
+[1.3.1 (2026-12-19)](docs/pl/release-changelog.md#131-2026-12-19)
 
 ## 1.3.0 (2026-12-19)
 
-- Dodano narzędzie tylko do odczytu `prepare_inquiry_form` do [docs/tools.md](docs/tools.md), do tabel narzędzi w obu plikach README i do serwera przykładowego, który przekazuje je do hotelu. Zwraca ono link do formularza zapytania, który nie zawiera danych kontaktowych osoby.
-- Serwer przykładowy odrzuca nieznany parametr, podając jego nazwę, także wewnątrz `dogs`, i odrzuca adres e-mail lub numer telefonu w dowolnym tekście linku do formularza, zanim cokolwiek zostanie przekazane dalej. Jego instrukcje wymagają zgody, zanim zostaną zażądane dane kontaktowe.
-- [AGENTS.md](AGENTS.md) opisuje, jak agent korzysta z narzędzi hotelu.
-- Oba pliki README mówią, jakie dane przyjmują narzędzia tylko do odczytu i że tylko `send_inquiry` przyjmuje dane kontaktowe.
-
-W tej wersji nie naprawiono żadnej znanej luki.
+[1.3.0 (2026-12-19)](docs/pl/release-changelog.md#130-2026-12-19)
 
 ## 1.2.2 (2026-12-18)
 
-- Repozytorium nosi teraz nazwę `PSI-HOTEL-CHYNE-MCP`; każdy link wskazuje nową nazwę. GitHub przekierowuje stary adres.
+[1.2.2 (2026-12-18)](docs/pl/release-changelog.md#122-2026-12-18)
 
 ## 1.2.1 (2026-12-16)
 
-- Serwer przykładowy odrzuca teraz nieprawidłowe daty, typy i nierozpoznane wartości przed przekazaniem żądań odczytu. Dzięki temu przypadkowe dane kontaktowe w tych polach pozostają lokalnie.
-- Poprawiono opisy zaliczki i dodatkowego spaceru oraz wyjaśniono, jak agenci mają postępować z nieudanymi zapytaniami.
+[1.2.1 (2026-12-16)](docs/pl/release-changelog.md#121-2026-12-16)
 
 ## 1.2.0 (2026-12-16)
 
-- Dodano stronę startową w języku angielskim i czeskim do folderu `docs`.
-- Opublikowano dokumentację także w [wiki GitHuba](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/wiki), wygenerowaną z plików tego repozytorium, i podlinkowano ją z obu plików README.
-- Poprawiono przykładową ofertę w obu przewodnikach dla agentów AI: GitHub ukrywał symbole zastępcze zapisane w nawiasach kątowych.
-- Poprawiono opis `get_price_quote` w obu plikach README: podaje on również cenę dla usługi bez pokoi.
-
-W tej wersji nie naprawiono żadnej znanej luki.
+[1.2.0 (2026-12-16)](docs/pl/release-changelog.md#120-2026-12-16)
 
 ## 1.1.1 (2026-12-16)
 
-- README: przykładowa odpowiedź z ceną pokazuje cennik obowiązujący od 16 grudnia 2026 r.
-
-W tej wersji nie naprawiono żadnej znanej luki.
+[1.1.1 (2026-12-16)](docs/pl/release-changelog.md#111-2026-12-16)
 
 ## 1.1.0 (2026-12-16)
 
-- Dodano przewodnik dla agentów AI w języku angielskim i czeskim, obejmujący wybór pokoju, ceny, dostępność i zapytania.
-- Podlinkowano przewodniki z obu plików README i wykluczono czeski przewodnik z indeksu Context7.
-
-W tej wersji nie naprawiono żadnej znanej luki.
+[1.1.0 (2026-12-16)](docs/pl/release-changelog.md#110-2026-12-16)
 
 ## 1.0.5 (2026-12-16)
 
-- Zmiany są proponowane przez zgłoszenia, ponieważ pull requesty są wyłączone w tym repozytorium. Zob. [CONTRIBUTING.md](CONTRIBUTING.md).
-- Usunięto konfigurację Dependabota.
-
-W tej wersji nie naprawiono żadnej znanej luki.
+[1.0.5 (2026-12-16)](docs/pl/release-changelog.md#105-2026-12-16)
 
 ## 1.0.4 (2026-12-16)
 
-- Serwer przykładowy: wywołanie narzędzia tylko do odczytu z parametrem, którego narzędzie nie zna, jest odrzucane, zanim cokolwiek zostanie wysłane do hotelu. Dotąd dodatkowy parametr był przekazywany dalej, więc dane osobowe dodane omyłkowo przez asystenta mogły opuścić komputer.
-- README: przykłady HTTP potwierdzają inicjalizację i wysyłają nagłówek `MCP-Protocol-Version`. Dodano linki do polityki prywatności, dokumentu OpenAPI i MCP Registry, cenę dodatkowego spaceru oraz miejsce na wpisanie szczepień.
-- Podsumowanie licencji w README i NOTICE: kod źródłowy trafia do odbiorców i użytkowników sieci, zgodnie z treścią licencji. Sama licencja pozostaje ta sama.
-- NOTICE: dodatkowe pozwolenie dla dokumentacji wymienia osadzenia (embeddings) i RAG.
-- Testy działają w GitHub Actions, Dependabot obserwuje zależności, a każda wersja od tej począwszy otrzymuje wydanie na GitHubie.
+[1.0.4 (2026-12-16)](docs/pl/release-changelog.md#104-2026-12-16)
 
 ## 1.0.3 (2026-12-16)
 
-- [Parametry i odpowiedzi narzędzi](docs/tools.md): dodano zagnieżdżone pola wyjściowe `get_hotel_info`, `check_availability` i `get_price_quote`.
-
-W tej wersji nie naprawiono żadnej znanej luki.
+[1.0.3 (2026-12-16)](docs/pl/release-changelog.md#103-2026-12-16)
 
 ## 1.0.2 (2026-12-15)
 
-- Dodano [dziennik zmian działającego serwera](docs/server-changelog.pl.md) od jego pierwszej publicznej wersji 2.6.10.
-
-W tej wersji nie naprawiono żadnej znanej luki.
+[1.0.2 (2026-12-15)](docs/pl/release-changelog.md#102-2026-12-15)
 
 ## 1.0.1 (2026-12-15)
 
-- Zmieniono licencję z PolyForm Strict 1.0.0 na AGPL-3.0-only, aby usługi dokumentacyjne ją rozpoznawały. Serwer przykładowy działa jak wcześniej.
-
-W tej wersji nie naprawiono żadnej znanej luki.
+[1.0.1 (2026-12-15)](docs/pl/release-changelog.md#101-2026-12-15)
 
 ## 1.0.0 (2026-12-15)
 
-- Nowy serwer przykładowy: odczytuje bieżące dane o pokojach, cenach i dostępności, a jedynie symuluje zapytanie.
-- README: przykładowe odpowiedzi i instrukcje dla serwera przykładowego.
-- Zmieniono licencję z Apache-2.0 na PolyForm Strict License 1.0.0, z zastrzeżeniem dotyczącym nazwy hotelu i korzystania z działającego serwera.
-- Dodano przewodnik współtworzenia i politykę bezpieczeństwa.
-
-W tej wersji nie naprawiono żadnej znanej luki.
+[1.0.0 (2026-12-15)](docs/pl/release-changelog.md#100-2026-12-15)

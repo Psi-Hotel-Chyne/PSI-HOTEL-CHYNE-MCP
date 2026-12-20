@@ -1,77 +1,57 @@
 # Live server changelog
 
-**English** · [Česky](server-changelog.cs.md) · [Slovenčina](server-changelog.sk.md) · [Polski](server-changelog.pl.md) · [Deutsch](server-changelog.de.md) · [Українська](server-changelog.uk.md)
+This document has moved. The current version is here.
 
-Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an MCP client or an AI assistant can notice. Since 2.13.2, the example server and documentation follow the MCP Registry version. See the release notes in [CHANGELOG.md](../CHANGELOG.md).
-
-The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
+[Live server changelog](en/server-changelog.md)
 
 ## 2.13.2 (2026-12-19)
 
-- `prepare_inquiry_form` also leaves a promotion code that looks like a phone number or an e-mail address (it contains `@` or at least six digits) out of the `inquiry` link and names `promoCode` in `omitted`.
-- The check of the dog name, the breed and the promotion code also counts fullwidth characters and digits of any script, so `+４２０ １２３ ４５６ ７８９` or `jana＠example.com` stays out of the link too. The tool schemas are unchanged.
+[2.13.2 (2026-12-19)](en/server-changelog.md#2132-2026-12-19)
 
 ## 2.13.1 (2026-12-19)
 
-- `prepare_inquiry_form` leaves a dog name or breed that looks like a phone number or an e-mail address (it contains `@` or at least six digits) out of the `inquiry` link and names its path in `omitted`, so such a value never travels in the link.
-- The upper end of a `get_price_quote` range also considers the surcharge for a puppy up to 12 months when the heat answer is not given, `no` or `male`; the answer text names an intact male dog or a puppy.
-- For the meeting service, `fullDays` of `check_availability`, of the `availability` part of `get_price_quote` and of the REST availability endpoint also lists the asked days the meeting rules refuse: Sundays and days sooner than the earliest meeting date. The tool schemas are unchanged.
+[2.13.1 (2026-12-19)](en/server-changelog.md#2131-2026-12-19)
 
 ## 2.13.0 (2026-12-19)
 
-- The new read-only tool `prepare_inquiry_form` returns an `inquiry` link and the paths of `omitted` fields. The person can finish the form without giving the assistant their contact details.
-- Assistants must ask for consent before requesting contact details. Without clear consent, they give the person the form link. Sending through `send_inquiry` still requires separate approval of the inquiry summary. Its schema is unchanged.
-- Form links can carry dog details, handover times, additional stays and a promo code. The form ignores contact details in the URL. Existing links still work.
-- `check_availability`, `get_price_quote` and `prepare_inquiry_form` refuse unknown keys by name without returning their values. The availability and quote REST endpoints return HTTP 400 with `unknown_parameter` and the parameter name.
+[2.13.0 (2026-12-19)](en/server-changelog.md#2130-2026-12-19)
 
 ## 2.12.0 (2026-12-18)
 
-- `/mcp` also serves MCP protocol revision 2026-07-28 beside the revisions it served before (2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 and 2024-10-07). A client that asks for 2026-07-28 is no longer refused with 400 and needs no fallback to the older `initialize`; an older client gets the same answers as before.
-- On 2026-07-28 the server offers the same four tools with the same schemas, the same server info and the same instructions. The tool entries carry no `execution`, and every `tools/call` result adds `resultType: "complete"`.
-- `subscriptions/listen` is answered with 404 and `-32601 Method not found`: the tools never change while the server runs, so there is nothing to subscribe to.
+[2.12.0 (2026-12-18)](en/server-changelog.md#2120-2026-12-18)
 
 ## 2.11.0 (2026-12-16)
 
-- `get_price_quote`: the deposit follows the hotel's new rule, stated in `deposit.rule`. `deposit.dueDays` is the number of days that would really be left to pay, so it can be shorter for a near arrival. The descriptions of `deposit` and `depositCzk` in `tools/list` still describe the previous rule; follow `deposit.rule`.
-- `get_price_quote`: when a `heat` answer is `no`, the text can add that a heat which ended shortly before the stay is not counted in the price.
-- `get_hotel_info`: the text names the surcharge for a puppy and the days after a heat that are still charged.
-- The tools have no field for a puppy or for a heat that has ended. Put such facts into `message` of `send_inquiry`.
+[2.11.0 (2026-12-16)](en/server-changelog.md#2110-2026-12-16)
 
 ## 2.9.0 (2026-12-15)
 
-- A refused tool call returns only the text and `isError: true`, without `structuredContent`. Clients that check `structuredContent` against the output schema no longer report error `-32602` instead of the reason.
-- A refused `send_inquiry` names every full day and every taken hour in its text.
+[2.9.0 (2026-12-15)](en/server-changelog.md#290-2026-12-15)
 
 ## 2.8.0 (2026-12-12)
 
-- `check_availability`: the description explains that a day missing from `fullDays` has room, but other rules can still rule it out.
-- `send_inquiry`: the field descriptions say which answers about the dog each service requires, and that omitting `newsletterOptOut` keeps the person's earlier choice.
-- `get_price_quote`: more exact descriptions of `depositCzk` and `depositCzkMax`.
+[2.8.0 (2026-12-12)](en/server-changelog.md#280-2026-12-12)
 
 ## 2.7.10 (2026-12-12)
 
-- Every tool carries its title in `annotations.title`.
-- `send_inquiry` has `destructiveHint: true`, because a repeated inquiry is merged into the existing one and `newsletterOptOut` can change an earlier choice.
+[2.7.10 (2026-12-12)](en/server-changelog.md#2710-2026-12-12)
 
 ## 2.7.9 (2026-12-12)
 
-- `send_inquiry`: descriptions for the fields of the person and the dog, with the weight limits of the dog sizes.
+[2.7.9 (2026-12-12)](en/server-changelog.md#279-2026-12-12)
 
 ## 2.7.7 (2026-12-11)
 
-- `get_price_quote` returns the deposit: `deposit` with its rule, and `depositCzk` and `depositCzkMax` for each room.
+[2.7.7 (2026-12-11)](en/server-changelog.md#277-2026-12-11)
 
 ## 2.7.5 (2026-12-11)
 
-- `get_price_quote`: new `heatSuppliesCzkMax` for panties and pads, `why` with the reason in words for each item of `notOffered`, and `ask` with the question to put to the person for each item of `missing`.
-- The texts explain that heat means a female dog in season.
+[2.7.5 (2026-12-11)](en/server-changelog.md#275-2026-12-11)
 
 ## 2.7.1 (2026-12-11)
 
-- `check_availability` returns `notOffered`, the rooms or the service the hotel does not sell for the given dates and dogs, and accepts the answer whether a dog is aggressive to other dogs.
-- `get_price_quote`: `czkMax` counts an unanswered size or heat answer at its most expensive value; new `sizeCzkMax`.
-- `get_hotel_info` returns the size surcharges and the prices of panties and pads for a female dog in heat.
+[2.7.1 (2026-12-11)](en/server-changelog.md#271-2026-12-11)
 
 ## 2.6.10 (2026-12-11)
 
-- First public version: `get_hotel_info`, `check_availability`, `get_price_quote` and `send_inquiry` over Streamable HTTP, without authentication. JSON-RPC batches are refused with status 400.
+[2.6.10 (2026-12-11)](en/server-changelog.md#2610-2026-12-11)

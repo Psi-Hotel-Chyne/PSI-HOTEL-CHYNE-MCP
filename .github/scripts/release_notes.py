@@ -6,8 +6,8 @@ from pathlib import Path
 from urllib.request import urlopen
 
 package = Path("example-server")
-version = json.loads((package / "package.json").read_text())["version"]
-lock = json.loads((package / "package-lock.json").read_text())
+version = json.loads((package / "package.json").read_text(encoding="utf-8"))["version"]
+lock = json.loads((package / "package-lock.json").read_text(encoding="utf-8"))
 if version != lock["version"] or version != lock["packages"][""]["version"]:
     sys.exit("Version mismatch between package.json and package-lock.json")
 
@@ -21,11 +21,11 @@ if not re.fullmatch(semver, version):
 if len(sys.argv) > 1 and sys.argv[1] != f"v{version}":
     sys.exit(f"Expected tag v{version}, got {sys.argv[1]}")
 
-sections = re.split(r"^##[ \t]+", Path("CHANGELOG.md").read_text(), flags=re.M)
+sections = re.split(r"^##[ \t]+", Path("docs/en/release-changelog.md").read_text(encoding="utf-8"), flags=re.M)
 matches = [s.partition("\n")[2].strip() for s in sections[1:]
            if s.split(maxsplit=1)[:1] == [version]]
-if len(matches) != 1 or not matches[0]:
-    sys.exit(f"Expected one non-empty CHANGELOG.md section for {version}")
+if len(matches) != 1 or not re.search(r'(?m)^- \S', matches[0]):
+    sys.exit(f"Expected one docs/en/release-changelog.md section with release notes for {version}")
 # Only a tagged release needs a live registry check. Ordinary CI stays offline.
 if len(sys.argv) > 1:
     registry = ("https://registry.modelcontextprotocol.io/v0.1/servers/"

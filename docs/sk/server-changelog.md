@@ -1,0 +1,81 @@
+# Zoznam zmien ostrého servera
+
+[English](../en/server-changelog.md) · [Česky](../cs/server-changelog.md) · **Slovenčina** · [Polski](../pl/server-changelog.md) · [Deutsch](../de/server-changelog.md) · [Українська](../uk/server-changelog.md)
+
+[Úvod](README.md) · [Pripojenie a príklady](connection.md) · [Príručka pre agentov AI](agent-guide.md) · [Nástroje](tools.md) · **Zmeny živého servera** · [História vydaní](release-changelog.md) · [Bezpečnosť](security.md)
+
+
+
+Zmeny ostrého MCP servera hotela na adrese `https://psihotelchyne.cz/mcp`, ktoré môže MCP klient alebo AI asistent spozorovať. Od verzie 2.13.2 ukážkový server a dokumentácia nasledujú verziu z MCP Registry. Poznámky k vydaniu nájdete v [CHANGELOG.sk.md](release-changelog.md).
+
+Ostrý server zdieľa svoje číslo verzie s webovou stránkou hotela, takže čísla, ktoré tu chýbajú, sú vydania bez výraznej zmeny MCP servera. Bežiaca verzia je v `serverInfo.version` odpovede `initialize`. Ceny a dostupnosť sa menia bez novej verzie. Dátumy sú v českom čase.
+
+## 2.13.2 (2026-12-19)
+
+- `prepare_inquiry_form` necháva propagačný kód, ktorý vyzerá ako telefónne číslo alebo e-mailová adresa (obsahuje `@` alebo aspoň šesť číslic), mimo odkazu `inquiry` a uvádza `promoCode` v `omitted`.
+- Kontrola mena psa, plemena a propagačného kódu počíta aj znaky plnej šírky a číslice ľubovoľného písma, takže `+４２０ １２３ ４５６ ７８９` alebo `jana＠example.com` tiež zostane mimo odkazu. Schémy nástrojov sa nezmenili.
+
+## 2.13.1 (2026-12-19)
+
+- `prepare_inquiry_form` necháva meno psa alebo plemeno, ktoré vyzerá ako telefónne číslo alebo e-mailová adresa (obsahuje `@` alebo aspoň šesť číslic), mimo odkazu `inquiry` a jeho cestu uvádza v `omitted`, takže takáto hodnota nikdy necestuje v odkaze.
+- Horná hranica rozsahu `get_price_quote` zohľadňuje aj príplatok za šteňa do 12 mesiacov, keď odpoveď o háraní nie je uvedená, je `no` alebo `male`; text odpovede uvádza nekastrovaného psa alebo šteňa.
+- Pri službe stretnutia `fullDays` nástroja `check_availability`, časti `availability` nástroja `get_price_quote` a REST koncového bodu dostupnosti tiež uvádza požadované dni, ktoré pravidlá stretnutia odmietajú: nedele a dni skôr ako najskorší dátum stretnutia. Schémy nástrojov sa nezmenili.
+
+## 2.13.0 (2026-12-19)
+
+- Nový nástroj iba na čítanie `prepare_inquiry_form` vracia odkaz `inquiry` a cesty polí `omitted`. Osoba môže formulár dokončiť bez toho, aby asistentovi poskytla svoje kontaktné údaje.
+- Asistenti musia pred požiadaním o kontaktné údaje požiadať o súhlas. Bez jasného súhlasu dajú osobe odkaz na formulár. Odoslanie cez `send_inquiry` stále vyžaduje osobitné schválenie súhrnu dopytu. Jeho schéma sa nezmenila.
+- Odkazy na formulár môžu prenášať údaje o psovi, časy odovzdania, ďalšie pobyty a propagačný kód. Formulár ignoruje kontaktné údaje v URL. Existujúce odkazy stále fungujú.
+- `check_availability`, `get_price_quote` a `prepare_inquiry_form` odmietnu neznáme kľúče podľa názvu bez toho, aby vrátili ich hodnoty. REST koncové body dostupnosti a cenovej ponuky vracajú HTTP 400 s `unknown_parameter` a názvom parametra.
+
+## 2.12.0 (2026-12-18)
+
+- `/mcp` obsluhuje aj revíziu protokolu MCP 2026-07-28 popri revíziách, ktoré obsluhoval predtým (2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 a 2024-10-07). Klient, ktorý požiada o 2026-07-28, už nie je odmietnutý s 400 a nepotrebuje návrat k staršiemu `initialize`; starší klient dostane rovnaké odpovede ako predtým.
+- Pri revízii 2026-07-28 server ponúka rovnaké štyri nástroje s rovnakými schémami, rovnakými informáciami o serveri a rovnakými pokynmi. Položky nástrojov nemajú `execution` a každý výsledok `tools/call` pridáva `resultType: "complete"`.
+- `subscriptions/listen` dostane odpoveď 404 a `-32601 Method not found`: nástroje sa počas behu servera nikdy nemenia, takže nie je na čo sa prihlásiť.
+
+## 2.11.0 (2026-12-16)
+
+- `get_price_quote`: záloha sa riadi novým pravidlom hotela uvedeným v `deposit.rule`. `deposit.dueDays` je počet dní, ktoré by skutočne zostávali na zaplatenie, takže pri blízkom príchode môže byť kratší. Opisy `deposit` a `depositCzk` v `tools/list` stále opisujú predchádzajúce pravidlo; riaďte sa `deposit.rule`.
+- `get_price_quote`: keď je odpoveď `heat` hodnota `no`, text môže doplniť, že háranie, ktoré skončilo krátko pred pobytom, sa do ceny nepočíta.
+- `get_hotel_info`: text uvádza príplatok za šteňa a dni po háraní, ktoré sa ešte účtujú.
+- Nástroje nemajú pole pre šteňa ani pre háranie, ktoré skončilo. Takéto skutočnosti vložte do `message` nástroja `send_inquiry`.
+
+## 2.9.0 (2026-12-15)
+
+- Odmietnuté volanie nástroja vracia iba text a `isError: true`, bez `structuredContent`. Klienti, ktorí kontrolujú `structuredContent` voči výstupnej schéme, už nehlásia chybu `-32602` namiesto dôvodu.
+- Odmietnutý `send_inquiry` uvedie vo svojom texte každý plný deň a každú obsadenú hodinu.
+
+## 2.8.0 (2026-12-12)
+
+- `check_availability`: opis vysvetľuje, že deň, ktorý v `fullDays` chýba, má miesto, ale iné pravidlá ho stále môžu vylúčiť.
+- `send_inquiry`: opisy polí hovoria, ktoré odpovede o psovi každá služba vyžaduje a že vynechanie `newsletterOptOut` zachová skoršiu voľbu osoby.
+- `get_price_quote`: presnejšie opisy `depositCzk` a `depositCzkMax`.
+
+## 2.7.10 (2026-12-12)
+
+- Každý nástroj nesie svoj názov v `annotations.title`.
+- `send_inquiry` má `destructiveHint: true`, pretože opakovaný dopyt sa zlúči s existujúcim a `newsletterOptOut` môže zmeniť skoršiu voľbu.
+
+## 2.7.9 (2026-12-12)
+
+- `send_inquiry`: opisy polí osoby a psa s hmotnostnými limitmi veľkostí psov.
+
+## 2.7.7 (2026-12-11)
+
+- `get_price_quote` vracia zálohu: `deposit` s pravidlom a `depositCzk` a `depositCzkMax` pre každú izbu.
+
+## 2.7.5 (2026-12-11)
+
+- `get_price_quote`: nové `heatSuppliesCzkMax` pre nohavičky a vložky, `why` s dôvodom slovami pri každej položke `notOffered` a `ask` s otázkou, ktorú treba položiť osobe, pri každej položke `missing`.
+- Texty vysvetľujú, že heat (háranie) znamená suku v háraní.
+
+## 2.7.1 (2026-12-11)
+
+- `check_availability` vracia `notOffered`, izby alebo službu, ktoré hotel pre dané dátumy a psov nepredáva, a prijíma odpoveď, či je pes agresívny voči iným psom.
+- `get_price_quote`: `czkMax` počíta nezodpovedanú veľkosť alebo odpoveď o háraní v ich najdrahšej hodnote; nové `sizeCzkMax`.
+- `get_hotel_info` vracia príplatky za veľkosť a ceny nohavičiek a vložiek pre suku v háraní.
+
+## 2.6.10 (2026-12-11)
+
+- Prvá verejná verzia: `get_hotel_info`, `check_availability`, `get_price_quote` a `send_inquiry` cez Streamable HTTP, bez autentifikácie. Dávky JSON-RPC sú odmietnuté so stavom 400.

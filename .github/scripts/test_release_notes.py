@@ -1,6 +1,7 @@
 """Exercise the tagged release check without contacting the public registry."""
 import io
 import json
+import re
 import runpy
 import sys
 import unittest
@@ -9,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 SCRIPT = Path(__file__).with_name("release_notes.py")
-VERSION = json.loads(Path("example-server/package.json").read_text())["version"]
+VERSION = json.loads(Path("example-server/package.json").read_text(encoding="utf-8"))["version"]
 NAME = "cz.psihotelchyne/dog-hotel"
 
 
@@ -21,7 +22,10 @@ class RegistryCheck(unittest.TestCase):
                 redirect_stdout(io.StringIO()) as notes:
             runpy.run_path(str(SCRIPT))
         fetch.assert_called_once()
-        self.assertTrue(notes.getvalue().strip())
+        changelog = Path("docs/en/release-changelog.md").read_text(encoding="utf-8")
+        expected = re.search(r"(?ms)^## " + re.escape(VERSION) + r" \([^\n]+\)\n(.*?)(?=^## |\Z)", changelog)
+        self.assertIsNotNone(expected)
+        self.assertEqual(notes.getvalue().strip(), expected[1].strip())
 
     def test_refuses_unverified_entry(self):
         for body in ({"name": NAME, "version": VERSION + ".1"},
@@ -36,18 +40,18 @@ class RegistryCheck(unittest.TestCase):
     def test_missing_empty_or_duplicate_notes_block_release(self):
         heading = f"## {VERSION} (2026-01-01)\n"
         original = Path.read_text
-        for notes in (None, "# No release", heading, (heading + "body\n") * 2):
+        for notes in (None, "# No release", heading, heading + "[See notes](release-changelog.md)\n", (heading + "- body\n") * 2):
             def read(path, *args, **kwargs):
-                if path == Path("CHANGELOG.md"):
+                if path == Path("docs/en/release-changelog.md"):
                     if notes is None:
-                        raise FileNotFoundError("CHANGELOG.md")
+                        raise FileNotFoundError("docs/en/release-changelog.md")
                     return notes
                 return original(path, *args, **kwargs)
 
             with self.subTest(notes=notes), patch.object(Path, "read_text", read), \
                     patch("urllib.request.urlopen") as fetch, \
                     patch.object(sys, "argv", [str(SCRIPT), "v" + VERSION]), \
-                    self.assertRaisesRegex((FileNotFoundError, SystemExit), "CHANGELOG.md"):
+                    self.assertRaisesRegex((FileNotFoundError, SystemExit), "docs/en/release-changelog.md"):
                 runpy.run_path(str(SCRIPT))
             fetch.assert_not_called()
 
