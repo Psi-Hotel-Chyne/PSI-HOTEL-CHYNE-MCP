@@ -1,4 +1,4 @@
-**[README-EN](README.md)** | **[README-CZ](README.cs.md)** | **[AGPL-3.0 license](LICENSE)**
+**English** · [Česky](README.cs.md) · [Slovenčina](README.sk.md) · [Polski](README.pl.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [AGPL-3.0](LICENSE)
 
 [![MCP Observatory risk grade](https://mcpobservatory.com/servers/github:Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/badge/risk-square.svg)](https://mcpobservatory.com/servers/github:Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/security)
 [![Better Stack Badge](https://incidents.betterstack.com/status-badges/v1/monitor/37bc9.svg)](https://incidents.betterstack.com/?utm_source=status_badge)
@@ -13,7 +13,7 @@
 
 # Psí hotel Chýně MCP server
 
-Psí hotel Chýně is a dog hotel in Chýně near Prague, Czech Republic. Its public Model Context Protocol (MCP) server provides hotel information, checks availability, estimates prices and sends non-binding inquiries.
+Psí hotel Chýně is a dog hotel in Chýně near Prague, Czech Republic. Its public Model Context Protocol (MCP) server provides hotel information, checks availability, estimates prices and sends non-binding inquiries. It also prepares a link to the inquiry form.
 
 ## Endpoint and transport
 
@@ -142,34 +142,68 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
   --data '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_price_quote","arguments":{"from":"2027-02-14","to":"2027-02-16","dogs":1}}}'
 ```
 
+
+### Prepare a form without sending an inquiry
+
+This example uses fictional stay details. Give the person the returned `inquiry` link unchanged and explain `omitted`. The link reserves nothing.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "tools/call",
+  "params": {
+    "name": "prepare_inquiry_form",
+    "arguments": {
+      "service": "stay",
+      "from": "2027-02-14",
+      "to": "2027-02-16",
+      "variant": "classic",
+      "dogCount": 1,
+      "dogs": [
+        {
+          "name": "Rex",
+          "breed": "mix",
+          "size": "medium",
+          "sex": "male",
+          "bite": "no"
+        }
+      ],
+      "language": "en"
+    }
+  }
+}
+```
+
 ## Rules for AI agents
 
 - Use the server only when a person asks you to look into the hotel's services for their dog or to ask the hotel for one of those services.
 - Show the person a summary of the inquiry and get a clear yes before calling `send_inquiry`. Set `confirmedByUser` to `true` only after that approval.
-- Ask for the person's phone number and e-mail address. Both are required. Never invent them.
+- Ask one question at a time, offer choices and skip answers already given. Ask about times, additional stays and a promo code only on request. Before requesting a name, phone number or e-mail address, obtain consent to use them for this inquiry. Without clear consent, use `prepare_inquiry_form` with stay details only, share its private `inquiry` link unchanged and explain `omitted`. The person supplies their contact details and submits the form. With consent, collect the contact details and obtain separate approval of the completed summary before calling `send_inquiry` once with `confirmedByUser: true`. All four read-only tools and URLs must remain free of personal contact details.
 - Use only facts the person gives you about the dog, including temperament, biting, heat and vaccination. `send_inquiry` has no field for vaccination; put it in `message`. Fill a field only with what the person told you.
 - Ask whether the person wants the hotel's news e-mails. Set `newsletterOptOut` to `true` if they decline.
 - Send the inquiry once. After a validation refusal, show the corrected summary and get fresh approval. At a rate limit, stop. If the outcome is unclear, give the person the hotel contact and do not resend automatically.
 - Present price ranges as estimates. The hotel confirms the final price.
-- Availability checks, quotes and inquiries reserve nothing. The inquiry is non-binding, and the hotel answers by phone or e-mail.
+- Availability checks, quotes, prepared form links and inquiries reserve nothing. The inquiry is non-binding, and the hotel answers by phone or e-mail.
 
 For a step-by-step conversation, see the [guide for AI agents](docs/agent-guide.md).
 
 ## Reference
+
+- [Security](SECURITY.md#english)
 
 - [Guide for AI agents](docs/agent-guide.md)
 - [Tool parameters and responses](docs/tools.md)
 - [GitHub release and example server](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/releases/latest). Starting with 2.13.2, GitHub releases use the MCP Registry version.
 - [Changes of the live server by version](docs/server-changelog.md)
 - [OpenAPI document of the same services as a REST API](https://psihotelchyne.cz/api/ai/openapi.json)
-- [This documentation in the wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/wiki)
+- [This documentation in the wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/wiki/Home)
 - [MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) (`cz.psihotelchyne/dog-hotel`)
-- [Česká verze](README.cs.md)
 
 ## Feedback and contributions
 
 - [Report a bug, suggest a change or ask a question](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues/new/choose). Issues are public. Leave out inquiry details.
-- [Report an accessibility barrier](ACCESSIBILITY.md) or [disclose a vulnerability privately](SECURITY.md).
+- [Report an accessibility barrier](ACCESSIBILITY.md) or [disclose a vulnerability privately](SECURITY.md#english).
 - [How to contribute](CONTRIBUTING.md) explains how to submit a patch through an issue and who can open a pull request.
 - [Code of conduct](CODE_OF_CONDUCT.md) and [change log](CHANGELOG.md).
 

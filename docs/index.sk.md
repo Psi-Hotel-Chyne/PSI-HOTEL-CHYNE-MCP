@@ -1,0 +1,71 @@
+---
+title: "MCP server pre Psí hotel Chýně"
+description: "Psí hotel Chýně je psí hotel v Chýni pri Prahe v Českej republike. Jeho verejný server Model Context Protocol (MCP) poskytuje informácie o hoteli, kontroluje dostupnosť, odhaduje ceny a odosiela nezáväzné dopyty. Dokáže tiež pripraviť odkaz na formulár nezáväznej požiadavky."
+---
+
+[English](index.md) · [Česky](cs.md) · **Slovenčina** · [Polski](index.pl.md) · [Deutsch](index.de.md) · [Українська](index.uk.md) · [AGPL-3.0](../LICENSE)
+
+[![MCP Observatory risk grade](https://mcpobservatory.com/servers/github:Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/badge/risk-square.svg)](https://mcpobservatory.com/servers/github:Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/security)
+[![Better Stack Badge](https://incidents.betterstack.com/status-badges/v1/monitor/37bc9.svg)](https://incidents.betterstack.com/?utm_source=status_badge)
+[![MCP Observatory: known vulnerabilities](https://mcpobservatory.com/servers/github:Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/badge/vulns-square.svg)](https://mcpobservatory.com/servers/github:Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/security)
+
+[![MCP Registry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0.1%2Fservers%2Fcz.psihotelchyne%252Fdog-hotel%2Fversions%2Flatest&query=%24.server.version&label=MCP+Registry&color=2ea44f&prefix=v)](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest)
+[![Toolpulse](https://toolpulse.avanciq.com/badge/cz-psihotelchyne-dog-hotel-7b9efa.svg)](https://toolpulse.avanciq.com/s/cz-psihotelchyne-dog-hotel-7b9efa/)
+[![Toolpulse seal](https://toolpulse.avanciq.com/seal/cz-psihotelchyne-dog-hotel-7b9efa.svg)](https://toolpulse.avanciq.com/api/seal/cz-psihotelchyne-dog-hotel-7b9efa)
+
+
+
+
+Psí hotel Chýně je psí hotel v Chýni pri Prahe v Českej republike. Jeho verejný server Model Context Protocol (MCP) poskytuje informácie o hoteli, kontroluje dostupnosť, odhaduje ceny a odosiela nezáväzné dopyty. Dokáže tiež pripraviť odkaz na formulár nezáväznej požiadavky.
+
+## Koncový bod a prenos
+
+- Webová stránka: [psihotelchyne.cz](https://psihotelchyne.cz)
+- Koncový bod MCP: `https://psihotelchyne.cz/mcp`
+- Prenos: MCP Streamable HTTP s použitím JSON-RPC 2.0 cez HTTP POST
+- Prístup: Nevyžaduje sa žiadna autentifikácia ani API kľúč.
+- Hlavičky požiadavky: `Content-Type: application/json` a `Accept: application/json, text/event-stream`
+- Typ obsahu odpovede: `application/json`
+
+## Nástroje
+
+| Nástroj | Názov | Iba na čítanie | Opis |
+| --- | --- | --- | --- |
+| `get_hotel_info` | Informácie o hoteli | Áno | Vracia služby hotela, jeho izby s cenami za 24 hodín v CZK, veľkostné triedy psov, pravidlo sezóny a príplatky, kontaktné údaje a odkazy na formulár dopytu, cenník a podmienky. |
+| `check_availability` | Skontrolovať dostupnosť | Áno | Hovorí, ktoré dni v rozsahu dátumov sú pre službu plné alebo zatvorené. |
+| `get_price_quote` | Získať orientačnú cenovú ponuku | Áno | Poskytuje orientačnú cenu (rozsah od czk po czkMax) za ponúkanú izbu alebo za službu bez izieb pre dátumy, počet psov a, ak sú známe, veľkosť, odpoveď o háraní a odpoveď o agresivite voči psom pri každom psovi, spolu s dostupnosťou rovnakých dátumov. |
+| `prepare_inquiry_form` | Pripraviť formulár dopytu | Áno | Vytvorí odkaz na formulár hotela iba z údajov o pobyte. |
+| `send_inquiry` | Odoslať nezáväzný dopyt | Nie | Odošle nezáväzný dopyt hotelu za osobu, ktorú zastupujete. |
+
+Aktuálne ceny získate nástrojom `get_hotel_info`.
+
+**Nevolajte `send_inquiry` na test. Odosiela skutočný dopyt hotelu.**
+
+Dopyt obsahuje osobné údaje a o tom, ako s nimi hotel zaobchádza, informujú [zásady ochrany súkromia](https://psihotelchyne.cz/sk/soukromi).
+
+Súkromie: nástroje `check_availability`, `get_price_quote` a `prepare_inquiry_form` prijímajú iba parametre pobytu (služba, izba, dátumy, počet psov a odpovede o každom psovi; `prepare_inquiry_form` aj meno a plemeno psa, časy odovzdania a propagačný kód); server odmietne akýkoľvek iný parameter. Odkaz na formulár dopytu, ktorý tieto nástroje vracajú, obsahuje iba tieto informácie a kontaktné polia formulára necháva prázdne. Iba nástroj `send_inquiry` prijíma meno, telefónne číslo a e-mailovú adresu. Pokyny servera vyžadujú, aby asistent pred ich požiadaním získal súhlas používateľa. Ak používateľ nesúhlasí, asistent nežiada kontaktné údaje a namiesto toho poskytne odkaz na formulár, kde ich používateľ zadá sám.
+
+## Pravidlá pre AI agentov
+
+- Server používajte iba vtedy, keď vás osoba požiada, aby ste sa pozreli na služby hotela pre jej psa alebo aby ste hotel požiadali o jednu z týchto služieb.
+- Ukážte osobe súhrn dopytu a pred volaním `send_inquiry` získajte jasné „áno“. `confirmedByUser` nastavte na `true` iba po tomto schválení.
+- Pýtajte sa po jednej otázke, ponúknite možnosti a preskočte už zodpovedané otázky. Na časy, ďalšie pobyty a zľavový kód sa pýtajte len na požiadanie. Pred vyžiadaním mena, telefónu alebo e-mailu získajte súhlas s ich použitím pre túto požiadavku. Bez jasného súhlasu použite `prepare_inquiry_form` iba s údajmi o pobyte, súkromný odkaz `inquiry` odovzdajte bez zmeny a vysvetlite `omitted`. Osoba doplní kontakt a odošle formulár sama. So súhlasom získajte kontaktné údaje a samostatné schválenie úplného súhrnu. Až potom raz zavolajte `send_inquiry` s `confirmedByUser: true`. Žiadny zo štyroch nástrojov na čítanie ani URL nesmie obsahovať osobné kontaktné údaje.
+- Používajte iba skutočnosti, ktoré vám osoba povie o psovi, vrátane povahy, uhryznutia, hárania a očkovania. `send_inquiry` nemá pole na očkovanie; vložte ho do `message`. Pole vyplňte iba tým, čo vám osoba povedala.
+- Spýtajte sa, či osoba chce e-mailové novinky hotela. Ak odmietne, nastavte `newsletterOptOut` na `true`.
+- Dopyt odošlite raz. Po odmietnutí typu validation ukážte opravený súhrn a získajte nové schválenie. Pri limite požiadaviek skončite. Ak je výsledok nejasný, dajte osobe kontakt na hotel a neodosielajte znova automaticky.
+- Cenové rozsahy uvádzajte ako odhady. Konečnú cenu potvrdzuje hotel.
+- Kontroly dostupnosti, cenové ponuky, pripravené odkazy na formulár ani dopyty nič nerezervujú. Dopyt je nezáväzný a hotel odpovie telefonicky alebo e-mailom.
+
+Postup rozhovoru krok za krokom nájdete v [sprievodcovi pre AI agentov](agent-guide.sk.md).
+
+## Referencie
+
+- [Bezpečnosť](../SECURITY.md#slovenčina)
+
+- [Sprievodca pre AI agentov](agent-guide.sk.md)
+- [Parametre a odpovede nástrojov](tools.sk.md)
+- [Vydanie na GitHube a ukážkový server](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/releases/latest). Od verzie 2.13.2 vydania na GitHube používajú verziu z MCP Registry.
+- [Zmeny ostrého servera podľa verzie](server-changelog.sk.md)
+- [Dokument OpenAPI tých istých služieb ako REST API](https://psihotelchyne.cz/api/ai/openapi.json)
+- [Táto dokumentácia na wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/wiki/SK-%C3%9Avod)
+- [Záznam v MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) (`cz.psihotelchyne/dog-hotel`)

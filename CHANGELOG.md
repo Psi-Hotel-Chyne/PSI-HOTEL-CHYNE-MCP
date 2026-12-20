@@ -1,5 +1,7 @@
 # Changelog
 
+**English** · [Česky](CHANGELOG.cs.md) · [Slovenčina](CHANGELOG.sk.md) · [Polski](CHANGELOG.pl.md) · [Deutsch](CHANGELOG.de.md) · [Українська](CHANGELOG.uk.md)
+
 Starting with 2.13.2, GitHub releases, documentation and the example server use the version published in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Earlier releases used independent numbering. See the [live server changelog](docs/server-changelog.md) for changes to the hosted tools.
 
 ## 2.13.2 (2026-12-20)

@@ -1,6 +1,6 @@
 # Guide for AI agents
 
-[Česky](./agent-guide.cs.md)
+**English** · [Česky](agent-guide.cs.md) · [Slovenčina](agent-guide.sk.md) · [Polski](agent-guide.pl.md) · [Deutsch](agent-guide.de.md) · [Українська](agent-guide.uk.md)
 
 This guide helps you advise a person who has asked about the hotel's services for their dog. It deliberately gives no prices, limits or conditions because they change. Use current sources.
 
@@ -19,7 +19,7 @@ This guide helps you advise a person who has asked about the hotel's services fo
 
 Ask for the dates and number of dogs, each dog's weight, whether a female dog is or may come in heat, and whether any dog has ever been aggressive to other dogs. Ask too whether the dog has already been to the hotel; the terms of stay say what applies before a first visit. Ask what matters to the person, such as walks, photos, privacy or budget. Use only their answers.
 
-Request a quote, discuss the offer, show an inquiry summary and obtain clear consent before sending the inquiry. Ask for personal contact details only when the person decides to send an inquiry. The three read tools have no fields for those details.
+Ask one question at a time, offer choices and skip answers already given. Ask about times, additional stays and a promo code only on request. Before requesting a name, phone number or e-mail address, obtain consent to use them for this inquiry. Without clear consent, use `prepare_inquiry_form` with stay details only, share its private `inquiry` link unchanged and explain `omitted`. The person supplies their contact details and submits the form. With consent, collect the contact details and obtain separate approval of the completed summary before calling `send_inquiry` once with `confirmedByUser: true`. All four read-only tools and URLs must remain free of personal contact details.
 
 ## Choosing a room
 
@@ -51,9 +51,9 @@ Use the person's language. Give the dates, room and indicative range in CZK, exp
 
 ## Before the inquiry
 
-Ask for the person's name, phone number and e-mail after they decide to inquire. Collect the service, dates, room where applicable, dogs' details, times where needed, and any questions or special needs. When the answer in `bite` is yes, ask the question of `biteDog` too. For more dogs than the tool reads records for, the hotel settles the details by phone; see [tool parameters](./tools.md). Use only details the person supplied. Ask about news e-mails. If the person declines, set `newsletterOptOut` to true. False or omission records no new choice and keeps any earlier preference.
+After consent to share contact details, ask for them. Collect the service, dates, room where applicable, dogs' details, times where needed, and any questions or special needs. When the answer in `bite` is yes, ask the question of `biteDog` too. For more dogs than the tool reads records for, the hotel settles the details by phone; see [tool parameters](tools.md). Use only details the person supplied. Ask about news e-mails. If the person declines, set `newsletterOptOut` to true. False or omission records no new choice and keeps any earlier preference.
 
-Put vaccination, special needs and the other facts without a field of their own into `message`, observing the length described in [tool parameters](./tools.md). Set `language` to the person's language when supported. Include `promoCode` only when the person supplied it. Show a summary including contact details, service, dates, room, dogs, times, message, promotion and newsletter choice as applicable. Get a clear yes before calling `send_inquiry`, and set `confirmedByUser` to true only then. If anything changes after that yes and before the call, show the updated summary and obtain a new yes. Do not correct or extend an inquiry already sent by sending another one; give the person the hotel contact.
+Put vaccination, special needs and the other facts without a field of their own into `message`, observing the length described in [tool parameters](tools.md). Set `language` to the person's language when supported. Include `promoCode` only when the person supplied it. Show a summary including contact details, service, dates, room, dogs, times, message, promotion and newsletter choice as applicable. Get a clear yes before calling `send_inquiry`, and set `confirmedByUser` to true only then. If anything changes after that yes and before the call, show the updated summary and obtain a new yes. Do not correct or extend an inquiry already sent by sending another one; give the person the hotel contact.
 
 ## After the inquiry
 

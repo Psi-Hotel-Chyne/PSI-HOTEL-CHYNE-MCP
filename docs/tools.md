@@ -1,10 +1,14 @@
 # MCP tools
 
+**English** · [Česky](tools.cs.md) · [Slovenčina](tools.sk.md) · [Polski](tools.pl.md) · [Deutsch](tools.de.md) · [Українська](tools.uk.md)
+
 The meaning columns reproduce descriptions from the schemas where provided.
 
 `check_availability`, `get_price_quote` and `prepare_inquiry_form` refuse unknown parameters by name without returning their values. Keep personal details out of these tools and all links.
 
 Before requesting a name, phone number or e-mail address, ask for consent to use them for this inquiry. Without a clear yes, give the person the link from `prepare_inquiry_form` so they can enter their own contact details. With consent, ask for approval of the completed summary separately before calling `send_inquiry`. The server cannot check whether consent was requested. `confirmedByUser` only signals approval of the inquiry.
+
+In the field `notOffered`, `term` is the position of a requested date range in a question covering several date ranges, with 1 for the first range.
 
 ## `get_hotel_info`
 

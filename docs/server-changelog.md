@@ -1,6 +1,8 @@
 # Live server changelog
 
-Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an MCP client or an AI assistant can notice. Since 2.13.2, the example server and documentation follow the MCP Registry version. See the release notes in [CHANGELOG.md](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/CHANGELOG.md).
+**English** · [Česky](server-changelog.cs.md) · [Slovenčina](server-changelog.sk.md) · [Polski](server-changelog.pl.md) · [Deutsch](server-changelog.de.md) · [Українська](server-changelog.uk.md)
+
+Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an MCP client or an AI assistant can notice. Since 2.13.2, the example server and documentation follow the MCP Registry version. See the release notes in [CHANGELOG.md](../CHANGELOG.md).
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 

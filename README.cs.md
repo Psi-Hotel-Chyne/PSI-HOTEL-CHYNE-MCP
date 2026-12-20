@@ -1,4 +1,4 @@
-**[README-EN](README.md)** | **[README-CZ](README.cs.md)** | **[AGPL-3.0 license](LICENSE)**
+[English](README.md) · **Česky** · [Slovenčina](README.sk.md) · [Polski](README.pl.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [AGPL-3.0](LICENSE)
 
 [![MCP Observatory risk grade](https://mcpobservatory.com/servers/github:Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/badge/risk-square.svg)](https://mcpobservatory.com/servers/github:Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/security)
 [![Better Stack Badge](https://incidents.betterstack.com/status-badges/v1/monitor/37bc9.svg)](https://incidents.betterstack.com/?utm_source=status_badge)
@@ -12,7 +12,7 @@
 
 # MCP server Psího hotelu Chýně
 
-Psí hotel Chýně se nachází v Chýni u Prahy v České republice. Jeho veřejný server využívá protokol MCP (Model Context Protocol) a poskytuje informace o hotelu, ověřuje dostupnost, počítá orientační ceny a odesílá nezávazné poptávky.
+Psí hotel Chýně se nachází v Chýni u Prahy v České republice. Jeho veřejný server využívá protokol MCP (Model Context Protocol) a poskytuje informace o hotelu, ověřuje dostupnost, počítá orientační ceny a odesílá nezávazné poptávky. Umí také připravit odkaz na poptávkový formulář.
 
 ## Adresa a způsob připojení
 
@@ -141,36 +141,70 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
   --data '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_price_quote","arguments":{"from":"2027-02-14","to":"2027-02-16","dogs":1}}}'
 ```
 
+
+### Příprava formuláře bez odeslání poptávky
+
+Příklad používá smyšlené údaje o pobytu. Předejte odkaz `inquiry` beze změny a vysvětlete `omitted`. Odkaz nic nerezervuje.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "tools/call",
+  "params": {
+    "name": "prepare_inquiry_form",
+    "arguments": {
+      "service": "stay",
+      "from": "2027-02-14",
+      "to": "2027-02-16",
+      "variant": "classic",
+      "dogCount": 1,
+      "dogs": [
+        {
+          "name": "Rex",
+          "breed": "mix",
+          "size": "medium",
+          "sex": "male",
+          "bite": "no"
+        }
+      ],
+      "language": "cs"
+    }
+  }
+}
+```
+
 ## Pravidla pro agenty AI
 
 - Server používejte jen na žádost osoby, která chce zjistit informace o službách hotelu pro svého psa nebo některou z nich poptat.
 - Než zavoláte `send_inquiry`, ukažte dané osobě souhrn poptávky a požádejte o výslovný souhlas. Až po jeho udělení nastavte `confirmedByUser` na `true`.
-- Vyžádejte si telefonní číslo a e-mailovou adresu dané osoby. Oba údaje jsou povinné. Nikdy si je nevymýšlejte.
+- Ptejte se po jedné otázce, nabídněte možnosti a přeskočte již zodpovězené otázky. Na časy, další pobyty a slevový kód se ptejte jen na vyžádání. Před vyžádáním jména, telefonu nebo e-mailu získejte souhlas s jejich použitím pro tuto poptávku. Bez jasného souhlasu použijte `prepare_inquiry_form` jen s údaji o pobytu, předejte soukromý odkaz `inquiry` beze změny a vysvětlete `omitted`. Člověk doplní kontakt a odešle formulář sám. Se souhlasem zjistěte kontakt a požádejte o samostatné schválení celého souhrnu. Teprve poté jednou zavolejte `send_inquiry` s `confirmedByUser: true`. Žádný ze čtyř nástrojů pro čtení ani URL nesmí obsahovat osobní kontaktní údaje.
 - Údaje o psovi, včetně povahy, kousání, hárání a očkování, přebírejte přímo od dané osoby. `send_inquiry` nemá pole pro očkování, uveďte ho v `message`. Pole vyplňujte jen podle údajů, které vám sdělila.
 - Zeptejte se, zda chce daná osoba dostávat novinky hotelu e-mailem. Pokud je odmítne, nastavte `newsletterOptOut` na `true`.
 - Poptávku odešlete jednou. Pokud server odmítne údaje, ukažte opravený souhrn a znovu požádejte o souhlas. Při dosažení limitu skončete. Pokud výsledek není jasný, předejte člověku kontakt na hotel a poptávku automaticky neopakujte.
 - Cenová rozpětí uvádějte jako orientační. Konečnou cenu potvrdí hotel.
-- Ověřením dostupnosti, výpočtem ceny ani odesláním poptávky nevzniká rezervace. Poptávka je nezávazná a hotel na ni odpoví telefonicky nebo e-mailem.
+- Ověřením dostupnosti, výpočtem ceny, vytvořením odkazu na formulář ani odesláním poptávky nevzniká rezervace. Poptávka je nezávazná a hotel na ni odpoví telefonicky nebo e-mailem.
 
 Postup rozhovoru najdete v [průvodci pro agenty AI](docs/agent-guide.cs.md).
 
 ## Podrobnosti
 
+- [Bezpečnost](SECURITY.md#česky)
+
 - [Průvodce pro agenty AI](docs/agent-guide.cs.md)
-- [Parametry nástrojů a jejich odpovědi](docs/tools.md)
+- [Parametry nástrojů a jejich odpovědi](docs/tools.cs.md)
 - [Vydání na GitHubu a ukázkový server](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/releases/latest). Od verze 2.13.2 používají vydání na GitHubu číslo z MCP Registry.
-- [Změny živého serveru podle verzí (anglicky)](docs/server-changelog.md)
+- [Změny živého serveru podle verzí](docs/server-changelog.cs.md)
 - [OpenAPI dokument stejných služeb jako REST API](https://psihotelchyne.cz/api/ai/openapi.json)
-- [Tato dokumentace ve wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/wiki)
+- [Tato dokumentace ve wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/wiki/%C3%9Avod)
 - [Záznam v MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) (`cz.psihotelchyne/dog-hotel`)
-- [English version](README.md)
 
 ## Zpětná vazba a příspěvky
 
 - [Nahlásit chybu, navrhnout změnu nebo položit dotaz](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues/new/choose). Hlášení jsou veřejná. Údaje z poptávek vynechte.
 - [Nahlásit překážku v přístupnosti](ACCESSIBILITY.md#česky) nebo [soukromě oznámit zranitelnost](SECURITY.md#česky).
 - [Jak přispět](CONTRIBUTING.md#česky) popisuje, jak poslat opravu přes issue a kdo může otevřít pull request.
-- [Kodex chování](CODE_OF_CONDUCT.md#česky) a [přehled změn](CHANGELOG.md).
+- [Kodex chování](CODE_OF_CONDUCT.md#česky) a [přehled změn](CHANGELOG.cs.md).
 
 ## Licence
 
@@ -179,4 +213,4 @@ Postup rozhovoru najdete v [průvodci pro agenty AI](docs/agent-guide.cs.md).
 Copyright © 2026 Psí hotel Chýně. Pod licencí GNU Affero General Public License, pouze verze 3, viz [LICENSE](LICENSE): kdo sdílí kopii, i upravenou, dá jejím příjemcům zdrojový kód pod stejnou licencí. Kdo dá upravenou verzi druhým k používání přes síť, nabídne zdrojový kód těmto uživatelům. Na název, logo a fotky hotelu se licence nevztahuje. Dodatečné podmínky, podmínky používání živého serveru a omezení odpovědnosti jsou v [NOTICE.md](NOTICE.md).
 
 Vyrobeno: Clamier.
-Pomocí nástrojů: Claude, Codex and Google a mého mozku.
+Pomocí nástrojů: Claude, Codex a Google a mého mozku.

@@ -1,6 +1,6 @@
 # Průvodce pro agenty AI
 
-[English](./agent-guide.md)
+[English](agent-guide.md) · **Česky** · [Slovenčina](agent-guide.sk.md) · [Polski](agent-guide.pl.md) · [Deutsch](agent-guide.de.md) · [Українська](agent-guide.uk.md)
 
 Tento průvodce vám pomůže poradit člověku, který se ptá na služby hotelu pro svého psa. Záměrně neuvádí ceny, limity ani podmínky, protože se mění. Používejte aktuální zdroje.
 
@@ -19,7 +19,7 @@ Tento průvodce vám pomůže poradit člověku, který se ptá na služby hotel
 
 Zeptejte se na termín a počet psů, váhu každého psa, zda fena hárá nebo by mohla hárat, a zda byl některý pes někdy agresivní vůči jiným psům. Zeptejte se také, jestli už pes v hotelu někdy byl. Co platí před první návštěvou, uvádějí podmínky pobytu. Zjistěte, na čem člověku záleží, například na procházkách, fotografiích, soukromí nebo rozpočtu. Vycházejte jen z jeho odpovědí.
 
-Získejte výpočet ceny, proberte nabídku, ukažte souhrn poptávky a před jejím odesláním získejte výslovný souhlas. Osobní kontaktní údaje si vyžádejte až po rozhodnutí poptávku odeslat. Tři nástroje pro čtení pro ně nemají pole.
+Ptejte se po jedné otázce, nabídněte možnosti a přeskočte již zodpovězené otázky. Na časy, další pobyty a slevový kód se ptejte jen na vyžádání. Před vyžádáním jména, telefonu nebo e-mailu získejte souhlas s jejich použitím pro tuto poptávku. Bez jasného souhlasu použijte `prepare_inquiry_form` jen s údaji o pobytu, předejte soukromý odkaz `inquiry` beze změny a vysvětlete `omitted`. Člověk doplní kontakt a odešle formulář sám. Se souhlasem zjistěte kontakt a požádejte o samostatné schválení celého souhrnu. Teprve poté jednou zavolejte `send_inquiry` s `confirmedByUser: true`. Žádný ze čtyř nástrojů pro čtení ani URL nesmí obsahovat osobní kontaktní údaje.
 
 ## Výběr pokoje
 
@@ -51,9 +51,9 @@ Odpovězte v jeho jazyce. Uveďte termín, pokoj a orientační rozpětí v Kč,
 
 ## Před odesláním poptávky
 
-Jakmile se člověk rozhodne poptávat, požádejte ho o jméno, telefon a e-mail. Zjistěte službu, termín, případně pokoj, údaje o psech, potřebné časy a případné dotazy nebo zvláštní potřeby. Pokud je odpověď v `bite` ano, položte i otázku pole `biteDog`. U většího počtu psů, než pro kolik nástroj čte údaje, domluví hotel podrobnosti telefonicky, viz [parametry nástrojů](./tools.md). Používejte jen údaje, které sdělil. Zeptejte se, zda chce dostávat novinky hotelu e-mailem. Pokud je odmítne, nastavte `newsletterOptOut` na true. Hodnota false ani vynechání nezaznamená novou volbu a předchozí preference zůstane.
+Po souhlasu se sdílením kontaktních údajů si je vyžádejte. Zjistěte službu, termín, případně pokoj, údaje o psech, potřebné časy a případné dotazy nebo zvláštní potřeby. Pokud je odpověď v `bite` ano, položte i otázku pole `biteDog`. U většího počtu psů, než pro kolik nástroj čte údaje, domluví hotel podrobnosti telefonicky, viz [parametry nástrojů](tools.cs.md). Používejte jen údaje, které sdělil. Zeptejte se, zda chce dostávat novinky hotelu e-mailem. Pokud je odmítne, nastavte `newsletterOptOut` na true. Hodnota false ani vynechání nezaznamená novou volbu a předchozí preference zůstane.
 
-Očkování, zvláštní potřeby a další údaje bez vlastního pole uveďte do `message` a dodržte délku popsanou v [parametrech nástrojů](./tools.md). Do `language` uveďte jazyk člověka, pokud je podporován. `promoCode` přidejte, jen pokud jej člověk sdělil. Ukažte souhrn s kontaktem, službou, termínem, pokojem, psy, časy, zprávou, slevovým kódem a volbou novinek podle potřeby. Před voláním `send_inquiry` získejte výslovné ano a teprve poté nastavte `confirmedByUser` na true. Pokud se po tomto ano a před odesláním něco změní, ukažte nový souhrn a požádejte o nové ano. Už odeslanou poptávku neopravujte ani nedoplňujte další poptávkou, předejte člověku kontakt na hotel.
+Očkování, zvláštní potřeby a další údaje bez vlastního pole uveďte do `message` a dodržte délku popsanou v [parametrech nástrojů](tools.cs.md). Do `language` uveďte jazyk člověka, pokud je podporován. `promoCode` přidejte, jen pokud jej člověk sdělil. Ukažte souhrn s kontaktem, službou, termínem, pokojem, psy, časy, zprávou, slevovým kódem a volbou novinek podle potřeby. Před voláním `send_inquiry` získejte výslovné ano a teprve poté nastavte `confirmedByUser` na true. Pokud se po tomto ano a před odesláním něco změní, ukažte nový souhrn a požádejte o nové ano. Už odeslanou poptávku neopravujte ani nedoplňujte další poptávkou, předejte člověku kontakt na hotel.
 
 ## Po odeslání poptávky
 
