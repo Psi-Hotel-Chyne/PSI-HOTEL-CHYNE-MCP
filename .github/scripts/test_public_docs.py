@@ -60,7 +60,6 @@ class PublicDocs(unittest.TestCase):
         ] + [
             ("https://incidents.betterstack.com/status-badges/v1/monitor/37bc9.svg",
              "https://incidents.betterstack.com/?utm_source=status_badge"),
-            (f"{PULSE}/badge/{SERVER}.svg", f"{PULSE}/s/{SERVER}/"),
             (f"{PULSE}/seal/{SERVER}.svg", f"{PULSE}/api/seal/{SERVER}"),
         ]
         for file in READMES:
