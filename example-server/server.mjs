@@ -68,7 +68,7 @@ const prefill = {
   variant: availability.variant,
   from: isDate,
   to: isDate,
-  dogCount: (value) => Number.isSafeInteger(value) || value === "more",
+  dogCount: oneOf(0, 1, 2, 3, 4, "more"),
   dogs: (dogs) => Array.isArray(dogs) && dogs.length <= 4 && dogs.every((dog) =>
     dog && typeof dog === "object" && !Array.isArray(dog) &&
     dogFields.name(dog.name) && dogFields.breed(dog.breed) &&

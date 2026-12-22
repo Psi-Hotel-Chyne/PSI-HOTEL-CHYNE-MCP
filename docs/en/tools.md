@@ -12,8 +12,6 @@ The meaning columns reproduce descriptions from the schemas where provided.
 
 Before requesting a name, phone number or e-mail address, ask for consent to use them for this inquiry. Without a clear yes, give the person the link from `prepare_inquiry_form` so they can enter their own contact details. With consent, ask for approval of the completed summary separately before calling `send_inquiry`. The server cannot check whether consent was requested. `confirmedByUser` only signals approval of the inquiry.
 
-In the field `notOffered`, `term` is the position of a requested date range in a question covering several date ranges, with 1 for the first range.
-
 ## `get_hotel_info`
 
 **Hotel information**
@@ -107,7 +105,7 @@ This tool accepts an empty object.
 
 **Check availability**
 
-Tells which days of a date range are full or closed for a service. fullDays covers only closed days and capacity: a day missing from it is open and has room, but the rules below can still rule it out. occupancy is a rough level (low, medium or high) or null. For the one-hour meeting, takenHours lists the start hours that are taken; a meeting also needs a day that is tomorrow or later and not a Sunday, and a start hour from 10:00 to 18:00 that is not in takenHours. notOffered lists the rooms, or the whole service, that the hotel does not sell for these dates, this number of dogs or a dog aggressive to other dogs; never offer them, not even on days missing from fullDays. The answer carries a link to the prefilled non-binding inquiry form. Read only; nothing is reserved.
+Tells which days of a date range are full or closed for a service. fullDays lists closed and full days: a day missing from it is open and has room, but the rules below can still rule it out. occupancy is a rough level (low, medium or high) or null. For day care and the one-hour meeting only the first day of the range is checked, so ask about one day at a time. For a meeting fullDays also lists that day when the meeting rules refuse it, and takenHours lists its start hours that are taken. A meeting needs a day that is tomorrow or later and not a Sunday, and a start hour from 10:00 to 18:00 that is not in takenHours. notOffered lists the rooms, or the whole service, that the hotel does not sell for these dates, this number of dogs or a dog aggressive to other dogs; never offer them, not even on days missing from fullDays. The answer carries a link to the prefilled non-binding inquiry form. Read only; nothing is reserved.
 
 Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHint: false`.
 
@@ -121,16 +119,16 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | `to` | string | Yes | | Last day, YYYY-MM-DD. |
 | `dogs` | integer | No | | Number of dogs; omitted means one. |
 | `sizes` | array of strings | No | Each item is `small`, `medium`, `large`, `giant`, or `""`. | Size of each dog, in order; an empty item means unknown. |
-| `bite` | array of strings | No | Each item is `no`, `yes`, or `""`. | Whether each dog has ever been aggressive to other dogs, in order, as the person said; an empty item means unanswered. A stay for a dog with yes is VIP only. |
+| `bite` | array of strings | No | Each item is `no`, `yes`, or `""`. | Whether each dog has ever been aggressive to other dogs, in order, as the person said; an empty item means unanswered. For 1 to 2 dogs, yes makes a stay VIP only. Above 2 dogs this answer is ignored; discuss details with the hotel by phone. |
 
 ### Output
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `fullDays` | array of strings | Dates that are full or closed, YYYY-MM-DD. |
+| `fullDays` | array of strings | Dates that are full or closed, YYYY-MM-DD; for day care and a meeting only the first day of the question is checked, and a meeting day its rules refuse is listed too. |
 | `occupancy` | string (`low`, `medium`, `high`) or null | Approximate occupancy level, or null when unavailable. |
 | `takenHours` | array of strings | Taken meeting start hours, HH:MM. |
-| `notOffered` | array of objects | Rooms, or the whole service, that the hotel does not sell for these dates, this number of dogs or a dog aggressive to other dogs, each with the reason; term names the term of a terms question. |
+| `notOffered` | array of objects | Rooms, or the whole service, that the hotel does not sell for these dates, this number of dogs or a dog aggressive to other dogs, each with the reason. |
 | `inquiry` | string | Link to the prefilled inquiry form, when available. |
 
 ### Fields in each `notOffered[]` item
@@ -159,7 +157,7 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | `to` | string | Yes | | Last day, YYYY-MM-DD. |
 | `dogs` | integer | No | | Number of dogs; omitted means one. |
 | `sizes` | array of strings | No | Each item is `small`, `medium`, `large`, `giant`, or `""`. | Size of each dog, in order; an empty item means unknown. |
-| `bite` | array of strings | No | Each item is `no`, `yes`, or `""`. | Whether each dog has ever been aggressive to other dogs, in order, as the person said; an empty item means unanswered. A stay for a dog with yes is VIP only. |
+| `bite` | array of strings | No | Each item is `no`, `yes`, or `""`. | Whether each dog has ever been aggressive to other dogs, in order, as the person said; an empty item means unanswered. For 1 to 2 dogs, yes makes a stay VIP only. Above 2 dogs this answer is ignored; discuss details with the hotel by phone. |
 | `heat` | array of strings | No | Each item is `now`, `soon`, `no`, `male`, `unknown`, or `""`. | Heat answer of each dog, in order; an empty item means unanswered. Heat means a female dog in season (oestrus, Czech: hárání), never the weather. |
 
 ### Output
@@ -173,9 +171,9 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | `currency` | string (`CZK`) | Currency of prices. |
 | `indicative` | boolean (`true`) | The quote is indicative and reserves nothing. |
 | `quotes` | array of objects | Indicative prices for offered rooms or the service. |
-| `notOffered` | array of objects | Rooms, or the whole service, that the hotel does not sell for these dates, this number of dogs or a dog aggressive to other dogs, each with the reason; term names the term of a terms question. Each item carries why, the reason in words; reason is its code. |
+| `notOffered` | array of objects | Rooms, or the whole service, that the hotel does not sell for these dates, this number of dogs or a dog aggressive to other dogs, each with the reason. Each item carries why, the reason in words; reason is its code. |
 | `missing` | array of objects | Dogs whose size or heat answer was not given. Their unanswered answers count as the cheapest in czk and as the most expensive in czkMax; ask the person and ask again for a firmer range. Each item carries ask, the question to put to the person. |
-| `deposit` | object or null | Deposit for a stay if confirmed today. If at least one room has a price, null means no deposit is due today. If no room has a price, null tells you nothing about the deposit. Follow deposit.rule and the [current terms](https://psihotelchyne.cz/podminky-pobytu). |
+| `deposit` | object or null | Deposit for a stay if the inquiry is sent and confirmed today. If at least one room has a price, null means that no deposit is asked for. If no room has a price, null tells you nothing about the deposit. Follow deposit.rule and the hotel's current terms of stay. |
 | `availability` | object | Availability for the same dates. |
 | `inquiry` | string or null | Prefilled inquiry form link, or null if unavailable. |
 
@@ -184,8 +182,8 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Room key, or null for a service without rooms. |
-| `depositCzk` | number or null | Lowest indicative deposit in CZK for this room if confirmed today. Use the returned amount and deposit.rule. Null when no deposit is requested. |
-| `depositCzkMax` | number or null | Highest indicative deposit in CZK for this room if confirmed today. Use the returned amount. Do not calculate it from czkMax. Null when no deposit is requested. |
+| `depositCzk` | number or null | Lowest indicative deposit in CZK for this room if the inquiry is sent and confirmed today. Use the returned amount and deposit.rule. Null when no deposit is requested. |
+| `depositCzkMax` | number or null | Highest indicative deposit in CZK for this room if the inquiry is sent and confirmed today. Use the returned amount. Do not calculate it from czkMax. Surcharges for an intact male or a puppy are not counted in it and raise the real deposit. Null when no deposit is requested. |
 | `czk` | number | Lowest indicative price of the whole stay in CZK. An unanswered size or heat answer counts as the cheapest one. The price is a range from czk to czkMax; the hotel confirms the final price. |
 | `czkMax` | number | Highest indicative price of the whole stay in CZK. An unanswered size or heat answer counts as the most expensive one. Equal to czk when range is false. |
 | `range` | boolean | Whether the maximum exceeds the minimum price. |
@@ -220,17 +218,17 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `percent` | number | Deposit percentage. |
-| `dueDays` | number | Actual number of days left to pay after the request. The payment period can be shorter when arrival is near. |
+| `dueDays` | number | Actual number of days left to pay after the deposit request. The payment period can be shorter when arrival is near. |
 | `rule` | string | Deposit and cancellation rules. |
 
 ### Fields in `availability`
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `fullDays` | array of strings | Dates that are full or closed, YYYY-MM-DD. |
+| `fullDays` | array of strings | Dates that are full or closed, YYYY-MM-DD; for day care and a meeting only the first day of the question is checked, and a meeting day its rules refuse is listed too. |
 | `occupancy` | string (`low`, `medium`, `high`) or null | Approximate occupancy level, or null when unavailable. |
 | `takenHours` | array of strings | Taken meeting start hours, HH:MM. |
-| `notOffered` | array of objects | Rooms, or the whole service, that the hotel does not sell for these dates, this number of dogs or a dog aggressive to other dogs, each with the reason; term names the term of a terms question. |
+| `notOffered` | array of objects | Rooms, or the whole service, that the hotel does not sell for these dates, this number of dogs or a dog aggressive to other dogs, each with the reason. |
 
 ## `prepare_inquiry_form`
 
@@ -252,7 +250,7 @@ The link contains the supplied dog details and promo code in its URL. Keep it pr
 | `from` | string | Yes | Up to 4000 characters | First day, YYYY-MM-DD. |
 | `to` | string | No | Up to 4000 characters | Last day, YYYY-MM-DD. Omitted for a single day. |
 | `variant` | string | No | `classic`, `premium`, `suite`, `vip` | Required room key for a stay; choose vip when any dog is aggressive to other dogs for 1 to 2 dogs. Omit for other services. |
-| `dogCount` | integer or string | Yes | Any integer or the string `more`. | Integer from 0 to 4, subject to the service rules; 0 is for a meeting. "more" means more than 2 dogs. Above 2, dog records are ignored and details are settled with the hotel by phone. |
+| `dogCount` | integer or string | Yes | Integer from 0 to 4 or the string `more`. | Integer from 0 to 4, subject to the service rules; 0 is for a meeting. "more" means more than 2 dogs. Above 2, dog records are ignored and details are settled with the hotel by phone. |
 | `dogs` | array of objects | Yes | Up to 4 items | Dog records in order, from zero to 4. Records are read only for 1 to 2 dogs; above 2, including "more", they are ignored and details are settled with the hotel by phone. |
 | `arrivalTime` | string | No | Up to 4000 characters | Drop-off as a whole hour from 08:00 to 20:00, or empty if agreed later. Required for daycare; for a meeting use a start hour from 10:00 to 18:00. |
 | `departureTime` | string | No | Up to 4000 characters | Pick-up as a whole hour from 08:00 to 20:00, or empty if agreed later. Required for daycare and strictly after arrival; for a meeting leave empty. |
@@ -302,11 +300,11 @@ Annotations are `readOnlyHint: false`, `destructiveHint: true`, and `openWorldHi
 | `from` | string | Yes | Up to 4000 characters | First day, YYYY-MM-DD. |
 | `to` | string | No | Up to 4000 characters | Last day, YYYY-MM-DD. Omitted for a single day. |
 | `variant` | string | No | `classic`, `premium`, `suite`, `vip` | Required room key for a stay; choose vip when any dog is aggressive to other dogs for 1 to 2 dogs. Omit for other services. |
-| `dogCount` | integer or string | Yes | Any integer or the string `more`. | Integer from 0 to 4, subject to the service rules; 0 is for a meeting. "more" means more than 2 dogs. Above 2, dog records are ignored and details are settled with the hotel by phone. |
+| `dogCount` | integer or string | Yes | Integer from 0 to 4 or the string `more`. | Integer from 0 to 4, subject to the service rules; 0 is for a meeting. "more" means more than 2 dogs. Above 2, dog records are ignored and details are settled with the hotel by phone. |
 | `dogs` | array of objects | Yes | Up to 4 items | Dog records in order, from zero to 4. Records are read only for 1 to 2 dogs; above 2, including "more", they are ignored and details are settled with the hotel by phone. |
 | `arrivalTime` | string | No | Up to 4000 characters | Drop-off as a whole hour from 08:00 to 20:00, or empty if agreed later. Required for daycare; for a meeting use a start hour from 10:00 to 18:00. |
 | `departureTime` | string | No | Up to 4000 characters | Pick-up as a whole hour from 08:00 to 20:00, or empty if agreed later. Required for daycare and strictly after arrival; for a meeting leave empty. |
-| `message` | string | No | Up to 4000 characters | Optional message for the hotel; the form accepts up to 2000 characters. |
+| `message` | string | No | Up to 2000 characters | Optional message for the hotel, up to 2000 characters. |
 | `language` | string | No | `cs`, `en`, `de`, `es`, `fr`, `it`, `pl`, `sk`, `ru`, `uk`, `zh` | Language of the inquiry; defaults to the site's default language. |
 | `promoCode` | string | No | Up to 80 characters | Optional promotion code supplied by the person. |
 | `newsletterOptOut` | boolean | No | `true`, `false` | True unsubscribes the person from the hotel's news e-mails. False or omitted sends no choice, so the person's earlier choice stays: a person who unsubscribed before stays unsubscribed. |

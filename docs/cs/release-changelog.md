@@ -8,6 +8,10 @@
 
 Od verze 2.13.2 používají vydání na GitHubu, dokumentace i ukázkový server verzi publikovanou v registru [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Starší vydání používala samostatné číslování. Změny hostovaných nástrojů najdete v [přehledu změn živého serveru](server-changelog.md).
 
+## 2.14.0 (2026-12-22)
+
+- Ukázkový server odmítne `dogCount` jiné než 0 až 4 nebo `more` dříve, než cokoli odešle, stejně jako živý server.
+
 ## 2.13.2 (2026-12-20)
 
 - GitHub nyní používá verzi z registru MCP Registry. Skok z 1.3.1 na 2.13.2 mění pouze číslování vydání. Všech pět schémat nástrojů i simulace poptávky zůstávají beze změny.

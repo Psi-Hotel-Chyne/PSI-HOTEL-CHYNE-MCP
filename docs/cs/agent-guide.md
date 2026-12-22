@@ -41,7 +41,7 @@ Některé údaje, které mohou změnit cenu nebo podmínky, nemají v nástrojí
 
 ## Když je termín plný
 
-`fullDays` obsahuje plné nebo uzavřené dny. `notOffered` obsahuje pokoje nebo službu, které se za zadaných okolností neprodávají. Před nabídkou pokoje ověřte, že žádný požadovaný den není v `fullDays` a pokoj ani služba nejsou v `notOffered`.
+`fullDays` obsahuje plné nebo uzavřené dny. U denního hlídání a schůzky se ověřuje jen první den dotazu a den schůzky je uveden i tehdy, když ho její pravidla nedovolují. `notOffered` obsahuje pokoje nebo službu, které se za zadaných okolností neprodávají. Před nabídkou pokoje ověřte, že žádný požadovaný den není v `fullDays` a pokoj ani služba nejsou v `notOffered`.
 
 Nástroj pro hledání nejbližšího termínu neexistuje. U pobytu se pomocí `check_availability` jednou zeptejte na širší období kolem požadovaných dat se stejným počtem psů, velikostmi a odpověďmi `bite`. Vyberte stejně dlouhé termíny bez dne z `fullDays`, nejbližší původnímu termínu jako první. Při výběru kandidátů ignorujte `notOffered` a `occupancy` za široké období. Každý termín, který chcete nabídnout, ověřte pomocí `get_price_quote` pro jeho přesná data a znovu zkontrolujte `fullDays` a `notOffered`. Nabídněte nejvýše tři takto ověřené možnosti. Neptejte se po jednotlivých dnech. Pokud server širší období odmítne jako `too_long`, `too_far` nebo `in_past`, zkraťte je nebo posuňte do přijímaného rozsahu. Čtecí nástroje odpovědí i na termín, který začíná dnes nebo dříve, ale poptávka ho odmítne. Nabízejte proto jen termíny, které začínají až po dnešním dni. U pokoje, který má `wholeHouse` true, není ani termín bez plných dnů potvrzený. Řekněte, že volný dům potvrdí hotel. O změně termínu rozhoduje člověk.
 

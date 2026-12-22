@@ -12,8 +12,6 @@ Stĺpce s významom preberajú opisy zo schém, ak sú uvedené.
 
 Predtým, než požiadate o meno, telefónne číslo alebo e-mailovú adresu, požiadajte o súhlas s ich použitím pre tento dopyt. Bez jasného „áno“ dajte osobe odkaz z nástroja `prepare_inquiry_form`, aby mohla svoje kontaktné údaje zadať sama. So súhlasom si pred volaním `send_inquiry` osobitne vyžiadajte schválenie vyplneného súhrnu. Server nemôže overiť, či bol súhlas vyžiadaný. `confirmedByUser` označuje iba schválenie dopytu.
 
-V poli `notOffered` označuje `term` poradie časového termínu pri otázke na viac termínov, 1 označuje prvý.
-
 ## `get_hotel_info`
 
 **Informácie o hoteli**
@@ -107,7 +105,7 @@ Tento nástroj prijíma prázdny objekt.
 
 **Skontrolovať dostupnosť**
 
-Hovorí, ktoré dni v rozsahu dátumov sú pre službu plné alebo zatvorené. fullDays pokrýva iba zatvorené dni a kapacitu: deň, ktorý v ňom chýba, je otvorený a má miesto, ale pravidlá nižšie ho môžu stále vylúčiť. occupancy je približná úroveň (low, medium alebo high) alebo null. Pri hodinovom stretnutí takenHours uvádza obsadené hodiny začiatku; stretnutie tiež potrebuje deň, ktorý je od zajtrajška alebo neskorší a nie je nedeľa, a hodinu začiatku od 10:00 do 18:00, ktorá nie je v takenHours. notOffered uvádza izby alebo celú službu, ktoré hotel pre tieto dátumy, tento počet psov alebo psa agresívneho voči iným psom nepredáva; nikdy ich neponúkajte, ani v dňoch, ktoré v fullDays chýbajú. Odpoveď obsahuje odkaz na predvyplnený nezáväzný formulár dopytu. Iba na čítanie; nič sa nerezervuje.
+Hovorí, ktoré dni v rozsahu dátumov sú pre službu plné alebo zatvorené. fullDays uvádza zatvorené a plné dni: deň, ktorý v ňom chýba, je otvorený a má miesto, ale pravidlá nižšie ho môžu stále vylúčiť. occupancy je približná úroveň (low, medium alebo high) alebo null. Pri dennej starostlivosti a hodinovom stretnutí sa overuje iba prvý deň rozsahu, preto sa pýtajte vždy na jeden deň. Pri stretnutí ho fullDays uvádza aj vtedy, keď ho pravidlá stretnutia nedovoľujú, a takenHours uvádza jeho obsadené hodiny začiatku. Stretnutie potrebuje deň, ktorý je od zajtrajška alebo neskorší a nie je nedeľa, a hodinu začiatku od 10:00 do 18:00, ktorá nie je v takenHours. notOffered uvádza izby alebo celú službu, ktoré hotel pre tieto dátumy, tento počet psov alebo psa agresívneho voči iným psom nepredáva; nikdy ich neponúkajte, ani v dňoch, ktoré v fullDays chýbajú. Odpoveď obsahuje odkaz na predvyplnený nezáväzný formulár dopytu. Iba na čítanie; nič sa nerezervuje.
 
 Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: false`.
 
@@ -121,16 +119,16 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 | `to` | string | Áno | | Posledný deň, YYYY-MM-DD. |
 | `dogs` | integer | Nie | | Počet psov; ak chýba, znamená jeden. |
 | `sizes` | array of strings | Nie | Každá položka je `small`, `medium`, `large`, `giant` alebo `""`. | Veľkosť každého psa v poradí; prázdna položka znamená neznámu. |
-| `bite` | array of strings | Nie | Každá položka je `no`, `yes` alebo `""`. | Či bol každý pes niekedy agresívny voči iným psom, v poradí, ako to osoba uviedla; prázdna položka znamená nezodpovedané. Pobyt pre psa s hodnotou yes je iba VIP. |
+| `bite` | array of strings | Nie | Každá položka je `no`, `yes` alebo `""`. | Či bol každý pes niekedy agresívny voči iným psom, v poradí, ako to osoba uviedla; prázdna položka znamená nezodpovedané. Pri 1 až 2 psoch hodnota yes znamená, že pobyt je iba VIP. Pri viac ako 2 psoch sa táto odpoveď ignoruje; podrobnosti dohodnite s hotelom telefonicky. |
 
 ### Výstup
 
 | Pole | Typ | Význam |
 | --- | --- | --- |
-| `fullDays` | array of strings | Dátumy, ktoré sú plné alebo zatvorené, YYYY-MM-DD. |
+| `fullDays` | array of strings | Dátumy, ktoré sú plné alebo zatvorené, YYYY-MM-DD; pri dennej starostlivosti a stretnutí sa overuje iba prvý deň otázky a deň stretnutia je uvedený aj vtedy, keď ho jeho pravidlá nedovoľujú. |
 | `occupancy` | string (`low`, `medium`, `high`) or null | Približná úroveň obsadenosti alebo null, ak nie je dostupná. |
 | `takenHours` | array of strings | Obsadené hodiny začiatku stretnutí, HH:MM. |
-| `notOffered` | array of objects | Izby alebo celá služba, ktoré hotel pre tieto dátumy, tento počet psov alebo psa agresívneho voči iným psom nepredáva, každá s dôvodom; term označuje poradie termínu pri otázke na viac termínov. |
+| `notOffered` | array of objects | Izby alebo celá služba, ktoré hotel pre tieto dátumy, tento počet psov alebo psa agresívneho voči iným psom nepredáva, každá s dôvodom. |
 | `inquiry` | string | Odkaz na predvyplnený formulár dopytu, ak je dostupný. |
 
 ### Polia v každej položke `notOffered[]`
@@ -159,7 +157,7 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 | `to` | string | Áno | | Posledný deň, YYYY-MM-DD. |
 | `dogs` | integer | Nie | | Počet psov; ak chýba, znamená jeden. |
 | `sizes` | array of strings | Nie | Každá položka je `small`, `medium`, `large`, `giant` alebo `""`. | Veľkosť každého psa v poradí; prázdna položka znamená neznámu. |
-| `bite` | array of strings | Nie | Každá položka je `no`, `yes` alebo `""`. | Či bol každý pes niekedy agresívny voči iným psom, v poradí, ako to osoba uviedla; prázdna položka znamená nezodpovedané. Pobyt pre psa s hodnotou yes je iba VIP. |
+| `bite` | array of strings | Nie | Každá položka je `no`, `yes` alebo `""`. | Či bol každý pes niekedy agresívny voči iným psom, v poradí, ako to osoba uviedla; prázdna položka znamená nezodpovedané. Pri 1 až 2 psoch hodnota yes znamená, že pobyt je iba VIP. Pri viac ako 2 psoch sa táto odpoveď ignoruje; podrobnosti dohodnite s hotelom telefonicky. |
 | `heat` | array of strings | Nie | Každá položka je `now`, `soon`, `no`, `male`, `unknown` alebo `""`. | Odpoveď o háraní pri každom psovi v poradí; prázdna položka znamená nezodpovedané. Výraz heat (háranie) znamená suku v háraní (oestrus, po česky hárání), nikdy nie počasie. |
 
 ### Výstup
@@ -173,9 +171,9 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 | `currency` | string (`CZK`) | Mena cien. |
 | `indicative` | boolean (`true`) | Ponuka je orientačná a nič nerezervuje. |
 | `quotes` | array of objects | Orientačné ceny za ponúkané izby alebo za službu. |
-| `notOffered` | array of objects | Izby alebo celá služba, ktoré hotel pre tieto dátumy, tento počet psov alebo psa agresívneho voči iným psom nepredáva, každá s dôvodom; term označuje poradie termínu pri otázke na viac termínov. Každá položka obsahuje why, dôvod slovami; reason je jeho kód. |
+| `notOffered` | array of objects | Izby alebo celá služba, ktoré hotel pre tieto dátumy, tento počet psov alebo psa agresívneho voči iným psom nepredáva, každá s dôvodom. Každá položka obsahuje why, dôvod slovami; reason je jeho kód. |
 | `missing` | array of objects | Psy, pri ktorých nebola uvedená veľkosť ani odpoveď o háraní. Ich nezodpovedané odpovede sa v czk počítajú ako najlacnejšie a v czkMax ako najdrahšie; opýtajte sa osoby a potom sa opýtajte znova pre presnejší rozsah. Každá položka obsahuje ask, otázku, ktorú treba osobe položiť. |
-| `deposit` | object or null | Záloha za pobyt, ak sa potvrdí dnes. Ak má aspoň jedna izba cenu, null znamená, že dnes nie je splatná žiadna záloha. Ak cenu nemá žiadna izba, null vám o zálohe nič nehovorí. Riaďte sa deposit.rule a [aktuálnymi podmienkami](https://psihotelchyne.cz/podminky-pobytu). |
+| `deposit` | object or null | Záloha za pobyt, ak sa dopyt dnes odošle aj potvrdí. Ak má aspoň jedna izba cenu, null znamená, že sa záloha nežiada. Ak cenu nemá žiadna izba, null vám o zálohe nič nehovorí. Riaďte sa deposit.rule a [aktuálnymi podmienkami](https://psihotelchyne.cz/podminky-pobytu). |
 | `availability` | object | Dostupnosť pre rovnaké dátumy. |
 | `inquiry` | string or null | Odkaz na predvyplnený formulár dopytu alebo null, ak nie je dostupný. |
 
@@ -184,8 +182,8 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 | Pole | Typ | Význam |
 | --- | --- | --- |
 | `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Kľúč izby alebo null pri službe bez izieb. |
-| `depositCzk` | number or null | Najnižšia orientačná záloha v CZK pre túto izbu, ak sa potvrdí dnes. Použite vrátenú sumu a deposit.rule. Null, keď sa žiadna záloha nežiada. |
-| `depositCzkMax` | number or null | Najvyššia orientačná záloha v CZK pre túto izbu, ak sa potvrdí dnes. Použite vrátenú sumu. Nevypočítavajte ju z czkMax. Null, keď sa žiadna záloha nežiada. |
+| `depositCzk` | number or null | Najnižšia orientačná záloha v CZK pre túto izbu, ak sa dopyt dnes odošle aj potvrdí. Použite vrátenú sumu a deposit.rule. Null, keď sa žiadna záloha nežiada. |
+| `depositCzkMax` | number or null | Najvyššia orientačná záloha v CZK pre túto izbu, ak sa dopyt dnes odošle aj potvrdí. Použite vrátenú sumu. Nevypočítavajte ju z czkMax. Príplatky za nekastrovaného psa a za šteňa v nej nie sú započítané a skutočnú zálohu zvyšujú. Null, keď sa žiadna záloha nežiada. |
 | `czk` | number | Najnižšia orientačná cena celého pobytu v CZK. Nezodpovedaná veľkosť alebo odpoveď o háraní sa počíta ako najlacnejšia. Cena je rozsah od czk po czkMax; konečnú cenu potvrdzuje hotel. |
 | `czkMax` | number | Najvyššia orientačná cena celého pobytu v CZK. Nezodpovedaná veľkosť alebo odpoveď o háraní sa počíta ako najdrahšia. Rovná sa czk, keď je range false. |
 | `range` | boolean | Či maximum prevyšuje minimálnu cenu. |
@@ -220,17 +218,17 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 | Pole | Typ | Význam |
 | --- | --- | --- |
 | `percent` | number | Percento zálohy. |
-| `dueDays` | number | Skutočný počet dní, ktoré zostávajú na zaplatenie po dopyte. Lehota na zaplatenie môže byť kratšia, keď je príchod blízko. |
+| `dueDays` | number | Skutočný počet dní, ktoré zostávajú na zaplatenie po vyžiadaní zálohy. Lehota na zaplatenie môže byť kratšia, keď je príchod blízko. |
 | `rule` | string | Pravidlá zálohy a zrušenia. |
 
 ### Polia v objekte `availability`
 
 | Pole | Typ | Význam |
 | --- | --- | --- |
-| `fullDays` | array of strings | Dátumy, ktoré sú plné alebo zatvorené, YYYY-MM-DD. |
+| `fullDays` | array of strings | Dátumy, ktoré sú plné alebo zatvorené, YYYY-MM-DD; pri dennej starostlivosti a stretnutí sa overuje iba prvý deň otázky a deň stretnutia je uvedený aj vtedy, keď ho jeho pravidlá nedovoľujú. |
 | `occupancy` | string (`low`, `medium`, `high`) or null | Približná úroveň obsadenosti alebo null, ak nie je dostupná. |
 | `takenHours` | array of strings | Obsadené hodiny začiatku stretnutí, HH:MM. |
-| `notOffered` | array of objects | Izby alebo celá služba, ktoré hotel pre tieto dátumy, tento počet psov alebo psa agresívneho voči iným psom nepredáva, každá s dôvodom; term označuje poradie termínu pri otázke na viac termínov. |
+| `notOffered` | array of objects | Izby alebo celá služba, ktoré hotel pre tieto dátumy, tento počet psov alebo psa agresívneho voči iným psom nepredáva, každá s dôvodom. |
 
 ## `prepare_inquiry_form`
 
@@ -252,7 +250,7 @@ Odkaz obsahuje v svojej URL dodané údaje o psovi a propagačný kód. Uchovajt
 | `from` | string | Áno | Najviac 4000 znakov | Prvý deň, YYYY-MM-DD. |
 | `to` | string | Nie | Najviac 4000 znakov | Posledný deň, YYYY-MM-DD. Ak chýba, ide o jeden deň. |
 | `variant` | string | Nie | `classic`, `premium`, `suite`, `vip` | Povinný kľúč izby pri pobyte; zvoľte vip, keď je pri 1 až 2 psoch niektorý pes agresívny voči iným psom. Pri iných službách ho vynechajte. |
-| `dogCount` | integer or string | Áno | Ľubovoľné celé číslo alebo reťazec `more`. | Celé číslo od 0 do 4 podľa pravidiel služby; 0 je pre stretnutie. "more" znamená viac ako 2 psy. Pri viac ako 2 psoch sa záznamy o psoch ignorujú a podrobnosti sa dohodnú s hotelom telefonicky. |
+| `dogCount` | integer or string | Áno | Celé číslo od 0 do 4 alebo reťazec `more`. | Celé číslo od 0 do 4 podľa pravidiel služby; 0 je pre stretnutie. "more" znamená viac ako 2 psy. Pri viac ako 2 psoch sa záznamy o psoch ignorujú a podrobnosti sa dohodnú s hotelom telefonicky. |
 | `dogs` | array of objects | Áno | Najviac 4 položky | Záznamy o psoch v poradí, od nuly do 4. Záznamy sa čítajú iba pri 1 až 2 psoch; pri viac ako 2, vrátane "more", sa ignorujú a podrobnosti sa dohodnú s hotelom telefonicky. |
 | `arrivalTime` | string | Nie | Najviac 4000 znakov | Odovzdanie psa ako celá hodina od 08:00 do 20:00 alebo prázdne, ak sa dohodne neskôr. Povinné pre dennú starostlivosť; pri stretnutí použite hodinu začiatku od 10:00 do 18:00. |
 | `departureTime` | string | Nie | Najviac 4000 znakov | Vyzdvihnutie psa ako celá hodina od 08:00 do 20:00 alebo prázdne, ak sa dohodne neskôr. Povinné pre dennú starostlivosť a striktne po príchode; pri stretnutí ponechajte prázdne. |
@@ -302,11 +300,11 @@ Anotácie sú `readOnlyHint: false`, `destructiveHint: true` a `openWorldHint: f
 | `from` | string | Áno | Najviac 4000 znakov | Prvý deň, YYYY-MM-DD. |
 | `to` | string | Nie | Najviac 4000 znakov | Posledný deň, YYYY-MM-DD. Ak chýba, ide o jeden deň. |
 | `variant` | string | Nie | `classic`, `premium`, `suite`, `vip` | Povinný kľúč izby pri pobyte; zvoľte vip, keď je pri 1 až 2 psoch niektorý pes agresívny voči iným psom. Pri iných službách ho vynechajte. |
-| `dogCount` | integer or string | Áno | Ľubovoľné celé číslo alebo reťazec `more`. | Celé číslo od 0 do 4 podľa pravidiel služby; 0 je pre stretnutie. "more" znamená viac ako 2 psy. Pri viac ako 2 psoch sa záznamy o psoch ignorujú a podrobnosti sa dohodnú s hotelom telefonicky. |
+| `dogCount` | integer or string | Áno | Celé číslo od 0 do 4 alebo reťazec `more`. | Celé číslo od 0 do 4 podľa pravidiel služby; 0 je pre stretnutie. "more" znamená viac ako 2 psy. Pri viac ako 2 psoch sa záznamy o psoch ignorujú a podrobnosti sa dohodnú s hotelom telefonicky. |
 | `dogs` | array of objects | Áno | Najviac 4 položky | Záznamy o psoch v poradí, od nuly do 4. Záznamy sa čítajú iba pri 1 až 2 psoch; pri viac ako 2, vrátane "more", sa ignorujú a podrobnosti sa dohodnú s hotelom telefonicky. |
 | `arrivalTime` | string | Nie | Najviac 4000 znakov | Odovzdanie psa ako celá hodina od 08:00 do 20:00 alebo prázdne, ak sa dohodne neskôr. Povinné pre dennú starostlivosť; pri stretnutí použite hodinu začiatku od 10:00 do 18:00. |
 | `departureTime` | string | Nie | Najviac 4000 znakov | Vyzdvihnutie psa ako celá hodina od 08:00 do 20:00 alebo prázdne, ak sa dohodne neskôr. Povinné pre dennú starostlivosť a striktne po príchode; pri stretnutí ponechajte prázdne. |
-| `message` | string | Nie | Najviac 4000 znakov | Voliteľná správa pre hotel; formulár prijíma najviac 2000 znakov. |
+| `message` | string | Nie | Najviac 2000 znakov | Voliteľná správa pre hotel, najviac 2000 znakov. |
 | `language` | string | Nie | `cs`, `en`, `de`, `es`, `fr`, `it`, `pl`, `sk`, `ru`, `uk`, `zh` | Jazyk dopytu; predvolene jazyk webovej stránky. |
 | `promoCode` | string | Nie | Najviac 80 znakov | Voliteľný propagačný kód, ktorý poskytla osoba. |
 | `newsletterOptOut` | boolean | Nie | `true`, `false` | True odhlási osobu z e-mailových noviniek hotela. False alebo vynechanie neposiela žiadnu voľbu, takže predchádzajúca voľba osoby zostáva: osoba, ktorá sa predtým odhlásila, zostáva odhlásená. |

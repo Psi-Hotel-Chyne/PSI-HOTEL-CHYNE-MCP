@@ -12,8 +12,6 @@ Die Spalten Bedeutung geben die Beschreibungen aus den Schemas wieder, soweit vo
 
 Bevor Sie einen Namen, eine Telefonnummer oder eine E-Mail-Adresse erfragen, holen Sie die Einwilligung ein, diese für diese Anfrage zu verwenden. Ohne ein klares Ja geben Sie der Person den Link aus `prepare_inquiry_form`, damit sie ihre eigenen Kontaktdaten selbst eintragen kann. Mit Einwilligung bitten Sie vor dem Aufruf von `send_inquiry` gesondert um Zustimmung zur fertigen Zusammenfassung. Der Server kann nicht prüfen, ob eine Einwilligung eingeholt wurde. `confirmedByUser` signalisiert nur die Zustimmung zur Anfrage.
 
-Im Feld `notOffered` bezeichnet `term` die Position des Zeitraums in einer Anfrage für mehrere Zeiträume, 1 bezeichnet den ersten.
-
 ## `get_hotel_info`
 
 **Hotelinformationen**
@@ -107,7 +105,7 @@ Dieses Werkzeug akzeptiert ein leeres Objekt.
 
 **Verfügbarkeit prüfen**
 
-Gibt an, welche Tage eines Zeitraums für eine Leistung ausgebucht oder geschlossen sind. fullDays umfasst nur geschlossene Tage und die Kapazität: ein Tag, der darin fehlt, ist offen und hat Platz, doch die Regeln unten können ihn dennoch ausschließen. occupancy ist eine grobe Stufe (low, medium oder high) oder null. Beim einstündigen Meeting listet takenHours die belegten Startstunden; ein Meeting braucht außerdem einen Tag, der morgen oder später liegt und kein Sonntag ist, sowie eine Startstunde von 10:00 bis 18:00, die nicht in takenHours steht. notOffered listet die Zimmer oder die ganze Leistung, die das Hotel für diese Daten, diese Anzahl Hunde oder einen anderen Hunden gegenüber aggressiven Hund nicht verkauft; bieten Sie diese niemals an, auch nicht an Tagen, die in fullDays fehlen. Die Antwort enthält einen Link zum vorausgefüllten unverbindlichen Anfrageformular. Nur lesend; es wird nichts reserviert.
+Gibt an, welche Tage eines Zeitraums für eine Leistung ausgebucht oder geschlossen sind. fullDays listet geschlossene und ausgebuchte Tage: ein Tag, der darin fehlt, ist offen und hat Platz, doch die Regeln unten können ihn dennoch ausschließen. occupancy ist eine grobe Stufe (low, medium oder high) oder null. Bei der Tagesbetreuung und beim einstündigen Meeting wird nur der erste Tag des Zeitraums geprüft, fragen Sie daher immer nach einem einzelnen Tag. Bei einem Meeting nennt fullDays ihn auch dann, wenn die Regeln des Meetings ihn nicht zulassen, und takenHours listet seine belegten Startstunden. Ein Meeting braucht einen Tag, der morgen oder später liegt und kein Sonntag ist, sowie eine Startstunde von 10:00 bis 18:00, die nicht in takenHours steht. notOffered listet die Zimmer oder die ganze Leistung, die das Hotel für diese Daten, diese Anzahl Hunde oder einen anderen Hunden gegenüber aggressiven Hund nicht verkauft; bieten Sie diese niemals an, auch nicht an Tagen, die in fullDays fehlen. Die Antwort enthält einen Link zum vorausgefüllten unverbindlichen Anfrageformular. Nur lesend; es wird nichts reserviert.
 
 Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWorldHint: false`.
 
@@ -121,16 +119,16 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 | `to` | string | Ja | | Letzter Tag, YYYY-MM-DD. |
 | `dogs` | integer | Nein | | Anzahl der Hunde; fehlt sie, gilt einer. |
 | `sizes` | array of strings | Nein | Jeder Eintrag ist `small`, `medium`, `large`, `giant` oder `""`. | Größe jedes Hundes, in der Reihenfolge; ein leerer Eintrag bedeutet unbekannt. |
-| `bite` | array of strings | Nein | Jeder Eintrag ist `no`, `yes` oder `""`. | Ob jeder Hund jemals anderen Hunden gegenüber aggressiv war, in der Reihenfolge, wie die Person es angegeben hat; ein leerer Eintrag bedeutet unbeantwortet. Ein Aufenthalt für einen Hund mit yes ist nur als VIP möglich. |
+| `bite` | array of strings | Nein | Jeder Eintrag ist `no`, `yes` oder `""`. | Ob jeder Hund jemals anderen Hunden gegenüber aggressiv war, in der Reihenfolge, wie die Person es angegeben hat; ein leerer Eintrag bedeutet unbeantwortet. Bei 1 bis 2 Hunden macht yes einen Aufenthalt nur als VIP möglich. Bei mehr als 2 Hunden wird diese Antwort ignoriert; besprechen Sie die Details telefonisch mit dem Hotel. |
 
 ### Ausgabe
 
 | Feld | Typ | Bedeutung |
 | --- | --- | --- |
-| `fullDays` | array of strings | Daten, die ausgebucht oder geschlossen sind, YYYY-MM-DD. |
+| `fullDays` | array of strings | Daten, die ausgebucht oder geschlossen sind, YYYY-MM-DD; bei der Tagesbetreuung und einem Meeting wird nur der erste Tag der Anfrage geprüft, und ein Meetingtag wird auch dann genannt, wenn dessen Regeln ihn nicht zulassen. |
 | `occupancy` | string (`low`, `medium`, `high`) or null | Ungefähre Auslastungsstufe oder null, wenn nicht verfügbar. |
 | `takenHours` | array of strings | Belegte Meeting-Startstunden, HH:MM. |
-| `notOffered` | array of objects | Zimmer oder die ganze Leistung, die das Hotel für diese Daten, diese Anzahl Hunde oder einen anderen Hunden gegenüber aggressiven Hund nicht verkauft, jeweils mit dem Grund; term gibt die Position des Zeitraums in einer Anfrage für mehrere Zeiträume an. |
+| `notOffered` | array of objects | Zimmer oder die ganze Leistung, die das Hotel für diese Daten, diese Anzahl Hunde oder einen anderen Hunden gegenüber aggressiven Hund nicht verkauft, jeweils mit dem Grund. |
 | `inquiry` | string | Link zum vorausgefüllten Anfrageformular, wenn verfügbar. |
 
 ### Felder in jedem Eintrag von `notOffered[]`
@@ -159,7 +157,7 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 | `to` | string | Ja | | Letzter Tag, YYYY-MM-DD. |
 | `dogs` | integer | Nein | | Anzahl der Hunde; fehlt sie, gilt einer. |
 | `sizes` | array of strings | Nein | Jeder Eintrag ist `small`, `medium`, `large`, `giant` oder `""`. | Größe jedes Hundes, in der Reihenfolge; ein leerer Eintrag bedeutet unbekannt. |
-| `bite` | array of strings | Nein | Jeder Eintrag ist `no`, `yes` oder `""`. | Ob jeder Hund jemals anderen Hunden gegenüber aggressiv war, in der Reihenfolge, wie die Person es angegeben hat; ein leerer Eintrag bedeutet unbeantwortet. Ein Aufenthalt für einen Hund mit yes ist nur als VIP möglich. |
+| `bite` | array of strings | Nein | Jeder Eintrag ist `no`, `yes` oder `""`. | Ob jeder Hund jemals anderen Hunden gegenüber aggressiv war, in der Reihenfolge, wie die Person es angegeben hat; ein leerer Eintrag bedeutet unbeantwortet. Bei 1 bis 2 Hunden macht yes einen Aufenthalt nur als VIP möglich. Bei mehr als 2 Hunden wird diese Antwort ignoriert; besprechen Sie die Details telefonisch mit dem Hotel. |
 | `heat` | array of strings | Nein | Jeder Eintrag ist `now`, `soon`, `no`, `male`, `unknown` oder `""`. | Läufigkeitsantwort jedes Hundes, in der Reihenfolge; ein leerer Eintrag bedeutet unbeantwortet. heat (Läufigkeit) bedeutet eine läufige Hündin (Östrus, tschechisch: hárání), niemals das Wetter. |
 
 ### Ausgabe
@@ -173,9 +171,9 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 | `currency` | string (`CZK`) | Währung der Preise. |
 | `indicative` | boolean (`true`) | Die Preisauskunft ist ein Richtwert und reserviert nichts. |
 | `quotes` | array of objects | Richtpreise für angebotene Zimmer oder die Leistung. |
-| `notOffered` | array of objects | Zimmer oder die ganze Leistung, die das Hotel für diese Daten, diese Anzahl Hunde oder einen anderen Hunden gegenüber aggressiven Hund nicht verkauft, jeweils mit dem Grund; term gibt die Position des Zeitraums in einer Anfrage für mehrere Zeiträume an. Jeder Eintrag enthält why, den Grund in Worten; reason ist sein Code. |
+| `notOffered` | array of objects | Zimmer oder die ganze Leistung, die das Hotel für diese Daten, diese Anzahl Hunde oder einen anderen Hunden gegenüber aggressiven Hund nicht verkauft, jeweils mit dem Grund. Jeder Eintrag enthält why, den Grund in Worten; reason ist sein Code. |
 | `missing` | array of objects | Hunde, deren Größe oder Läufigkeitsantwort nicht angegeben wurde. Ihre unbeantworteten Angaben zählen in czk als die günstigste und in czkMax als die teuerste Variante; fragen Sie die Person und fragen Sie erneut nach einer verlässlicheren Spanne. Jeder Eintrag enthält ask, die Frage, die Sie der Person stellen sollen. |
-| `deposit` | object or null | Anzahlung für einen Aufenthalt, wenn heute bestätigt. Hat mindestens ein Zimmer einen Preis, bedeutet null, dass heute keine Anzahlung fällig ist. Hat kein Zimmer einen Preis, sagt null nichts über die Anzahlung aus. Folgen Sie deposit.rule und den [aktuellen Bedingungen](https://psihotelchyne.cz/podminky-pobytu). |
+| `deposit` | object or null | Anzahlung für einen Aufenthalt, wenn die Anfrage heute gesendet und bestätigt wird. Hat mindestens ein Zimmer einen Preis, bedeutet null, dass keine Anzahlung verlangt wird. Hat kein Zimmer einen Preis, sagt null nichts über die Anzahlung aus. Folgen Sie deposit.rule und den [aktuellen Bedingungen](https://psihotelchyne.cz/podminky-pobytu). |
 | `availability` | object | Verfügbarkeit für dieselben Daten. |
 | `inquiry` | string or null | Link zum vorausgefüllten Anfrageformular oder null, wenn nicht verfügbar. |
 
@@ -184,8 +182,8 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 | Feld | Typ | Bedeutung |
 | --- | --- | --- |
 | `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Zimmer-Schlüssel oder null für eine Leistung ohne Zimmer. |
-| `depositCzk` | number or null | Niedrigste Richtanzahlung in CZK für dieses Zimmer, wenn heute bestätigt. Verwenden Sie den zurückgegebenen Betrag und deposit.rule. Null, wenn keine Anzahlung verlangt wird. |
-| `depositCzkMax` | number or null | Höchste Richtanzahlung in CZK für dieses Zimmer, wenn heute bestätigt. Verwenden Sie den zurückgegebenen Betrag. Berechnen Sie sie nicht aus czkMax. Null, wenn keine Anzahlung verlangt wird. |
+| `depositCzk` | number or null | Niedrigste Richtanzahlung in CZK für dieses Zimmer, wenn die Anfrage heute gesendet und bestätigt wird. Verwenden Sie den zurückgegebenen Betrag und deposit.rule. Null, wenn keine Anzahlung verlangt wird. |
+| `depositCzkMax` | number or null | Höchste Richtanzahlung in CZK für dieses Zimmer, wenn die Anfrage heute gesendet und bestätigt wird. Verwenden Sie den zurückgegebenen Betrag. Berechnen Sie sie nicht aus czkMax. Zuschläge für einen unkastrierten Rüden und für einen Welpen sind darin nicht enthalten und erhöhen die tatsächliche Anzahlung. Null, wenn keine Anzahlung verlangt wird. |
 | `czk` | number | Niedrigster Richtpreis des gesamten Aufenthalts in CZK. Eine unbeantwortete Größen- oder Läufigkeitsantwort zählt als die günstigste Variante. Der Preis ist eine Spanne von czk bis czkMax; das Hotel bestätigt den endgültigen Preis. |
 | `czkMax` | number | Höchster Richtpreis des gesamten Aufenthalts in CZK. Eine unbeantwortete Größen- oder Läufigkeitsantwort zählt als die teuerste Variante. Gleich czk, wenn range false ist. |
 | `range` | boolean | Ob der Höchstpreis den Mindestpreis übersteigt. |
@@ -220,17 +218,17 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 | Feld | Typ | Bedeutung |
 | --- | --- | --- |
 | `percent` | number | Prozentsatz der Anzahlung. |
-| `dueDays` | number | Tatsächliche Anzahl der Tage, die nach der Anfrage zum Bezahlen bleiben. Die Zahlungsfrist kann kürzer sein, wenn die Anreise nahe ist. |
+| `dueDays` | number | Tatsächliche Anzahl der Tage, die nach der Anforderung der Anzahlung zum Bezahlen bleiben. Die Zahlungsfrist kann kürzer sein, wenn die Anreise nahe ist. |
 | `rule` | string | Regeln für Anzahlung und Stornierung. |
 
 ### Felder in `availability`
 
 | Feld | Typ | Bedeutung |
 | --- | --- | --- |
-| `fullDays` | array of strings | Daten, die ausgebucht oder geschlossen sind, YYYY-MM-DD. |
+| `fullDays` | array of strings | Daten, die ausgebucht oder geschlossen sind, YYYY-MM-DD; bei der Tagesbetreuung und einem Meeting wird nur der erste Tag der Anfrage geprüft, und ein Meetingtag wird auch dann genannt, wenn dessen Regeln ihn nicht zulassen. |
 | `occupancy` | string (`low`, `medium`, `high`) or null | Ungefähre Auslastungsstufe oder null, wenn nicht verfügbar. |
 | `takenHours` | array of strings | Belegte Meeting-Startstunden, HH:MM. |
-| `notOffered` | array of objects | Zimmer oder die ganze Leistung, die das Hotel für diese Daten, diese Anzahl Hunde oder einen anderen Hunden gegenüber aggressiven Hund nicht verkauft, jeweils mit dem Grund; term gibt die Position des Zeitraums in einer Anfrage für mehrere Zeiträume an. |
+| `notOffered` | array of objects | Zimmer oder die ganze Leistung, die das Hotel für diese Daten, diese Anzahl Hunde oder einen anderen Hunden gegenüber aggressiven Hund nicht verkauft, jeweils mit dem Grund. |
 
 ## `prepare_inquiry_form`
 
@@ -252,7 +250,7 @@ Der Link enthält die angegebenen Hundedetails und den Aktionscode in seiner URL
 | `from` | string | Ja | Bis zu 4000 Zeichen | Erster Tag, YYYY-MM-DD. |
 | `to` | string | Nein | Bis zu 4000 Zeichen | Letzter Tag, YYYY-MM-DD. Fehlt bei einem einzelnen Tag. |
 | `variant` | string | Nein | `classic`, `premium`, `suite`, `vip` | Erforderlicher Zimmer-Schlüssel für einen Aufenthalt; wählen Sie vip, wenn bei 1 bis 2 Hunden ein Hund anderen Hunden gegenüber aggressiv ist. Bei anderen Leistungen weglassen. |
-| `dogCount` | integer or string | Ja | Jede Ganzzahl oder die Zeichenkette `more`. | Ganzzahl von 0 bis 4, abhängig von den Regeln der Leistung; 0 gilt für ein Meeting. "more" bedeutet mehr als 2 Hunde. Bei mehr als 2 Hunden werden Hundedatensätze ignoriert und die Details telefonisch mit dem Hotel geklärt. |
+| `dogCount` | integer or string | Ja | Ganzzahl von 0 bis 4 oder die Zeichenkette `more`. | Ganzzahl von 0 bis 4, abhängig von den Regeln der Leistung; 0 gilt für ein Meeting. "more" bedeutet mehr als 2 Hunde. Bei mehr als 2 Hunden werden Hundedatensätze ignoriert und die Details telefonisch mit dem Hotel geklärt. |
 | `dogs` | array of objects | Ja | Bis zu 4 Einträge | Hundedatensätze in der Reihenfolge, von null bis 4. Datensätze werden nur bei 1 bis 2 Hunden gelesen; bei mehr als 2, einschließlich "more", werden sie ignoriert und die Details telefonisch mit dem Hotel geklärt. |
 | `arrivalTime` | string | Nein | Bis zu 4000 Zeichen | Bringzeit als volle Stunde von 08:00 bis 20:00 oder leer, wenn später vereinbart. Erforderlich für die Tagesbetreuung; für ein Meeting verwenden Sie eine Startstunde von 10:00 bis 18:00. |
 | `departureTime` | string | Nein | Bis zu 4000 Zeichen | Abholzeit als volle Stunde von 08:00 bis 20:00 oder leer, wenn später vereinbart. Erforderlich für die Tagesbetreuung und strikt nach der Ankunft; für ein Meeting leer lassen. |
@@ -302,11 +300,11 @@ Die Annotationen sind `readOnlyHint: false`, `destructiveHint: true` und `openWo
 | `from` | string | Ja | Bis zu 4000 Zeichen | Erster Tag, YYYY-MM-DD. |
 | `to` | string | Nein | Bis zu 4000 Zeichen | Letzter Tag, YYYY-MM-DD. Fehlt bei einem einzelnen Tag. |
 | `variant` | string | Nein | `classic`, `premium`, `suite`, `vip` | Erforderlicher Zimmer-Schlüssel für einen Aufenthalt; wählen Sie vip, wenn bei 1 bis 2 Hunden ein Hund anderen Hunden gegenüber aggressiv ist. Bei anderen Leistungen weglassen. |
-| `dogCount` | integer or string | Ja | Jede Ganzzahl oder die Zeichenkette `more`. | Ganzzahl von 0 bis 4, abhängig von den Regeln der Leistung; 0 gilt für ein Meeting. "more" bedeutet mehr als 2 Hunde. Bei mehr als 2 Hunden werden Hundedatensätze ignoriert und die Details telefonisch mit dem Hotel geklärt. |
+| `dogCount` | integer or string | Ja | Ganzzahl von 0 bis 4 oder die Zeichenkette `more`. | Ganzzahl von 0 bis 4, abhängig von den Regeln der Leistung; 0 gilt für ein Meeting. "more" bedeutet mehr als 2 Hunde. Bei mehr als 2 Hunden werden Hundedatensätze ignoriert und die Details telefonisch mit dem Hotel geklärt. |
 | `dogs` | array of objects | Ja | Bis zu 4 Einträge | Hundedatensätze in der Reihenfolge, von null bis 4. Datensätze werden nur bei 1 bis 2 Hunden gelesen; bei mehr als 2, einschließlich "more", werden sie ignoriert und die Details telefonisch mit dem Hotel geklärt. |
 | `arrivalTime` | string | Nein | Bis zu 4000 Zeichen | Bringzeit als volle Stunde von 08:00 bis 20:00 oder leer, wenn später vereinbart. Erforderlich für die Tagesbetreuung; für ein Meeting verwenden Sie eine Startstunde von 10:00 bis 18:00. |
 | `departureTime` | string | Nein | Bis zu 4000 Zeichen | Abholzeit als volle Stunde von 08:00 bis 20:00 oder leer, wenn später vereinbart. Erforderlich für die Tagesbetreuung und strikt nach der Ankunft; für ein Meeting leer lassen. |
-| `message` | string | Nein | Bis zu 4000 Zeichen | Optionale Nachricht an das Hotel; das Formular akzeptiert bis zu 2000 Zeichen. |
+| `message` | string | Nein | Bis zu 2000 Zeichen | Optionale Nachricht an das Hotel, bis zu 2000 Zeichen. |
 | `language` | string | Nein | `cs`, `en`, `de`, `es`, `fr`, `it`, `pl`, `sk`, `ru`, `uk`, `zh` | Sprache der Anfrage; standardmäßig die Standardsprache der Website. |
 | `promoCode` | string | Nein | Bis zu 80 Zeichen | Optionaler Aktionscode, den die Person angegeben hat. |
 | `newsletterOptOut` | boolean | Nein | `true`, `false` | True meldet die Person von den Newsletter-E-Mails des Hotels ab. False oder Weglassen übermittelt keine Wahl, sodass die frühere Wahl der Person bestehen bleibt: Wer sich zuvor abgemeldet hat, bleibt abgemeldet. |

@@ -10,6 +10,12 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.14.0 (2026-12-22)
+
+- `dogCount` of `send_inquiry` and `prepare_inquiry_form` accepts only 0 to 4 or `more`, and `message` of `send_inquiry` at most 2000 characters. The input schemas now state the limits the hotel's form always had, so a value outside them is refused as `bad_value`.
+- `fullDays` is described as it works since 2.13.1: for day care and a meeting only the first day of the question is checked, and a meeting day its rules refuse is listed too. Ask about one day at a time. When the question covers more days, the text of the answer names the only day that was checked.
+- The descriptions of `deposit`, `depositCzk`, `depositCzkMax`, `dueDays` and `allInclusive` match the current deposit rule and the extra walks. `notOffered` no longer mentions a question with several terms, which these tools do not take. `bite` says that it is ignored above 2 dogs.
+
 ## 2.13.2 (2026-12-19)
 
 - `prepare_inquiry_form` also leaves a promotion code that looks like a phone number or an e-mail address (it contains `@` or at least six digits) out of the `inquiry` link and names `promoCode` in `omitted`.

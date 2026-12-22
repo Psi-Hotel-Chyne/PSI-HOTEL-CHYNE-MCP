@@ -10,6 +10,12 @@ Zmiany w działającym serwerze MCP hotelu pod adresem `https://psihotelchyne.cz
 
 Działający serwer dzieli numer wersji ze stroną internetową hotelu, więc numery pominięte tutaj to wydania bez istotnej zmiany serwera MCP. Działająca wersja znajduje się w `serverInfo.version` odpowiedzi `initialize`. Ceny i dostępność zmieniają się bez nowej wersji. Daty podano w czasie czeskim.
 
+## 2.14.0 (2026-12-22)
+
+- `dogCount` w `send_inquiry` i `prepare_inquiry_form` przyjmuje tylko wartości od 0 do 4 lub `more`, a `message` w `send_inquiry` najwyżej 2000 znaków. Schematy wejściowe podają teraz limity, które formularz hotelu miał zawsze, więc wartość spoza nich jest odrzucana jako `bad_value`.
+- Opis `fullDays` odpowiada działaniu od wersji 2.13.1: w przypadku opieki dziennej i spotkania sprawdzany jest tylko pierwszy dzień zapytania, a dzień spotkania jest podany także wtedy, gdy nie pozwalają na niego jego zasady. Należy pytać zawsze o jeden dzień. Gdy zapytanie obejmuje więcej dni, tekst odpowiedzi podaje jedyny sprawdzony dzień.
+- Opisy pól `deposit`, `depositCzk`, `depositCzkMax`, `dueDays` i `allInclusive` odpowiadają obecnej zasadzie zaliczki i dodatkowym spacerom. `notOffered` nie wspomina już o zapytaniu o kilka terminów, którego te narzędzia nie przyjmują. `bite` informuje, że powyżej 2 psów jest ignorowane.
+
 ## 2.13.2 (2026-12-19)
 
 - `prepare_inquiry_form` pomija w linku `inquiry` także kod promocyjny, który wygląda jak numer telefonu lub adres e-mail (zawiera `@` lub co najmniej sześć cyfr), i wskazuje `promoCode` w `omitted`.

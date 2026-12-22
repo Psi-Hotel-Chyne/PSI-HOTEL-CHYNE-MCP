@@ -8,6 +8,10 @@
 
 Ab 2.13.2 verwenden die GitHub-Releases, die Dokumentation und der Beispielserver die im [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) veröffentlichte Version. Frühere Releases verwendeten eine eigene Nummerierung. Änderungen an den gehosteten Werkzeugen finden Sie im [Änderungsprotokoll des Live-Servers](server-changelog.md).
 
+## 2.14.0 (2026-12-22)
+
+- Der Beispielserver lehnt ein `dogCount` außerhalb von 0 bis 4 oder `more` ab, bevor etwas gesendet wird, wie der Live-Server.
+
 ## 2.13.2 (2026-12-20)
 
 - GitHub verwendet jetzt die Version der MCP Registry. Der Sprung von 1.3.1 auf 2.13.2 ändert nur die Nummerierung der Releases. Alle fünf Werkzeugschemas und die Simulation der Anfrage bleiben unverändert.

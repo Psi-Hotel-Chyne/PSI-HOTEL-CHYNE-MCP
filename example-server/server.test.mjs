@@ -236,7 +236,7 @@ test("the prefill tool forwards stay fields and keeps unknown dog fields and con
     const args = { from: "2027-02-14", dogCount: 1, dogs: [dog], arrivalTime: "08:00", promoCode: "WINTER" };
     const email = "owner@example.com";
     for (const invalid of [{ dogs: [{ ...dog, email }] }, { dogs: [{ ...dog, name: email }] },
-      { promoCode: email }, { departureTime: email }, { dogs: [{ ...dog, phone: INQUIRY_FIELDS.phone }] }]) {
+      { promoCode: email }, { departureTime: email }, { dogCount: 5 }, { dogCount: -1 }, { dogs: [{ ...dog, phone: INQUIRY_FIELDS.phone }] }]) {
       const result = await client.callTool({ name, arguments: { ...args, ...invalid } });
       assert.equal(result.isError, true);
       assert.ok(!JSON.stringify(result).includes(email));

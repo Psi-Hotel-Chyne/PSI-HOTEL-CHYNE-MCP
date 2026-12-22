@@ -10,6 +10,12 @@ Změny živého MCP serveru hotelu na adrese `https://psihotelchyne.cz/mcp`, kte
 
 Živý server sdílí číslo verze s webem hotelu, takže čísla, která zde chybí, jsou vydání bez výraznější změny MCP serveru. Běžící verze je uvedena v poli `serverInfo.version` odpovědi na `initialize`. Ceny a dostupnost se mění bez vydání nové verze. Data jsou uvedena v českém čase.
 
+## 2.14.0 (2026-12-22)
+
+- `dogCount` v `send_inquiry` a `prepare_inquiry_form` přijímá jen 0 až 4 nebo `more` a `message` v `send_inquiry` nejvýše 2000 znaků. Vstupní schémata teď uvádějí limity, které formulář hotelu měl vždy, takže hodnota mimo ně je odmítnuta jako `bad_value`.
+- `fullDays` je popsáno tak, jak funguje od verze 2.13.1: u denního hlídání a schůzky se ověřuje jen první den dotazu a den schůzky je uveden i tehdy, když ho její pravidla nedovolují. Ptejte se vždy na jeden den. Když dotaz zahrnuje více dní, text odpovědi uvede jediný den, který byl ověřen.
+- Popisy polí `deposit`, `depositCzk`, `depositCzkMax`, `dueDays` a `allInclusive` odpovídají současnému pravidlu o záloze a procházkám navíc. `notOffered` už nezmiňuje dotaz na více termínů, který tyto nástroje nepřijímají. `bite` uvádí, že se nad 2 psy ignoruje.
+
 ## 2.13.2 (2026-12-19)
 
 - `prepare_inquiry_form` také vynechá z odkazu `inquiry` promo kód, který vypadá jako telefonní číslo nebo e-mailová adresa (obsahuje `@` nebo alespoň šest číslic), a uvede `promoCode` v poli `omitted`.

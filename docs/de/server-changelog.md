@@ -10,6 +10,12 @@
 
 Der Live-Server teilt seine Versionsnummer mit der Website des Hotels; hier fehlende Nummern sind daher Releases ohne bemerkenswerte Änderung des MCP-Servers. Die laufende Version steht in `serverInfo.version` der `initialize`-Antwort. Preise und Verfügbarkeit ändern sich ohne neue Version. Datumsangaben beziehen sich auf tschechische Zeit.
 
+## 2.14.0 (2026-12-22)
+
+- `dogCount` von `send_inquiry` und `prepare_inquiry_form` akzeptiert nur 0 bis 4 oder `more`, und `message` von `send_inquiry` höchstens 2000 Zeichen. Die Eingabeschemas nennen jetzt die Grenzen, die das Formular des Hotels schon immer hatte; ein Wert außerhalb wird als `bad_value` abgelehnt.
+- `fullDays` ist so beschrieben, wie es seit 2.13.1 funktioniert: Bei der Tagesbetreuung und einem Meeting wird nur der erste Tag der Anfrage geprüft, und ein Meetingtag wird auch dann genannt, wenn dessen Regeln ihn nicht zulassen. Fragen Sie immer nach einem einzelnen Tag. Umfasst die Anfrage mehrere Tage, nennt der Antworttext den einzigen geprüften Tag.
+- Die Beschreibungen von `deposit`, `depositCzk`, `depositCzkMax`, `dueDays` und `allInclusive` entsprechen der aktuellen Anzahlungsregel und den zusätzlichen Spaziergängen. `notOffered` erwähnt keine Anfrage für mehrere Zeiträume mehr, die diese Werkzeuge nicht annehmen. `bite` gibt an, dass es bei mehr als 2 Hunden ignoriert wird.
+
 ## 2.13.2 (2026-12-19)
 
 - `prepare_inquiry_form` lässt auch einen Aktionscode, der wie eine Telefonnummer oder eine E-Mail-Adresse aussieht (er enthält `@` oder mindestens sechs Ziffern), aus dem `inquiry`-Link heraus und nennt `promoCode` in `omitted`.
