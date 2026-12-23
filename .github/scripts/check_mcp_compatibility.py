@@ -1,0 +1,126 @@
+"""Read-only live MCP smoke test; never sends an inquiry or personal data."""
+import json
+import os
+import sys
+import time
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+ENDPOINT = "https://psihotelchyne.cz/mcp"
+REVISIONS = (
+    "2024-10-07", "2024-11-05", "2025-03-26",
+    "2025-06-18", "2025-11-25", "2026-07-28",
+)
+EXPECTED_TOOLS = {
+    "get_hotel_info", "check_availability", "get_price_quote",
+    "prepare_inquiry_form", "send_inquiry",
+}
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+OPENER = build_opener(NoRedirect())
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def post(method, *, revision=None, session=None, request_id=None, params=None):
+    # Explicit allowlist prevents accidental invocation of any write tool.
+    require(method in {"initialize", "notifications/initialized",
+                       "tools/list", "tools/call"}, "Method not allowed")
+    if method == "tools/call":
+        require(params == {"name": "get_hotel_info", "arguments": {}},
+                "Only the read-only hotel information tool may be called")
+    body = {"jsonrpc": "2.0", "method": method}
+    if request_id is not None:
+        body["id"] = request_id
+    if params is not None:
+        body["params"] = params
+    headers = {"Content-Type": "application/json",
+               "Accept": "application/json, text/event-stream",
+               "User-Agent": "Psi-Hotel-Chyne-MCP-Compatibility/1.0"}
+    if revision:
+        headers["MCP-Protocol-Version"] = revision
+    if session:
+        headers["Mcp-Session-Id"] = session
+    request = Request(ENDPOINT, data=json.dumps(body).encode("utf-8"),
+                      headers=headers, method="POST")
+    with OPENER.open(request, timeout=15) as response:
+        raw = response.read(2_000_001)
+        require(len(raw) <= 2_000_000, "Response too large")
+        if request_id is None:
+            require(response.status == 202 and not raw,
+                    "Expected HTTP 202 and an empty notification response")
+            return None, None
+        require(response.status == 200, "Expected HTTP 200")
+        require(response.headers.get_content_type() == "application/json",
+                "Expected application/json")
+        data = json.loads(raw)
+        require(isinstance(data, dict) and data.get("jsonrpc") == "2.0"
+                and data.get("id") == request_id, "Invalid JSON-RPC response")
+        require("error" not in data and isinstance(data.get("result"), dict),
+                "JSON-RPC returned an error or missing result")
+        return data["result"], response.headers.get("Mcp-Session-Id")
+
+
+def check(revision):
+    result, session = post("initialize", request_id=1, params={
+        "protocolVersion": revision, "capabilities": {},
+        "clientInfo": {"name": "compatibility-smoke-test", "version": "1.0.0"},
+    })
+    require(result.get("protocolVersion") == revision,
+            "Requested revision was not negotiated exactly")
+    require(isinstance(result.get("capabilities"), dict)
+            and "tools" in result["capabilities"], "Missing tools capability")
+    require(isinstance(result.get("serverInfo"), dict), "Missing serverInfo")
+    post("notifications/initialized", revision=revision, session=session)
+    listed, _ = post("tools/list", revision=revision, session=session, request_id=2)
+    tools = listed.get("tools")
+    require(isinstance(tools, list), "Missing tools list")
+    names = {tool.get("name") for tool in tools if isinstance(tool, dict)}
+    require(EXPECTED_TOOLS <= names, "Missing documented tools")
+    for tool in tools:
+        require(isinstance(tool, dict) and isinstance(tool.get("inputSchema"), dict),
+                "Missing tool input schema")
+    info, _ = post("tools/call", revision=revision, session=session, request_id=3,
+                   params={"name": "get_hotel_info", "arguments": {}})
+    require(not info.get("isError"), "Read-only tool returned an error")
+    require(isinstance(info.get("content"), list) and bool(info["content"]),
+            "Missing read-only tool result")
+    if revision == "2026-07-28":
+        require(info.get("resultType") == "complete", "Missing complete result type")
+
+
+def main():
+    rows = []
+    for revision in REVISIONS:
+        try:
+            check(revision)
+        except Exception as exc:
+            # Do not publish response bodies, session identifiers or remote data.
+            reason = str(exc) if isinstance(exc, ValueError) and not isinstance(exc, json.JSONDecodeError) else type(exc).__name__
+            print(f"{revision}: FAIL ({reason})")
+            rows.append((revision, "FAIL"))
+        else:
+            print(f"{revision}: PASS")
+            rows.append((revision, "PASS"))
+        time.sleep(1)
+    passed = sum(status == "PASS" for _, status in rows)
+    summary = [f"## MCP compatibility: {passed}/{len(REVISIONS)} passing",
+               "", "| Revision | Result |", "| --- | --- |"]
+    summary.extend(f"| {revision} | {status} |" for revision, status in rows)
+    summary.extend(["", "Live read-only smoke tests, not full protocol certification."])
+    print("\n".join(summary))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as file:
+            file.write("\n".join(summary) + "\n")
+    return 0 if passed == len(REVISIONS) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

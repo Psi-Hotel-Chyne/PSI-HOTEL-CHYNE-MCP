@@ -1,0 +1,29 @@
+name: MCP compatibility (6 revisions)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 5 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mcp-compatibility.yml'
+      - '.github/scripts/check_mcp_compatibility.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-live-compatibility
+  cancel-in-progress: false
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check all six protocol revisions (read only)
+        run: python3 -I .github/scripts/check_mcp_compatibility.py
