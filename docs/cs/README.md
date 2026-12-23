@@ -18,6 +18,22 @@
 [![Backward compatibility](https://img.shields.io/badge/Backward%20Compatibility-supported-2ea44f)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/en/server-changelog.md)
 [![MCP compatibility live smoke tests (6 revisions)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/actions/workflows/mcp-compatibility.yml/badge.svg?branch=main)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/actions/workflows/mcp-compatibility.yml)
 
+[![MCP: Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-7455cf)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/en/connection.md)
+[![JSON-RPC: 2.0](https://img.shields.io/badge/JSON--RPC-2.0-007ec6)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/en/connection.md)
+[![Authentication: not required](https://img.shields.io/badge/Authentication-not%20required-2ea44f)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/en/connection.md)
+
+[![Tools: 5](https://img.shields.io/badge/Tools-5-007ec6)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/en/tools.md)
+[![API: public](https://img.shields.io/badge/API-public-2ea44f)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/en/connection.md)
+[![Licence: AGPL-3.0-only](https://img.shields.io/badge/Licence-AGPL--3.0--only-007ec6)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/LICENSE)
+
+[![Example Node.js: 20 / 22 / 24](https://img.shields.io/badge/Example%20Node.js-20%20%2F%2022%20%2F%2024-339933?logo=nodedotjs&logoColor=white)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/actions/workflows/test.yml)
+[![Example MCP SDK: 1.32.2](https://img.shields.io/badge/Example%20MCP%20SDK-1.32.2-7455cf)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/example-server/package.json)
+[![Hosting: self-hosted](https://img.shields.io/badge/Hosting-self--hosted-2ea44f)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/en/connection.md)
+
+[![Languages: 6](https://img.shields.io/badge/Languages-6-007ec6)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/README.md)
+[![Human consent: required](https://img.shields.io/badge/Human%20consent-required-2ea44f)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/en/agent-guide.md)
+[![HTTPS: enabled](https://img.shields.io/badge/HTTPS-enabled-2ea44f)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/docs/en/connection.md)
+
 
 
 Psí hotel Chýně se nachází v Chýni u Prahy v České republice. Jeho veřejný server využívá protokol MCP (Model Context Protocol) a poskytuje informace o hotelu, ověřuje dostupnost, počítá orientační ceny a odesílá nezávazné poptávky. Umí také připravit odkaz na poptávkový formulář.
