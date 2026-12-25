@@ -10,6 +10,10 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.25.0 (2026-12-25)
+
+- A day care pass can now also be ordered on the hotel's website, on the page `/permanentka`; the description of `get_hotel_info` says so. The tools still do not sell passes.
+
 ## 2.24.0 (2026-12-25)
 
 - `get_hotel_info` adds `passes` to the service `daycare`: the prepaid passes for one named dog, each with `entries`, `priceCzk` and `validMonths`. They are sold by phone or in person, not through these tools; `get_price_quote` still gives the price of single days.
