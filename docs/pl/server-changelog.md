@@ -10,6 +10,10 @@ Zmiany w działającym serwerze MCP hotelu pod adresem `https://psihotelchyne.cz
 
 Działający serwer dzieli numer wersji ze stroną internetową hotelu, więc numery pominięte tutaj to wydania bez istotnej zmiany serwera MCP. Działająca wersja znajduje się w `serverInfo.version` odpowiedzi `initialize`. Ceny i dostępność zmieniają się bez nowej wersji. Daty podano w czasie czeskim.
 
+## 2.24.0 (2026-12-25)
+
+- `get_hotel_info` zwraca dodatkowo przy usłudze `daycare` pole `passes`: przedpłacone karnety dla jednego wskazanego psa, każdy z `entries` (liczba wejść), `priceCzk` i `validMonths`. Są sprzedawane telefonicznie lub na miejscu, nie przez te narzędzia; `get_price_quote` nadal podaje cenę pojedynczych dni.
+
 ## 2.22.0 (2026-12-25)
 
 - Dla zapytań wysłanych od tego wydania obowiązuje cennik 6. Nowe klucze pokoi `deluxe` i `suite_premium`; `suite` nazywa się teraz Suite Classic. Przyjmuje je każde pole `variant`.

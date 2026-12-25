@@ -10,6 +10,10 @@
 
 Der Live-Server teilt seine Versionsnummer mit der Website des Hotels; hier fehlende Nummern sind daher Releases ohne bemerkenswerte Änderung des MCP-Servers. Die laufende Version steht in `serverInfo.version` der `initialize`-Antwort. Preise und Verfügbarkeit ändern sich ohne neue Version. Datumsangaben beziehen sich auf tschechische Zeit.
 
+## 2.24.0 (2026-12-25)
+
+- `get_hotel_info` liefert bei der Leistung `daycare` zusätzlich `passes`: vorausbezahlte Mehrfachkarten für einen bestimmten Hund, jeweils mit `entries` (Anzahl der Eintritte), `priceCzk` und `validMonths`. Sie werden telefonisch oder vor Ort verkauft, nicht über diese Werkzeuge; `get_price_quote` nennt weiterhin den Preis einzelner Tage.
+
 ## 2.22.0 (2026-12-25)
 
 - Für Anfragen, die seit dieser Version gesendet werden, gilt Preisliste 6. Neue Zimmerschlüssel `deluxe` und `suite_premium`; `suite` heißt jetzt Suite Classic. Jedes Feld `variant` akzeptiert sie.

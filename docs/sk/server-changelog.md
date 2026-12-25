@@ -10,6 +10,10 @@ Zmeny ostrého MCP servera hotela na adrese `https://psihotelchyne.cz/mcp`, ktor
 
 Ostrý server zdieľa svoje číslo verzie s webovou stránkou hotela, takže čísla, ktoré tu chýbajú, sú vydania bez výraznej zmeny MCP servera. Bežiaca verzia je v `serverInfo.version` odpovede `initialize`. Ceny a dostupnosť sa menia bez novej verzie. Dátumy sú v českom čase.
 
+## 2.24.0 (2026-12-25)
+
+- `get_hotel_info` po novom vracia pri službe `daycare` pole `passes`: predplatené permanentky pre jedného určeného psa, každá s `entries` (počet vstupov), `priceCzk` a `validMonths`. Predávajú sa telefonicky alebo na mieste, nie cez tieto nástroje; `get_price_quote` ďalej vracia cenu jednotlivých dní.
+
 ## 2.22.0 (2026-12-25)
 
 - Pre dopyty odoslané od tohto vydania platí cenník 6. Nové kľúče izieb `deluxe` a `suite_premium`; `suite` sa teraz volá Suite Classic. Prijíma ich každé pole `variant`.

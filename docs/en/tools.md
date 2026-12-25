@@ -58,6 +58,15 @@ This tool accepts an empty object.
 | `bookedByTheHour` | boolean | |
 | `priceCzkPerDog` | number or null | Price per dog of a service without room tiers; null for a stay and for a free service. |
 | `soldInSeason` | boolean | False when the form refuses this service in the season; for a stay see rooms[].soldInSeason. |
+| `passes` | array of objects | Prepaid passes for one named dog, sold by phone or in person, not through these tools, valid from the day of payment. |
+
+### Fields in each `services[].passes[]` item
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `entries` | number | |
+| `priceCzk` | number | |
+| `validMonths` | number | |
 
 ### Fields in each `rooms[]` item
 

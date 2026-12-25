@@ -58,6 +58,15 @@ Tento nástroj prijíma prázdny objekt.
 | `bookedByTheHour` | boolean | |
 | `priceCzkPerDog` | number or null | Cena za psa pri službe bez kategórií izieb; null pri pobyte a pri bezplatnej službe. |
 | `soldInSeason` | boolean | Neplatí, keď formulár túto službu v sezóne odmietne; pri pobyte pozri rooms[].soldInSeason. |
+| `passes` | array of objects | Predplatené permanentky pre jedného určeného psa, predávané telefonicky alebo na mieste, nie cez tieto nástroje; platia odo dňa zaplatenia. |
+
+### Polia v každej položke `services[].passes[]`
+
+| Pole | Typ | Význam |
+| --- | --- | --- |
+| `entries` | number | |
+| `priceCzk` | number | |
+| `validMonths` | number | |
 
 ### Polia v každej položke `rooms[]`
 

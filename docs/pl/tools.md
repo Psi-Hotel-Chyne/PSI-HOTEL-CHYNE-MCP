@@ -58,6 +58,15 @@ To narzędzie przyjmuje pusty obiekt.
 | `bookedByTheHour` | boolean | |
 | `priceCzkPerDog` | number or null | Cena za psa dla usługi bez kategorii pokojowych; null dla pobytu i dla usługi bezpłatnej. |
 | `soldInSeason` | boolean | Fałsz, gdy formularz odrzuca tę usługę w sezonie; dla pobytu należy sprawdzić rooms[].soldInSeason. |
+| `passes` | array of objects | Przedpłacone karnety dla jednego wskazanego psa, sprzedawane telefonicznie lub na miejscu, nie przez te narzędzia; ważne od dnia zapłaty. |
+
+### Pola w każdym elemencie `services[].passes[]`
+
+| Pole | Typ | Znaczenie |
+| --- | --- | --- |
+| `entries` | number | |
+| `priceCzk` | number | |
+| `validMonths` | number | |
 
 ### Pola w każdym elemencie `rooms[]`
 

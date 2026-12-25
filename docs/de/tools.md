@@ -58,6 +58,15 @@ Dieses Werkzeug akzeptiert ein leeres Objekt.
 | `bookedByTheHour` | boolean | |
 | `priceCzkPerDog` | number or null | Preis pro Hund für eine Leistung ohne Zimmerkategorien; null für einen Aufenthalt und für eine kostenlose Leistung. |
 | `soldInSeason` | boolean | False, wenn das Formular diese Leistung in der Saison ablehnt; bei einem Aufenthalt siehe rooms[].soldInSeason. |
+| `passes` | array of objects | Vorausbezahlte Mehrfachkarten für einen bestimmten Hund, telefonisch oder vor Ort verkauft, nicht über diese Werkzeuge; gültig ab dem Tag der Zahlung. |
+
+### Felder in jedem Eintrag von `services[].passes[]`
+
+| Feld | Typ | Bedeutung |
+| --- | --- | --- |
+| `entries` | number | |
+| `priceCzk` | number | |
+| `validMonths` | number | |
 
 ### Felder in jedem Eintrag von `rooms[]`
 

@@ -58,6 +58,15 @@
 | `bookedByTheHour` | boolean | |
 | `priceCzkPerDog` | number or null | Ціна за собаку для послуги без категорій номерів; null для проживання та для безкоштовної послуги. |
 | `soldInSeason` | boolean | False, коли форма відхиляє цю послугу в сезон; для проживання див. rooms[].soldInSeason. |
+| `passes` | array of objects | Передплачені абонементи для однієї визначеної собаки, продаються телефоном або на місці, не через ці інструменти; дійсні від дня оплати. |
+
+### Поля в кожному елементі `services[].passes[]`
+
+| Поле | Тип | Значення |
+| --- | --- | --- |
+| `entries` | number | |
+| `priceCzk` | number | |
+| `validMonths` | number | |
 
 ### Поля в кожному елементі `rooms[]`
 
