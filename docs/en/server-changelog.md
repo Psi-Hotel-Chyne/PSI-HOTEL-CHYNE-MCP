@@ -10,6 +10,12 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.21.0 (2026-12-25)
+
+- `get_price_quote` returns 10 as `deposit.percent`, it was 30. When a deposit is asked for and when it is due stays the same. A late cancellation or not arriving now costs the normal cancellation fee and a paid deposit is credited towards it; `deposit.rule` states the whole rule.
+- `surchargeCzkPerDogPerDay` in `get_hotel_info` is 150 for a `large` dog (it was 200) and 200 for a `giant` dog (it was 400). The ranges of `get_price_quote` follow it.
+- Both apply to inquiries sent since 25 December 2026. The tool schemas are unchanged.
+
 ## 2.14.0 (2026-12-22)
 
 - `dogCount` of `send_inquiry` and `prepare_inquiry_form` accepts only 0 to 4 or `more`, and `message` of `send_inquiry` at most 2000 characters. The input schemas now state the limits the hotel's form always had, so a value outside them is refused as `bad_value`.

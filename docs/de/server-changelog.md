@@ -10,6 +10,12 @@
 
 Der Live-Server teilt seine Versionsnummer mit der Website des Hotels; hier fehlende Nummern sind daher Releases ohne bemerkenswerte Änderung des MCP-Servers. Die laufende Version steht in `serverInfo.version` der `initialize`-Antwort. Preise und Verfügbarkeit ändern sich ohne neue Version. Datumsangaben beziehen sich auf tschechische Zeit.
 
+## 2.21.0 (2026-12-25)
+
+- `get_price_quote` liefert in `deposit.percent` den Wert 10, vorher 30. Wann eine Anzahlung verlangt wird und wann sie fällig ist, bleibt gleich. Eine späte Stornierung oder ein Nichterscheinen kostet jetzt die normale Stornogebühr, und eine gezahlte Anzahlung wird darauf angerechnet; die ganze Regel steht in `deposit.rule`.
+- `surchargeCzkPerDogPerDay` in `get_hotel_info` beträgt 150 für einen Hund der Größe `large` (vorher 200) und 200 für einen Hund der Größe `giant` (vorher 400). Die Preisspannen von `get_price_quote` richten sich danach.
+- Beides gilt für Anfragen, die seit dem 25. Dezember 2026 gesendet werden. Die Werkzeugschemas sind unverändert.
+
 ## 2.14.0 (2026-12-22)
 
 - `dogCount` von `send_inquiry` und `prepare_inquiry_form` akzeptiert nur 0 bis 4 oder `more`, und `message` von `send_inquiry` höchstens 2000 Zeichen. Die Eingabeschemas nennen jetzt die Grenzen, die das Formular des Hotels schon immer hatte; ein Wert außerhalb wird als `bad_value` abgelehnt.

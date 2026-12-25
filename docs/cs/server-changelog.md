@@ -10,6 +10,12 @@ Změny živého MCP serveru hotelu na adrese `https://psihotelchyne.cz/mcp`, kte
 
 Živý server sdílí číslo verze s webem hotelu, takže čísla, která zde chybí, jsou vydání bez výraznější změny MCP serveru. Běžící verze je uvedena v poli `serverInfo.version` odpovědi na `initialize`. Ceny a dostupnost se mění bez vydání nové verze. Data jsou uvedena v českém čase.
 
+## 2.21.0 (2026-12-25)
+
+- `get_price_quote` vrací v `deposit.percent` hodnotu 10, dříve 30. Kdy se záloha vybírá a kdy je splatná, se nemění. Pozdní zrušení nebo nenastoupení teď stojí běžný storno poplatek a zaplacená záloha se na něj započte; celé pravidlo uvádí `deposit.rule`.
+- `surchargeCzkPerDogPerDay` v `get_hotel_info` je 150 u psa velikosti `large` (dříve 200) a 200 u psa velikosti `giant` (dříve 400). Rozpětí cen v `get_price_quote` tomu odpovídá.
+- Obojí platí pro poptávky odeslané od 25. prosince 2026. Schémata nástrojů jsou beze změny.
+
 ## 2.14.0 (2026-12-22)
 
 - `dogCount` v `send_inquiry` a `prepare_inquiry_form` přijímá jen 0 až 4 nebo `more` a `message` v `send_inquiry` nejvýše 2000 znaků. Vstupní schémata teď uvádějí limity, které formulář hotelu měl vždy, takže hodnota mimo ně je odmítnuta jako `bad_value`.
