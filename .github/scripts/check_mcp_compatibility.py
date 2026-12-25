@@ -3,6 +3,7 @@ import json
 import os
 import sys
 import time
+from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ENDPOINT = "https://psihotelchyne.cz/mcp"
@@ -15,6 +16,7 @@ REVISIONS = (
 STATELESS = "2026-07-28"
 CLIENT = {"name": "compatibility-smoke-test", "version": "1.0.0"}
 META = "io.modelcontextprotocol/"
+ATTEMPTS = 3
 EXPECTED_TOOLS = {
     "get_hotel_info", "check_availability", "get_price_quote",
     "prepare_inquiry_form", "send_inquiry",
@@ -27,6 +29,25 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 OPENER = build_opener(NoRedirect())
+
+
+def open_with_retry(request):
+    """Repeats a request whose connection failed or timed out.
+
+    Single requests of a hosted runner sometimes hang on the way and never reach
+    the server. An HTTP error is an answer of the server and is never repeated.
+    """
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            with OPENER.open(request, timeout=15) as response:
+                return response.status, response.headers, response.read(2_000_001)
+        except HTTPError:
+            raise
+        except (URLError, TimeoutError, ConnectionError):
+            if attempt == ATTEMPTS:
+                raise
+            print(f"connection failed, attempt {attempt} of {ATTEMPTS}, trying again")
+            time.sleep(2)
 
 
 def require(condition, message):
@@ -65,22 +86,21 @@ def post(method, *, revision=None, session=None, request_id=None, params=None):
         headers["Mcp-Session-Id"] = session
     request = Request(ENDPOINT, data=json.dumps(body).encode("utf-8"),
                       headers=headers, method="POST")
-    with OPENER.open(request, timeout=15) as response:
-        raw = response.read(2_000_001)
-        require(len(raw) <= 2_000_000, "Response too large")
-        if request_id is None:
-            require(response.status == 202 and not raw,
-                    "Expected HTTP 202 and an empty notification response")
-            return None, None
-        require(response.status == 200, "Expected HTTP 200")
-        require(response.headers.get_content_type() == "application/json",
-                "Expected application/json")
-        data = json.loads(raw)
-        require(isinstance(data, dict) and data.get("jsonrpc") == "2.0"
-                and data.get("id") == request_id, "Invalid JSON-RPC response")
-        require("error" not in data and isinstance(data.get("result"), dict),
-                "JSON-RPC returned an error or missing result")
-        return data["result"], response.headers.get("Mcp-Session-Id")
+    status, answer, raw = open_with_retry(request)
+    require(len(raw) <= 2_000_000, "Response too large")
+    if request_id is None:
+        require(status == 202 and not raw,
+                "Expected HTTP 202 and an empty notification response")
+        return None, None
+    require(status == 200, "Expected HTTP 200")
+    require(answer.get_content_type() == "application/json",
+            "Expected application/json")
+    data = json.loads(raw)
+    require(isinstance(data, dict) and data.get("jsonrpc") == "2.0"
+            and data.get("id") == request_id, "Invalid JSON-RPC response")
+    require("error" not in data and isinstance(data.get("result"), dict),
+            "JSON-RPC returned an error or missing result")
+    return data["result"], answer.get("Mcp-Session-Id")
 
 
 def connect(revision):
