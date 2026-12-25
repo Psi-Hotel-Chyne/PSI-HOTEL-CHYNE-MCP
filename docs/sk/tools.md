@@ -39,6 +39,7 @@ Tento nástroj prijíma prázdny objekt.
 | `services` | array of objects | |
 | `rooms` | array of objects | |
 | `dogSizes` | array of objects | |
+| `lengthDiscounts` | array of objects | Stupne zľavy za dlhší pobyt, prázdne, keď zľava neplatí. Nevzťahuje sa na VIP ani na dni sezóny a nikdy sa nesčítava so zľavovým kódom. |
 | `season` | object | Sezóna trvá od fromMonthDay do toMonthDay vrátane, aj cez prelom roka. |
 | `heatSurchargeCzkPerDogPerDay` | number | |
 | `padCzk` | number | Cena jednej vložky pre suku v háraní, v CZK. |
@@ -62,12 +63,15 @@ Tento nástroj prijíma prázdny objekt.
 
 | Pole | Typ | Význam |
 | --- | --- | --- |
-| `key` | string (`classic`, `premium`, `suite`, `vip`) | |
+| `key` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) | |
 | `name` | string | |
 | `priceCzkPer24h` | number | |
 | `dogsCovered` | number | Koľko psov z jednej domácnosti cena pokrýva. |
 | `walksPerDay` | number | |
 | `dailyPhoto` | boolean | |
+| `bathFromDays` | integer | Najkratšia dĺžka pobytu v účtovaných dňoch, od ktorej je jeden kúpeľ pre každého psa v cene izby; pole chýba, keď sa kúpeľ platí osobitne. |
+| `lengthDiscount` | boolean | Či sa na túto izbu vzťahuje zľava za dlhší pobyt. |
+| `takesPromo` | boolean | Či možno na pobyt v tejto izbe uplatniť zľavový kód. |
 | `allInclusive` | boolean | Platí, keď izba zahŕňa všetky príplatky. Prechádzky nad rámec walksPerDay sa stále účtujú osobitne. |
 | `wholeHouse` | boolean | Platí, keď rezervácia na svoje dni zaberá celý dom. |
 | `soldInSeason` | boolean | |
@@ -81,6 +85,14 @@ Tento nástroj prijíma prázdny objekt.
 | `toKg` | number or null | Veľkosť končí touto hmotnosťou vrátane; null znamená žiadny horný limit. |
 | `surchargeCzkPerDogPerDay` | number | Príplatok za veľkosť na psa a deň v CZK. |
 | `heatPantiesCzkPerStay` | number | Nohavičky pre suku v háraní tejto veľkosti, účtované raz za pobyt, v CZK. |
+| `bathCzkPerStay` | number | Jeden kúpeľ psa tejto veľkosti (šampón, vysušenie a vykefovanie, bez strihania), účtovaný raz za pobyt v CZK, keď nie je v cene. |
+
+### Polia v každej položke `lengthDiscounts[]`
+
+| Pole | Typ | Význam |
+| --- | --- | --- |
+| `fromDays` | integer | Najnižší počet neprerušených účtovaných dní pre túto zľavu. |
+| `percent` | number | Percentuálna zľava na celý pobyt. |
 
 ### Polia v objekte `season`
 
@@ -114,7 +126,7 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 | Parameter | Typ | Povinný | Povolené hodnoty | Význam |
 | --- | --- | --- | --- | --- |
 | `service` | string | Nie | `stay`, `daycare`, `meeting` | Služba; ak chýba, znamená pobyt. |
-| `variant` | string | Nie | `classic`, `premium`, `suite`, `vip` | Variant izby. |
+| `variant` | string | Nie | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Variant izby. |
 | `from` | string | Áno | | Prvý deň, YYYY-MM-DD. |
 | `to` | string | Áno | | Posledný deň, YYYY-MM-DD. |
 | `dogs` | integer | Nie | | Počet psov; ak chýba, znamená jeden. |
@@ -135,7 +147,7 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 
 | Pole | Typ | Význam |
 | --- | --- | --- |
-| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Odmietnutý kľúč izby alebo null, keď je nedostupná celá služba. |
+| `variant` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) or null | Odmietnutý kľúč izby alebo null, keď je nedostupná celá služba. |
 | `reason` | string (`season_variant`, `variant_dogs`, `season_service`, `vip_only`) | Kód vysvetľujúci, prečo ponuka nie je dostupná. |
 | `term` | integer | Poradie odmietnutého termínu v zozname termínov, 1 = prvý; iba pri otázke na viac termínov. |
 
@@ -152,7 +164,7 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 | Parameter | Typ | Povinný | Povolené hodnoty | Význam |
 | --- | --- | --- | --- | --- |
 | `service` | string | Nie | `stay`, `daycare`, `meeting` | Služba; ak chýba, znamená pobyt. |
-| `variant` | string | Nie | `classic`, `premium`, `suite`, `vip` | Variant izby. |
+| `variant` | string | Nie | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Variant izby. |
 | `from` | string | Áno | | Prvý deň, YYYY-MM-DD. |
 | `to` | string | Áno | | Posledný deň, YYYY-MM-DD. |
 | `dogs` | integer | Nie | | Počet psov; ak chýba, znamená jeden. |
@@ -181,7 +193,7 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 
 | Pole | Typ | Význam |
 | --- | --- | --- |
-| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Kľúč izby alebo null pri službe bez izieb. |
+| `variant` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) or null | Kľúč izby alebo null pri službe bez izieb. |
 | `depositCzk` | number or null | Najnižšia orientačná záloha v CZK pre túto izbu, ak sa dopyt dnes odošle aj potvrdí. Použite vrátenú sumu a deposit.rule. Null, keď sa žiadna záloha nežiada. |
 | `depositCzkMax` | number or null | Najvyššia orientačná záloha v CZK pre túto izbu, ak sa dopyt dnes odošle aj potvrdí. Použite vrátenú sumu. Nevypočítavajte ju z czkMax. Príplatky za nekastrovaného psa a za šteňa v nej nie sú započítané a skutočnú zálohu zvyšujú. Null, keď sa žiadna záloha nežiada. |
 | `czk` | number | Najnižšia orientačná cena celého pobytu v CZK. Nezodpovedaná veľkosť alebo odpoveď o háraní sa počíta ako najlacnejšia. Cena je rozsah od czk po czkMax; konečnú cenu potvrdzuje hotel. |
@@ -194,13 +206,16 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 | `sizeCzkMax` | number | Príplatok za veľkosť zahrnutý v czkMax. Nezodpovedaná veľkosť sa počíta ako najdrahšia. |
 | `heatCzkMax` | number | Príplatok za háranie zahrnutý v czkMax. Výraz heat (háranie) znamená suku v háraní (oestrus, po česky hárání), nikdy nie počasie. Nohavičky a vložky doň nepatria; sú v heatSuppliesCzkMax. |
 | `heatSuppliesCzkMax` | number | Nohavičky a vložky pre suku v háraní, zahrnuté v czkMax a nepatriace do heatCzkMax. |
+| `lengthDiscountPercent` | number | Percento zľavy za dlhší pobyt, ktoré je v cene už započítané, alebo nula, keď žiadna neplatí. |
+| `lengthDiscountCzk` | number | Zľava za dlhší pobyt v CZK, už odpočítaná z najnižšej ceny czk, alebo nula bez zľavy. |
+| `bathIncluded` | boolean | Či je pri tejto dĺžke pobytu jeden kúpeľ každého psa v cene izby; platený kúpeľ vo výpočte ceny nie je. |
 | `allInclusive` | boolean | Či je vybraná izba all-inclusive. |
 
 ### Polia v každej položke `notOffered[]`
 
 | Pole | Typ | Význam |
 | --- | --- | --- |
-| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Odmietnutý kľúč izby alebo null, keď je nedostupná celá služba. |
+| `variant` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) or null | Odmietnutý kľúč izby alebo null, keď je nedostupná celá služba. |
 | `reason` | string (`season_variant`, `variant_dogs`, `season_service`, `vip_only`) | Kód vysvetľujúci, prečo ponuka nie je dostupná. |
 | `term` | integer | Poradie odmietnutého termínu v zozname termínov, 1 = prvý; iba pri otázke na viac termínov. |
 | `why` | string | Dôvod slovami; reason je jeho kód. |
@@ -249,7 +264,7 @@ Odkaz obsahuje v svojej URL dodané údaje o psovi a propagačný kód. Uchovajt
 | `service` | string | Nie | `stay`, `daycare`, `meeting` | Ak chýba, znamená pobyt, pre ktorý je povinný variant. |
 | `from` | string | Áno | Najviac 4000 znakov | Prvý deň, YYYY-MM-DD. |
 | `to` | string | Nie | Najviac 4000 znakov | Posledný deň, YYYY-MM-DD. Ak chýba, ide o jeden deň. |
-| `variant` | string | Nie | `classic`, `premium`, `suite`, `vip` | Povinný kľúč izby pri pobyte; zvoľte vip, keď je pri 1 až 2 psoch niektorý pes agresívny voči iným psom. Pri iných službách ho vynechajte. |
+| `variant` | string | Nie | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Povinný kľúč izby pri pobyte; zvoľte vip, keď je pri 1 až 2 psoch niektorý pes agresívny voči iným psom. Pri iných službách ho vynechajte. |
 | `dogCount` | integer or string | Áno | Celé číslo od 0 do 4 alebo reťazec `more`. | Celé číslo od 0 do 4 podľa pravidiel služby; 0 je pre stretnutie. "more" znamená viac ako 2 psy. Pri viac ako 2 psoch sa záznamy o psoch ignorujú a podrobnosti sa dohodnú s hotelom telefonicky. |
 | `dogs` | array of objects | Áno | Najviac 4 položky | Záznamy o psoch v poradí, od nuly do 4. Záznamy sa čítajú iba pri 1 až 2 psoch; pri viac ako 2, vrátane "more", sa ignorujú a podrobnosti sa dohodnú s hotelom telefonicky. |
 | `arrivalTime` | string | Nie | Najviac 4000 znakov | Odovzdanie psa ako celá hodina od 08:00 do 20:00 alebo prázdne, ak sa dohodne neskôr. Povinné pre dennú starostlivosť; pri stretnutí použite hodinu začiatku od 10:00 do 18:00. |
@@ -268,6 +283,7 @@ Odkaz obsahuje v svojej URL dodané údaje o psovi a propagačný kód. Uchovajt
 | `heat` | string | Nie | `now`, `soon`, `no`, `male`, `unknown` | Háranie suky: now znamená práve v háraní, soon znamená možno počas pobytu, no znamená nie v háraní, male znamená psa, unknown znamená, že osoba nevie. |
 | `bite` | string | Nie | `no`, `yes` | Bol pes niekedy agresívny voči iným psom? Povinné pri pobyte a pri dennej starostlivosti s 1 až 2 psami; nepovinné pri stretnutí. Pri 1 až 2 psoch hodnota yes znamená, že pobyt je iba VIP. Pri viac ako 2 psoch sa táto odpoveď ignoruje; podrobnosti dohodnite s hotelom telefonicky. |
 | `biteDog` | string | Nie | `no`, `yes` | Uhryzol pes niekedy psa inej osoby? Pýta sa iba vtedy, keď je bite yes; potom je povinné pri pobyte a pri dennej starostlivosti s 1 až 2 psami. |
+| `bath` | string | Nie | `no`, `yes` | Nepovinný kúpeľ tohto psa počas pobytu (šampón, vysušenie a vykefovanie, bez strihania; raz za pobyt, zadarmo vo variantoch a dĺžkach pobytu, ktoré ho zahŕňajú, inak účtovaný podľa veľkosti). Iba pri pobyte s 1 až 2 psami; pri dennej starostlivosti sa dohaduje telefonicky a táto odpoveď sa ignoruje. Nikdy ju neodhadujte, opýtajte sa človeka. |
 
 ### Výstup
 
@@ -299,7 +315,7 @@ Anotácie sú `readOnlyHint: false`, `destructiveHint: true` a `openWorldHint: f
 | `service` | string | Nie | `stay`, `daycare`, `meeting` | Ak chýba, znamená pobyt, pre ktorý je povinný variant. |
 | `from` | string | Áno | Najviac 4000 znakov | Prvý deň, YYYY-MM-DD. |
 | `to` | string | Nie | Najviac 4000 znakov | Posledný deň, YYYY-MM-DD. Ak chýba, ide o jeden deň. |
-| `variant` | string | Nie | `classic`, `premium`, `suite`, `vip` | Povinný kľúč izby pri pobyte; zvoľte vip, keď je pri 1 až 2 psoch niektorý pes agresívny voči iným psom. Pri iných službách ho vynechajte. |
+| `variant` | string | Nie | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Povinný kľúč izby pri pobyte; zvoľte vip, keď je pri 1 až 2 psoch niektorý pes agresívny voči iným psom. Pri iných službách ho vynechajte. |
 | `dogCount` | integer or string | Áno | Celé číslo od 0 do 4 alebo reťazec `more`. | Celé číslo od 0 do 4 podľa pravidiel služby; 0 je pre stretnutie. "more" znamená viac ako 2 psy. Pri viac ako 2 psoch sa záznamy o psoch ignorujú a podrobnosti sa dohodnú s hotelom telefonicky. |
 | `dogs` | array of objects | Áno | Najviac 4 položky | Záznamy o psoch v poradí, od nuly do 4. Záznamy sa čítajú iba pri 1 až 2 psoch; pri viac ako 2, vrátane "more", sa ignorujú a podrobnosti sa dohodnú s hotelom telefonicky. |
 | `arrivalTime` | string | Nie | Najviac 4000 znakov | Odovzdanie psa ako celá hodina od 08:00 do 20:00 alebo prázdne, ak sa dohodne neskôr. Povinné pre dennú starostlivosť; pri stretnutí použite hodinu začiatku od 10:00 do 18:00. |
@@ -320,6 +336,7 @@ Anotácie sú `readOnlyHint: false`, `destructiveHint: true` a `openWorldHint: f
 | `heat` | string | Nie | `now`, `soon`, `no`, `male`, `unknown` | Háranie suky: now znamená práve v háraní, soon znamená možno počas pobytu, no znamená nie v háraní, male znamená psa, unknown znamená, že osoba nevie. |
 | `bite` | string | Nie | `no`, `yes` | Bol pes niekedy agresívny voči iným psom? Povinné pri pobyte a pri dennej starostlivosti s 1 až 2 psami; nepovinné pri stretnutí. Pri 1 až 2 psoch hodnota yes znamená, že pobyt je iba VIP. Pri viac ako 2 psoch sa táto odpoveď ignoruje; podrobnosti dohodnite s hotelom telefonicky. |
 | `biteDog` | string | Nie | `no`, `yes` | Uhryzol pes niekedy psa inej osoby? Pýta sa iba vtedy, keď je bite yes; potom je povinné pri pobyte a pri dennej starostlivosti s 1 až 2 psami. |
+| `bath` | string | Nie | `no`, `yes` | Nepovinný kúpeľ tohto psa počas pobytu (šampón, vysušenie a vykefovanie, bez strihania; raz za pobyt, zadarmo vo variantoch a dĺžkach pobytu, ktoré ho zahŕňajú, inak účtovaný podľa veľkosti). Iba pri pobyte s 1 až 2 psami; pri dennej starostlivosti sa dohaduje telefonicky a táto odpoveď sa ignoruje. Nikdy ju neodhadujte, opýtajte sa človeka. |
 
 ### Výstup
 

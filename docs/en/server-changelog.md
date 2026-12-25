@@ -10,6 +10,14 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.22.0 (2026-12-25)
+
+- Price list 6 applies to inquiries sent since this release. New room keys `deluxe` and `suite_premium`; `suite` is now called Suite Classic. Every `variant` accepts them.
+- `get_hotel_info` adds `lengthDiscounts` (the discount for a longer stay), `bathCzkPerStay` in `dogSizes`, and `bathFromDays`, `lengthDiscount` and `takesPromo` in `rooms`.
+- `get_price_quote` adds `lengthDiscountPercent`, `lengthDiscountCzk` and `bathIncluded`. The discount is already taken off `czk` and `czkMax`; a paid bath is not in the quote.
+- `send_inquiry` and `prepare_inquiry_form` take an optional `bath` answer for each dog.
+- `surchargeCzkPerDogPerDay` is 50 for a `medium` dog (it was 100), 100 for a `large` dog (it was 150) and 150 for a `giant` dog (it was 200).
+
 ## 2.21.0 (2026-12-25)
 
 - `get_price_quote` returns 10 as `deposit.percent`, it was 30. When a deposit is asked for and when it is due stays the same. A late cancellation or not arriving now costs the normal cancellation fee and a paid deposit is credited towards it; `deposit.rule` states the whole rule.

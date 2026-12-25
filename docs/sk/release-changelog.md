@@ -8,6 +8,10 @@
 
 Od verzie 2.13.2 vydania na GitHube, dokumentácia a ukážkový server používajú verziu zverejnenú v [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Skoršie vydania používali nezávislé číslovanie. Zmeny hostovaných nástrojov nájdete v [zozname zmien ostrého servera](server-changelog.md).
 
+## 2.22.0 (2026-12-25)
+
+- Ukážkový server prijíma izby `deluxe` a `suite_premium` a pri každom psovi nepovinnú odpoveď `bath`, rovnako ako ostrý server.
+
 ## 2.14.0 (2026-12-22)
 
 - Ukážkový server odmietne `dogCount` iné ako 0 až 4 alebo `more` skôr, než čokoľvek odošle, rovnako ako ostrý server.

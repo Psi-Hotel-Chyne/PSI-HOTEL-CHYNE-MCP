@@ -10,6 +10,14 @@ Změny živého MCP serveru hotelu na adrese `https://psihotelchyne.cz/mcp`, kte
 
 Živý server sdílí číslo verze s webem hotelu, takže čísla, která zde chybí, jsou vydání bez výraznější změny MCP serveru. Běžící verze je uvedena v poli `serverInfo.version` odpovědi na `initialize`. Ceny a dostupnost se mění bez vydání nové verze. Data jsou uvedena v českém čase.
 
+## 2.22.0 (2026-12-25)
+
+- Pro poptávky odeslané od tohoto vydání platí ceník 6. Nové klíče pokojů `deluxe` a `suite_premium`; `suite` se nyní jmenuje Suite Classic. Přijímá je každé pole `variant`.
+- `get_hotel_info` nově vrací `lengthDiscounts` (sleva za delší pobyt), `bathCzkPerStay` v `dogSizes` a `bathFromDays`, `lengthDiscount` a `takesPromo` v `rooms`.
+- `get_price_quote` nově vrací `lengthDiscountPercent`, `lengthDiscountCzk` a `bathIncluded`. Sleva je z `czk` i `czkMax` už odečtená; placená koupel ve výpočtu není.
+- `send_inquiry` a `prepare_inquiry_form` přijímají u každého psa nepovinnou odpověď `bath`.
+- `surchargeCzkPerDogPerDay` je 50 u psa velikosti `medium` (dříve 100), 100 u psa velikosti `large` (dříve 150) a 150 u psa velikosti `giant` (dříve 200).
+
 ## 2.21.0 (2026-12-25)
 
 - `get_price_quote` vrací v `deposit.percent` hodnotu 10, dříve 30. Kdy se záloha vybírá a kdy je splatná, se nemění. Pozdní zrušení nebo nenastoupení teď stojí běžný storno poplatek a zaplacená záloha se na něj započte; celé pravidlo uvádí `deposit.rule`.

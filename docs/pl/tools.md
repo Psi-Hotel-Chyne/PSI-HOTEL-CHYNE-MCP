@@ -39,6 +39,7 @@ To narzędzie przyjmuje pusty obiekt.
 | `services` | array of objects | |
 | `rooms` | array of objects | |
 | `dogSizes` | array of objects | |
+| `lengthDiscounts` | array of objects | Progi zniżki za dłuższy pobyt, puste, gdy zniżka nie obowiązuje. Nie dotyczy VIP ani dni sezonu i nigdy nie łączy się z kodem rabatowym. |
 | `season` | object | Sezon trwa od fromMonthDay do toMonthDay włącznie, przez przełom roku. |
 | `heatSurchargeCzkPerDogPerDay` | number | |
 | `padCzk` | number | Cena jednej podkładki dla suki w cieczce, w CZK. |
@@ -62,12 +63,15 @@ To narzędzie przyjmuje pusty obiekt.
 
 | Pole | Typ | Znaczenie |
 | --- | --- | --- |
-| `key` | string (`classic`, `premium`, `suite`, `vip`) | |
+| `key` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) | |
 | `name` | string | |
 | `priceCzkPer24h` | number | |
 | `dogsCovered` | number | Ile psów z jednego gospodarstwa domowego obejmuje cena. |
 | `walksPerDay` | number | |
 | `dailyPhoto` | boolean | |
+| `bathFromDays` | integer | Najkrótsza długość pobytu w naliczanych dniach, od której jedna kąpiel każdego psa jest wliczona w cenę pokoju; pole pominięte, gdy kąpiel jest płatna osobno. |
+| `lengthDiscount` | boolean | Czy do tego pokoju stosuje się zniżka za dłuższy pobyt. |
+| `takesPromo` | boolean | Czy kod rabatowy może obniżyć cenę pobytu w tym pokoju. |
 | `allInclusive` | boolean | Prawda, gdy pokój obejmuje wszystkie dopłaty. Dodatkowe spacery ponad walksPerDay są nadal rozliczane osobno. |
 | `wholeHouse` | boolean | Prawda, gdy rezerwacja zajmuje cały dom na swoje dni. |
 | `soldInSeason` | boolean | |
@@ -81,6 +85,14 @@ To narzędzie przyjmuje pusty obiekt.
 | `toKg` | number or null | Wielkość kończy się na tej wadze włącznie; null oznacza brak górnego ograniczenia. |
 | `surchargeCzkPerDogPerDay` | number | Dopłata za wielkość za psa i dzień w CZK. |
 | `heatPantiesCzkPerStay` | number | Majtki dla suki w cieczce tej wielkości, naliczane raz za pobyt, w CZK. |
+| `bathCzkPerStay` | number | Jedna kąpiel psa tej wielkości (szampon, suszenie i szczotkowanie, bez strzyżenia), naliczana raz za pobyt w CZK, gdy nie jest wliczona. |
+
+### Pola w każdym elemencie `lengthDiscounts[]`
+
+| Pole | Typ | Znaczenie |
+| --- | --- | --- |
+| `fromDays` | integer | Najmniejsza liczba nieprzerwanych naliczanych dni dla tej zniżki. |
+| `percent` | number | Zniżka procentowa na cały pobyt. |
 
 ### Pola w elemencie `season`
 
@@ -114,7 +126,7 @@ Adnotacje to `readOnlyHint: true`, `destructiveHint: false` i `openWorldHint: fa
 | Parametr | Typ | Wymagany | Dozwolone wartości | Znaczenie |
 | --- | --- | --- | --- | --- |
 | `service` | string | Nie | `stay`, `daycare`, `meeting` | Usługa; pominięcie oznacza pobyt. |
-| `variant` | string | Nie | `classic`, `premium`, `suite`, `vip` | Wariant pokoju. |
+| `variant` | string | Nie | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Wariant pokoju. |
 | `from` | string | Tak | | Pierwszy dzień, YYYY-MM-DD. |
 | `to` | string | Tak | | Ostatni dzień, YYYY-MM-DD. |
 | `dogs` | integer | Nie | | Liczba psów; pominięcie oznacza jednego. |
@@ -135,7 +147,7 @@ Adnotacje to `readOnlyHint: true`, `destructiveHint: false` i `openWorldHint: fa
 
 | Pole | Typ | Znaczenie |
 | --- | --- | --- |
-| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Klucz odrzuconego pokoju albo null, gdy cała usługa jest niedostępna. |
+| `variant` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) or null | Klucz odrzuconego pokoju albo null, gdy cała usługa jest niedostępna. |
 | `reason` | string (`season_variant`, `variant_dogs`, `season_service`, `vip_only`) | Kod wyjaśniający, dlaczego oferta jest niedostępna. |
 | `term` | integer | Pozycja odrzuconego terminu pobytu na liście terminów, 1 = pierwszy; tylko przy zapytaniu o kilka terminów. |
 
@@ -152,7 +164,7 @@ Adnotacje to `readOnlyHint: true`, `destructiveHint: false` i `openWorldHint: fa
 | Parametr | Typ | Wymagany | Dozwolone wartości | Znaczenie |
 | --- | --- | --- | --- | --- |
 | `service` | string | Nie | `stay`, `daycare`, `meeting` | Usługa; pominięcie oznacza pobyt. |
-| `variant` | string | Nie | `classic`, `premium`, `suite`, `vip` | Wariant pokoju. |
+| `variant` | string | Nie | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Wariant pokoju. |
 | `from` | string | Tak | | Pierwszy dzień, YYYY-MM-DD. |
 | `to` | string | Tak | | Ostatni dzień, YYYY-MM-DD. |
 | `dogs` | integer | Nie | | Liczba psów; pominięcie oznacza jednego. |
@@ -181,7 +193,7 @@ Adnotacje to `readOnlyHint: true`, `destructiveHint: false` i `openWorldHint: fa
 
 | Pole | Typ | Znaczenie |
 | --- | --- | --- |
-| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Klucz pokoju albo null dla usługi bez pokoi. |
+| `variant` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) or null | Klucz pokoju albo null dla usługi bez pokoi. |
 | `depositCzk` | number or null | Najniższa orientacyjna zaliczka w CZK dla tego pokoju, gdyby zapytanie zostało dzisiaj wysłane i potwierdzone. Należy użyć zwróconej kwoty i deposit.rule. Null, gdy zaliczka nie jest wymagana. |
 | `depositCzkMax` | number or null | Najwyższa orientacyjna zaliczka w CZK dla tego pokoju, gdyby zapytanie zostało dzisiaj wysłane i potwierdzone. Należy użyć zwróconej kwoty. Nie należy obliczać jej z czkMax. Dopłaty za niekastrowanego samca i za szczenię nie są w niej uwzględnione i podnoszą rzeczywistą zaliczkę. Null, gdy zaliczka nie jest wymagana. |
 | `czk` | number | Najniższa orientacyjna cena całego pobytu w CZK. Brak odpowiedzi o wielkości lub cieczce liczy się jako najtańsza. Cena to zakres od czk do czkMax; ostateczną cenę potwierdza hotel. |
@@ -194,13 +206,16 @@ Adnotacje to `readOnlyHint: true`, `destructiveHint: false` i `openWorldHint: fa
 | `sizeCzkMax` | number | Dopłata za wielkość zawarta w czkMax. Brak odpowiedzi o wielkości liczy się jako najdroższa. |
 | `heatCzkMax` | number | Dopłata za cieczkę zawarta w czkMax. Termin heat (cieczka) oznacza u suki okres rui (czeski: hárání), nigdy pogodę. Majtki i podkładki nie są jej częścią; znajdują się w heatSuppliesCzkMax. |
 | `heatSuppliesCzkMax` | number | Majtki i podkładki dla suki w cieczce, zawarte w czkMax i niebędące częścią heatCzkMax. |
+| `lengthDiscountPercent` | number | Procent zniżki za dłuższy pobyt już uwzględniony w wycenie albo zero, gdy żadna zniżka nie obowiązuje. |
+| `lengthDiscountCzk` | number | Zniżka za dłuższy pobyt w CZK, już odjęta od najniższej ceny czk, albo zero bez zniżki. |
+| `bathIncluded` | boolean | Czy przy tej długości pobytu jedna kąpiel każdego psa jest wliczona w cenę pokoju; płatna kąpiel nie jest ujęta w wycenie. |
 | `allInclusive` | boolean | Czy wybrany pokój obejmuje wszystko. |
 
 ### Pola w każdym elemencie `notOffered[]`
 
 | Pole | Typ | Znaczenie |
 | --- | --- | --- |
-| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Klucz odrzuconego pokoju albo null, gdy cała usługa jest niedostępna. |
+| `variant` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) or null | Klucz odrzuconego pokoju albo null, gdy cała usługa jest niedostępna. |
 | `reason` | string (`season_variant`, `variant_dogs`, `season_service`, `vip_only`) | Kod wyjaśniający, dlaczego oferta jest niedostępna. |
 | `term` | integer | Pozycja odrzuconego terminu pobytu na liście terminów, 1 = pierwszy; tylko przy zapytaniu o kilka terminów. |
 | `why` | string | Powód wyrażony słowami; reason to jego kod. |
@@ -249,7 +264,7 @@ Link zawiera w swoim adresie URL podane dane psów i kod promocyjny. Należy zac
 | `service` | string | Nie | `stay`, `daycare`, `meeting` | Pominięcie oznacza pobyt, dla którego wymagany jest variant. |
 | `from` | string | Tak | Do 4000 znaków | Pierwszy dzień, YYYY-MM-DD. |
 | `to` | string | Nie | Do 4000 znaków | Ostatni dzień, YYYY-MM-DD. Pomijany przy jednym dniu. |
-| `variant` | string | Nie | `classic`, `premium`, `suite`, `vip` | Wymagany klucz pokoju dla pobytu; należy wybrać vip, gdy przy 1 do 2 psów któryś pies jest agresywny wobec innych psów. Należy pominąć dla innych usług. |
+| `variant` | string | Nie | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Wymagany klucz pokoju dla pobytu; należy wybrać vip, gdy przy 1 do 2 psów któryś pies jest agresywny wobec innych psów. Należy pominąć dla innych usług. |
 | `dogCount` | integer or string | Tak | Liczba całkowita od 0 do 4 lub ciąg `more`. | Liczba całkowita od 0 do 4, zgodnie z zasadami usługi; 0 dotyczy spotkania. "more" oznacza więcej niż 2 psy. Powyżej 2 rekordy psów są ignorowane, a szczegóły ustala się z hotelem telefonicznie. |
 | `dogs` | array of objects | Tak | Do 4 elementów | Rekordy psów po kolei, od zera do 4. Rekordy są odczytywane tylko dla 1 do 2 psów; powyżej 2, także przy "more", są ignorowane, a szczegóły ustala się z hotelem telefonicznie. |
 | `arrivalTime` | string | Nie | Do 4000 znaków | Przywiezienie jako pełna godzina od 08:00 do 20:00 albo puste, jeśli ustalone później. Wymagane przy opiece dziennej; przy spotkaniu należy podać godzinę rozpoczęcia od 10:00 do 18:00. |
@@ -268,6 +283,7 @@ Link zawiera w swoim adresie URL podane dane psów i kod promocyjny. Należy zac
 | `heat` | string | Nie | `now`, `soon`, `no`, `male`, `unknown` | Cieczka suki: now oznacza cieczkę teraz, soon oznacza możliwą cieczkę w czasie pobytu, no oznacza brak cieczki, male oznacza psa płci męskiej, unknown oznacza, że osoba nie wie. |
 | `bite` | string | Nie | `no`, `yes` | Czy pies kiedykolwiek był agresywny wobec innych psów? Wymagane przy pobycie i przy opiece dziennej z 1 do 2 psów; opcjonalne przy spotkaniu. Przy 1 do 2 psów yes oznacza pobyt tylko w VIP. Powyżej 2 psów ta odpowiedź jest ignorowana; szczegóły należy omówić z hotelem telefonicznie. |
 | `biteDog` | string | Nie | `no`, `yes` | Czy pies kiedykolwiek ugryzł psa innej osoby? Pytanie zadawane tylko wtedy, gdy bite ma wartość yes; wtedy wymagane przy pobycie i przy opiece dziennej z 1 do 2 psów. |
+| `bath` | string | Nie | `no`, `yes` | Opcjonalna kąpiel tego psa podczas pobytu (szampon, suszenie i szczotkowanie, bez strzyżenia; raz za pobyt, bezpłatna w wariantach i przy długościach pobytu, które ją obejmują, w innych przypadkach naliczana według wielkości). Tylko przy pobycie z 1 do 2 psów; przy opiece dziennej ustala się ją telefonicznie, a ta odpowiedź jest ignorowana. Nigdy nie należy jej zgadywać; trzeba zapytać osobę. |
 
 ### Wynik
 
@@ -299,7 +315,7 @@ Adnotacje to `readOnlyHint: false`, `destructiveHint: true` i `openWorldHint: fa
 | `service` | string | Nie | `stay`, `daycare`, `meeting` | Pominięcie oznacza pobyt, dla którego wymagany jest variant. |
 | `from` | string | Tak | Do 4000 znaków | Pierwszy dzień, YYYY-MM-DD. |
 | `to` | string | Nie | Do 4000 znaków | Ostatni dzień, YYYY-MM-DD. Pomijany przy jednym dniu. |
-| `variant` | string | Nie | `classic`, `premium`, `suite`, `vip` | Wymagany klucz pokoju dla pobytu; należy wybrać vip, gdy przy 1 do 2 psów któryś pies jest agresywny wobec innych psów. Należy pominąć dla innych usług. |
+| `variant` | string | Nie | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Wymagany klucz pokoju dla pobytu; należy wybrać vip, gdy przy 1 do 2 psów któryś pies jest agresywny wobec innych psów. Należy pominąć dla innych usług. |
 | `dogCount` | integer or string | Tak | Liczba całkowita od 0 do 4 lub ciąg `more`. | Liczba całkowita od 0 do 4, zgodnie z zasadami usługi; 0 dotyczy spotkania. "more" oznacza więcej niż 2 psy. Powyżej 2 rekordy psów są ignorowane, a szczegóły ustala się z hotelem telefonicznie. |
 | `dogs` | array of objects | Tak | Do 4 elementów | Rekordy psów po kolei, od zera do 4. Rekordy są odczytywane tylko dla 1 do 2 psów; powyżej 2, także przy "more", są ignorowane, a szczegóły ustala się z hotelem telefonicznie. |
 | `arrivalTime` | string | Nie | Do 4000 znaków | Przywiezienie jako pełna godzina od 08:00 do 20:00 albo puste, jeśli ustalone później. Wymagane przy opiece dziennej; przy spotkaniu należy podać godzinę rozpoczęcia od 10:00 do 18:00. |
@@ -320,6 +336,7 @@ Adnotacje to `readOnlyHint: false`, `destructiveHint: true` i `openWorldHint: fa
 | `heat` | string | Nie | `now`, `soon`, `no`, `male`, `unknown` | Cieczka suki: now oznacza cieczkę teraz, soon oznacza możliwą cieczkę w czasie pobytu, no oznacza brak cieczki, male oznacza psa płci męskiej, unknown oznacza, że osoba nie wie. |
 | `bite` | string | Nie | `no`, `yes` | Czy pies kiedykolwiek był agresywny wobec innych psów? Wymagane przy pobycie i przy opiece dziennej z 1 do 2 psów; opcjonalne przy spotkaniu. Przy 1 do 2 psów yes oznacza pobyt tylko w VIP. Powyżej 2 psów ta odpowiedź jest ignorowana; szczegóły należy omówić z hotelem telefonicznie. |
 | `biteDog` | string | Nie | `no`, `yes` | Czy pies kiedykolwiek ugryzł psa innej osoby? Pytanie zadawane tylko wtedy, gdy bite ma wartość yes; wtedy wymagane przy pobycie i przy opiece dziennej z 1 do 2 psów. |
+| `bath` | string | Nie | `no`, `yes` | Opcjonalna kąpiel tego psa podczas pobytu (szampon, suszenie i szczotkowanie, bez strzyżenia; raz za pobyt, bezpłatna w wariantach i przy długościach pobytu, które ją obejmują, w innych przypadkach naliczana według wielkości). Tylko przy pobycie z 1 do 2 psów; przy opiece dziennej ustala się ją telefonicznie, a ta odpowiedź jest ignorowana. Nigdy nie należy jej zgadywać; trzeba zapytać osobę. |
 
 ### Wynik
 

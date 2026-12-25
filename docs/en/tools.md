@@ -39,6 +39,7 @@ This tool accepts an empty object.
 | `services` | array of objects | |
 | `rooms` | array of objects | |
 | `dogSizes` | array of objects | |
+| `lengthDiscounts` | array of objects | Long-stay discount tiers, empty when inactive. Does not apply to VIP or season days, and never stacks with a promo code. |
 | `season` | object | The season runs from fromMonthDay to toMonthDay inclusive, across the turn of the year. |
 | `heatSurchargeCzkPerDogPerDay` | number | |
 | `padCzk` | number | Price of one pad for a bitch in heat, in CZK. |
@@ -62,12 +63,15 @@ This tool accepts an empty object.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `key` | string (`classic`, `premium`, `suite`, `vip`) | |
+| `key` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) | |
 | `name` | string | |
 | `priceCzkPer24h` | number | |
 | `dogsCovered` | number | How many dogs of one household the price covers. |
 | `walksPerDay` | number | |
 | `dailyPhoto` | boolean | |
+| `bathFromDays` | integer | Minimum stay length in billed days from which one bath per dog is included in the room price; omitted when baths are paid separately. |
+| `lengthDiscount` | boolean | Whether the long-stay discount applies to this room. |
+| `takesPromo` | boolean | Whether a promotion code can discount a stay in this room. |
 | `allInclusive` | boolean | True when the room includes all surcharges. Extra walks beyond walksPerDay are still billed separately. |
 | `wholeHouse` | boolean | True when the booking takes the whole house for its days. |
 | `soldInSeason` | boolean | |
@@ -81,6 +85,14 @@ This tool accepts an empty object.
 | `toKg` | number or null | The size ends at this weight, inclusive; null means no upper bound. |
 | `surchargeCzkPerDogPerDay` | number | Size surcharge per dog and day in CZK. |
 | `heatPantiesCzkPerStay` | number | Panties for a bitch in heat of this size, charged once per stay, in CZK. |
+| `bathCzkPerStay` | number | One bath for a dog of this size (shampoo, drying and brushing, no clipping), charged once per stay in CZK when not included. |
+
+### Fields in each `lengthDiscounts[]` item
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `fromDays` | integer | Minimum uninterrupted billed days for this discount. |
+| `percent` | number | Percentage discount on the whole stay. |
 
 ### Fields in `season`
 
@@ -114,7 +126,7 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | Parameter | Type | Required | Allowed values | Meaning |
 | --- | --- | --- | --- | --- |
 | `service` | string | No | `stay`, `daycare`, `meeting` | Service; omitted means stay. |
-| `variant` | string | No | `classic`, `premium`, `suite`, `vip` | Room variant. |
+| `variant` | string | No | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Room variant. |
 | `from` | string | Yes | | First day, YYYY-MM-DD. |
 | `to` | string | Yes | | Last day, YYYY-MM-DD. |
 | `dogs` | integer | No | | Number of dogs; omitted means one. |
@@ -135,7 +147,7 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Refused room key, or null when the whole service is unavailable. |
+| `variant` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) or null | Refused room key, or null when the whole service is unavailable. |
 | `reason` | string (`season_variant`, `variant_dogs`, `season_service`, `vip_only`) | Code explaining why the offer is unavailable. |
 | `term` | integer | Position of the refused term in the terms list, 1 = the first; only for a terms question. |
 
@@ -152,7 +164,7 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | Parameter | Type | Required | Allowed values | Meaning |
 | --- | --- | --- | --- | --- |
 | `service` | string | No | `stay`, `daycare`, `meeting` | Service; omitted means stay. |
-| `variant` | string | No | `classic`, `premium`, `suite`, `vip` | Room variant. |
+| `variant` | string | No | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Room variant. |
 | `from` | string | Yes | | First day, YYYY-MM-DD. |
 | `to` | string | Yes | | Last day, YYYY-MM-DD. |
 | `dogs` | integer | No | | Number of dogs; omitted means one. |
@@ -181,7 +193,7 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Room key, or null for a service without rooms. |
+| `variant` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) or null | Room key, or null for a service without rooms. |
 | `depositCzk` | number or null | Lowest indicative deposit in CZK for this room if the inquiry is sent and confirmed today. Use the returned amount and deposit.rule. Null when no deposit is requested. |
 | `depositCzkMax` | number or null | Highest indicative deposit in CZK for this room if the inquiry is sent and confirmed today. Use the returned amount. Do not calculate it from czkMax. Surcharges for an intact male or a puppy are not counted in it and raise the real deposit. Null when no deposit is requested. |
 | `czk` | number | Lowest indicative price of the whole stay in CZK. An unanswered size or heat answer counts as the cheapest one. The price is a range from czk to czkMax; the hotel confirms the final price. |
@@ -194,13 +206,16 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | `sizeCzkMax` | number | Size surcharge included in czkMax. An unanswered size counts as the most expensive one. |
 | `heatCzkMax` | number | Heat surcharge included in czkMax. Heat means a female dog in season (oestrus, Czech: hárání), never the weather. Panties and pads are not part of it; they are in heatSuppliesCzkMax. |
 | `heatSuppliesCzkMax` | number | Panties and pads for a female dog in season, included in czkMax and not part of heatCzkMax. |
+| `lengthDiscountPercent` | number | Long-stay discount percentage already applied to the quote, or zero when no length discount applies. |
+| `lengthDiscountCzk` | number | Long-stay discount in CZK already subtracted from the minimum price czk, or zero without it. |
+| `bathIncluded` | boolean | Whether one bath of each dog is included in the room price for this stay length; a paid bath is not included in the quote. |
 | `allInclusive` | boolean | Whether the selected room is all-inclusive. |
 
 ### Fields in each `notOffered[]` item
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Refused room key, or null when the whole service is unavailable. |
+| `variant` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) or null | Refused room key, or null when the whole service is unavailable. |
 | `reason` | string (`season_variant`, `variant_dogs`, `season_service`, `vip_only`) | Code explaining why the offer is unavailable. |
 | `term` | integer | Position of the refused term in the terms list, 1 = the first; only for a terms question. |
 | `why` | string | The reason in words; reason is its code. |
@@ -249,7 +264,7 @@ The link contains the supplied dog details and promo code in its URL. Keep it pr
 | `service` | string | No | `stay`, `daycare`, `meeting` | Omitted means a stay, for which variant is required. |
 | `from` | string | Yes | Up to 4000 characters | First day, YYYY-MM-DD. |
 | `to` | string | No | Up to 4000 characters | Last day, YYYY-MM-DD. Omitted for a single day. |
-| `variant` | string | No | `classic`, `premium`, `suite`, `vip` | Required room key for a stay; choose vip when any dog is aggressive to other dogs for 1 to 2 dogs. Omit for other services. |
+| `variant` | string | No | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Required room key for a stay; choose vip when any dog is aggressive to other dogs for 1 to 2 dogs. Omit for other services. |
 | `dogCount` | integer or string | Yes | Integer from 0 to 4 or the string `more`. | Integer from 0 to 4, subject to the service rules; 0 is for a meeting. "more" means more than 2 dogs. Above 2, dog records are ignored and details are settled with the hotel by phone. |
 | `dogs` | array of objects | Yes | Up to 4 items | Dog records in order, from zero to 4. Records are read only for 1 to 2 dogs; above 2, including "more", they are ignored and details are settled with the hotel by phone. |
 | `arrivalTime` | string | No | Up to 4000 characters | Drop-off as a whole hour from 08:00 to 20:00, or empty if agreed later. Required for daycare; for a meeting use a start hour from 10:00 to 18:00. |
@@ -268,6 +283,7 @@ The link contains the supplied dog details and promo code in its URL. Keep it pr
 | `heat` | string | No | `now`, `soon`, `no`, `male`, `unknown` | Female's season: now means in heat now, soon means possibly during the stay, no means not in heat, male means a male dog, unknown means the person does not know. |
 | `bite` | string | No | `no`, `yes` | Has the dog ever been aggressive to other dogs? Required for a stay and for daycare with 1 to 2 dogs; optional for a meeting. For 1 to 2 dogs, yes makes a stay VIP only. Above 2 dogs this answer is ignored; discuss details with the hotel by phone. |
 | `biteDog` | string | No | `no`, `yes` | Has the dog ever bitten another person's dog? Asked only after bite is yes; then required for a stay and for daycare with 1 to 2 dogs. |
+| `bath` | string | No | `no`, `yes` | Optional bath for this dog during a stay (shampoo, drying and brushing, no clipping; once per stay, free in tiers and stay lengths that include it, otherwise charged by size). Only for a stay with 1 to 2 dogs; with daycare it is agreed by phone and this answer is ignored. Never guess it; ask the person. |
 
 ### Output
 
@@ -299,7 +315,7 @@ Annotations are `readOnlyHint: false`, `destructiveHint: true`, and `openWorldHi
 | `service` | string | No | `stay`, `daycare`, `meeting` | Omitted means a stay, for which variant is required. |
 | `from` | string | Yes | Up to 4000 characters | First day, YYYY-MM-DD. |
 | `to` | string | No | Up to 4000 characters | Last day, YYYY-MM-DD. Omitted for a single day. |
-| `variant` | string | No | `classic`, `premium`, `suite`, `vip` | Required room key for a stay; choose vip when any dog is aggressive to other dogs for 1 to 2 dogs. Omit for other services. |
+| `variant` | string | No | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Required room key for a stay; choose vip when any dog is aggressive to other dogs for 1 to 2 dogs. Omit for other services. |
 | `dogCount` | integer or string | Yes | Integer from 0 to 4 or the string `more`. | Integer from 0 to 4, subject to the service rules; 0 is for a meeting. "more" means more than 2 dogs. Above 2, dog records are ignored and details are settled with the hotel by phone. |
 | `dogs` | array of objects | Yes | Up to 4 items | Dog records in order, from zero to 4. Records are read only for 1 to 2 dogs; above 2, including "more", they are ignored and details are settled with the hotel by phone. |
 | `arrivalTime` | string | No | Up to 4000 characters | Drop-off as a whole hour from 08:00 to 20:00, or empty if agreed later. Required for daycare; for a meeting use a start hour from 10:00 to 18:00. |
@@ -320,6 +336,7 @@ Annotations are `readOnlyHint: false`, `destructiveHint: true`, and `openWorldHi
 | `heat` | string | No | `now`, `soon`, `no`, `male`, `unknown` | Female's season: now means in heat now, soon means possibly during the stay, no means not in heat, male means a male dog, unknown means the person does not know. |
 | `bite` | string | No | `no`, `yes` | Has the dog ever been aggressive to other dogs? Required for a stay and for daycare with 1 to 2 dogs; optional for a meeting. For 1 to 2 dogs, yes makes a stay VIP only. Above 2 dogs this answer is ignored; discuss details with the hotel by phone. |
 | `biteDog` | string | No | `no`, `yes` | Has the dog ever bitten another person's dog? Asked only after bite is yes; then required for a stay and for daycare with 1 to 2 dogs. |
+| `bath` | string | No | `no`, `yes` | Optional bath for this dog during a stay (shampoo, drying and brushing, no clipping; once per stay, free in tiers and stay lengths that include it, otherwise charged by size). Only for a stay with 1 to 2 dogs; with daycare it is agreed by phone and this answer is ignored. Never guess it; ask the person. |
 
 ### Output
 

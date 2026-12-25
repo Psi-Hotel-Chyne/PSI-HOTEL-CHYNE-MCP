@@ -39,6 +39,7 @@ Dieses Werkzeug akzeptiert ein leeres Objekt.
 | `services` | array of objects | |
 | `rooms` | array of objects | |
 | `dogSizes` | array of objects | |
+| `lengthDiscounts` | array of objects | Stufen des Rabatts für längere Aufenthalte, leer, wenn er nicht gilt. Gilt nicht für VIP und nicht für Saisontage und wird nie mit einem Aktionscode kombiniert. |
 | `season` | object | Die Saison reicht von fromMonthDay bis einschließlich toMonthDay, auch über den Jahreswechsel hinweg. |
 | `heatSurchargeCzkPerDogPerDay` | number | |
 | `padCzk` | number | Preis einer Binde für eine läufige Hündin in CZK. |
@@ -62,12 +63,15 @@ Dieses Werkzeug akzeptiert ein leeres Objekt.
 
 | Feld | Typ | Bedeutung |
 | --- | --- | --- |
-| `key` | string (`classic`, `premium`, `suite`, `vip`) | |
+| `key` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) | |
 | `name` | string | |
 | `priceCzkPer24h` | number | |
 | `dogsCovered` | number | Wie viele Hunde eines Haushalts der Preis abdeckt. |
 | `walksPerDay` | number | |
 | `dailyPhoto` | boolean | |
+| `bathFromDays` | integer | Kürzeste Aufenthaltsdauer in berechneten Tagen, ab der ein Bad pro Hund im Zimmerpreis enthalten ist; fehlt, wenn Bäder separat bezahlt werden. |
+| `lengthDiscount` | boolean | Ob der Rabatt für längere Aufenthalte für dieses Zimmer gilt. |
+| `takesPromo` | boolean | Ob ein Aktionscode einen Aufenthalt in diesem Zimmer vergünstigen kann. |
 | `allInclusive` | boolean | True, wenn das Zimmer alle Zuschläge enthält. Zusätzliche Spaziergänge über walksPerDay hinaus werden weiterhin separat berechnet. |
 | `wholeHouse` | boolean | True, wenn die Buchung das ganze Haus für ihre Tage belegt. |
 | `soldInSeason` | boolean | |
@@ -81,6 +85,14 @@ Dieses Werkzeug akzeptiert ein leeres Objekt.
 | `toKg` | number or null | Die Größe endet bei diesem Gewicht, einschließlich; null bedeutet keine Obergrenze. |
 | `surchargeCzkPerDogPerDay` | number | Größenzuschlag pro Hund und Tag in CZK. |
 | `heatPantiesCzkPerStay` | number | Höschen für eine läufige Hündin dieser Größe, einmal pro Aufenthalt berechnet, in CZK. |
+| `bathCzkPerStay` | number | Ein Bad für einen Hund dieser Größe (Shampoo, Trocknen und Bürsten, kein Scheren), einmal pro Aufenthalt in CZK berechnet, wenn es nicht enthalten ist. |
+
+### Felder in jedem Eintrag von `lengthDiscounts[]`
+
+| Feld | Typ | Bedeutung |
+| --- | --- | --- |
+| `fromDays` | integer | Mindestzahl ununterbrochener berechneter Tage für diesen Rabatt. |
+| `percent` | number | Prozentualer Rabatt auf den ganzen Aufenthalt. |
 
 ### Felder in `season`
 
@@ -114,7 +126,7 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 | Parameter | Typ | Erforderlich | Zulässige Werte | Bedeutung |
 | --- | --- | --- | --- | --- |
 | `service` | string | Nein | `stay`, `daycare`, `meeting` | Leistung; fehlt sie, gilt stay. |
-| `variant` | string | Nein | `classic`, `premium`, `suite`, `vip` | Zimmervariante. |
+| `variant` | string | Nein | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Zimmervariante. |
 | `from` | string | Ja | | Erster Tag, YYYY-MM-DD. |
 | `to` | string | Ja | | Letzter Tag, YYYY-MM-DD. |
 | `dogs` | integer | Nein | | Anzahl der Hunde; fehlt sie, gilt einer. |
@@ -135,7 +147,7 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 
 | Feld | Typ | Bedeutung |
 | --- | --- | --- |
-| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Abgelehnter Zimmer-Schlüssel oder null, wenn die ganze Leistung nicht verfügbar ist. |
+| `variant` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) or null | Abgelehnter Zimmer-Schlüssel oder null, wenn die ganze Leistung nicht verfügbar ist. |
 | `reason` | string (`season_variant`, `variant_dogs`, `season_service`, `vip_only`) | Code, der erklärt, warum das Angebot nicht verfügbar ist. |
 | `term` | integer | Position des abgelehnten Zeitraums in der Liste der Zeiträume, 1 = der erste; nur bei einer Anfrage für mehrere Zeiträume. |
 
@@ -152,7 +164,7 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 | Parameter | Typ | Erforderlich | Zulässige Werte | Bedeutung |
 | --- | --- | --- | --- | --- |
 | `service` | string | Nein | `stay`, `daycare`, `meeting` | Leistung; fehlt sie, gilt stay. |
-| `variant` | string | Nein | `classic`, `premium`, `suite`, `vip` | Zimmervariante. |
+| `variant` | string | Nein | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Zimmervariante. |
 | `from` | string | Ja | | Erster Tag, YYYY-MM-DD. |
 | `to` | string | Ja | | Letzter Tag, YYYY-MM-DD. |
 | `dogs` | integer | Nein | | Anzahl der Hunde; fehlt sie, gilt einer. |
@@ -181,7 +193,7 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 
 | Feld | Typ | Bedeutung |
 | --- | --- | --- |
-| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Zimmer-Schlüssel oder null für eine Leistung ohne Zimmer. |
+| `variant` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) or null | Zimmer-Schlüssel oder null für eine Leistung ohne Zimmer. |
 | `depositCzk` | number or null | Niedrigste Richtanzahlung in CZK für dieses Zimmer, wenn die Anfrage heute gesendet und bestätigt wird. Verwenden Sie den zurückgegebenen Betrag und deposit.rule. Null, wenn keine Anzahlung verlangt wird. |
 | `depositCzkMax` | number or null | Höchste Richtanzahlung in CZK für dieses Zimmer, wenn die Anfrage heute gesendet und bestätigt wird. Verwenden Sie den zurückgegebenen Betrag. Berechnen Sie sie nicht aus czkMax. Zuschläge für einen unkastrierten Rüden und für einen Welpen sind darin nicht enthalten und erhöhen die tatsächliche Anzahlung. Null, wenn keine Anzahlung verlangt wird. |
 | `czk` | number | Niedrigster Richtpreis des gesamten Aufenthalts in CZK. Eine unbeantwortete Größen- oder Läufigkeitsantwort zählt als die günstigste Variante. Der Preis ist eine Spanne von czk bis czkMax; das Hotel bestätigt den endgültigen Preis. |
@@ -194,13 +206,16 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 | `sizeCzkMax` | number | Größenzuschlag, in czkMax enthalten. Eine unbeantwortete Größe zählt als die teuerste Variante. |
 | `heatCzkMax` | number | Läufigkeitszuschlag, in czkMax enthalten. heat (Läufigkeit) bedeutet eine läufige Hündin (Östrus, tschechisch: hárání), niemals das Wetter. Höschen und Binden gehören nicht dazu; sie stehen in heatSuppliesCzkMax. |
 | `heatSuppliesCzkMax` | number | Höschen und Binden für eine läufige Hündin, in czkMax enthalten und nicht Teil von heatCzkMax. |
+| `lengthDiscountPercent` | number | Prozentsatz des Rabatts für längere Aufenthalte, der im Angebot bereits berücksichtigt ist, oder null, wenn keiner gilt. |
+| `lengthDiscountCzk` | number | Rabatt für längere Aufenthalte in CZK, vom Mindestpreis czk bereits abgezogen, oder null ohne Rabatt. |
+| `bathIncluded` | boolean | Ob bei dieser Aufenthaltsdauer ein Bad pro Hund im Zimmerpreis enthalten ist; ein bezahltes Bad ist im Angebot nicht enthalten. |
 | `allInclusive` | boolean | Ob das gewählte Zimmer all-inclusive ist. |
 
 ### Felder in jedem Eintrag von `notOffered[]`
 
 | Feld | Typ | Bedeutung |
 | --- | --- | --- |
-| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Abgelehnter Zimmer-Schlüssel oder null, wenn die ganze Leistung nicht verfügbar ist. |
+| `variant` | string (`classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip`) or null | Abgelehnter Zimmer-Schlüssel oder null, wenn die ganze Leistung nicht verfügbar ist. |
 | `reason` | string (`season_variant`, `variant_dogs`, `season_service`, `vip_only`) | Code, der erklärt, warum das Angebot nicht verfügbar ist. |
 | `term` | integer | Position des abgelehnten Zeitraums in der Liste der Zeiträume, 1 = der erste; nur bei einer Anfrage für mehrere Zeiträume. |
 | `why` | string | Der Grund in Worten; reason ist sein Code. |
@@ -249,7 +264,7 @@ Der Link enthält die angegebenen Hundedetails und den Aktionscode in seiner URL
 | `service` | string | Nein | `stay`, `daycare`, `meeting` | Fehlt sie, gilt ein Aufenthalt, für den variant erforderlich ist. |
 | `from` | string | Ja | Bis zu 4000 Zeichen | Erster Tag, YYYY-MM-DD. |
 | `to` | string | Nein | Bis zu 4000 Zeichen | Letzter Tag, YYYY-MM-DD. Fehlt bei einem einzelnen Tag. |
-| `variant` | string | Nein | `classic`, `premium`, `suite`, `vip` | Erforderlicher Zimmer-Schlüssel für einen Aufenthalt; wählen Sie vip, wenn bei 1 bis 2 Hunden ein Hund anderen Hunden gegenüber aggressiv ist. Bei anderen Leistungen weglassen. |
+| `variant` | string | Nein | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Erforderlicher Zimmer-Schlüssel für einen Aufenthalt; wählen Sie vip, wenn bei 1 bis 2 Hunden ein Hund anderen Hunden gegenüber aggressiv ist. Bei anderen Leistungen weglassen. |
 | `dogCount` | integer or string | Ja | Ganzzahl von 0 bis 4 oder die Zeichenkette `more`. | Ganzzahl von 0 bis 4, abhängig von den Regeln der Leistung; 0 gilt für ein Meeting. "more" bedeutet mehr als 2 Hunde. Bei mehr als 2 Hunden werden Hundedatensätze ignoriert und die Details telefonisch mit dem Hotel geklärt. |
 | `dogs` | array of objects | Ja | Bis zu 4 Einträge | Hundedatensätze in der Reihenfolge, von null bis 4. Datensätze werden nur bei 1 bis 2 Hunden gelesen; bei mehr als 2, einschließlich "more", werden sie ignoriert und die Details telefonisch mit dem Hotel geklärt. |
 | `arrivalTime` | string | Nein | Bis zu 4000 Zeichen | Bringzeit als volle Stunde von 08:00 bis 20:00 oder leer, wenn später vereinbart. Erforderlich für die Tagesbetreuung; für ein Meeting verwenden Sie eine Startstunde von 10:00 bis 18:00. |
@@ -268,6 +283,7 @@ Der Link enthält die angegebenen Hundedetails und den Aktionscode in seiner URL
 | `heat` | string | Nein | `now`, `soon`, `no`, `male`, `unknown` | Läufigkeit der Hündin: now bedeutet jetzt läufig, soon bedeutet möglicherweise während des Aufenthalts, no bedeutet nicht läufig, male bedeutet ein Rüde, unknown bedeutet, dass die Person es nicht weiß. |
 | `bite` | string | Nein | `no`, `yes` | War der Hund jemals anderen Hunden gegenüber aggressiv? Erforderlich für einen Aufenthalt und für die Tagesbetreuung mit 1 bis 2 Hunden; optional für ein Meeting. Bei 1 bis 2 Hunden macht yes einen Aufenthalt nur als VIP möglich. Bei mehr als 2 Hunden wird diese Antwort ignoriert; besprechen Sie die Details telefonisch mit dem Hotel. |
 | `biteDog` | string | Nein | `no`, `yes` | Hat der Hund jemals den Hund einer anderen Person gebissen? Wird nur gefragt, wenn bite yes ist; dann erforderlich für einen Aufenthalt und für die Tagesbetreuung mit 1 bis 2 Hunden. |
+| `bath` | string | Nein | `no`, `yes` | Optionales Bad für diesen Hund während eines Aufenthalts (Shampoo, Trocknen und Bürsten, kein Scheren; einmal pro Aufenthalt, kostenlos in Varianten und Aufenthaltslängen, die es enthalten, sonst nach Größe berechnet). Nur für einen Aufenthalt mit 1 bis 2 Hunden; bei der Tagesbetreuung wird es telefonisch vereinbart und diese Antwort ignoriert. Nie raten; fragen Sie die Person. |
 
 ### Ausgabe
 
@@ -299,7 +315,7 @@ Die Annotationen sind `readOnlyHint: false`, `destructiveHint: true` und `openWo
 | `service` | string | Nein | `stay`, `daycare`, `meeting` | Fehlt sie, gilt ein Aufenthalt, für den variant erforderlich ist. |
 | `from` | string | Ja | Bis zu 4000 Zeichen | Erster Tag, YYYY-MM-DD. |
 | `to` | string | Nein | Bis zu 4000 Zeichen | Letzter Tag, YYYY-MM-DD. Fehlt bei einem einzelnen Tag. |
-| `variant` | string | Nein | `classic`, `premium`, `suite`, `vip` | Erforderlicher Zimmer-Schlüssel für einen Aufenthalt; wählen Sie vip, wenn bei 1 bis 2 Hunden ein Hund anderen Hunden gegenüber aggressiv ist. Bei anderen Leistungen weglassen. |
+| `variant` | string | Nein | `classic`, `premium`, `deluxe`, `suite`, `suite_premium`, `vip` | Erforderlicher Zimmer-Schlüssel für einen Aufenthalt; wählen Sie vip, wenn bei 1 bis 2 Hunden ein Hund anderen Hunden gegenüber aggressiv ist. Bei anderen Leistungen weglassen. |
 | `dogCount` | integer or string | Ja | Ganzzahl von 0 bis 4 oder die Zeichenkette `more`. | Ganzzahl von 0 bis 4, abhängig von den Regeln der Leistung; 0 gilt für ein Meeting. "more" bedeutet mehr als 2 Hunde. Bei mehr als 2 Hunden werden Hundedatensätze ignoriert und die Details telefonisch mit dem Hotel geklärt. |
 | `dogs` | array of objects | Ja | Bis zu 4 Einträge | Hundedatensätze in der Reihenfolge, von null bis 4. Datensätze werden nur bei 1 bis 2 Hunden gelesen; bei mehr als 2, einschließlich "more", werden sie ignoriert und die Details telefonisch mit dem Hotel geklärt. |
 | `arrivalTime` | string | Nein | Bis zu 4000 Zeichen | Bringzeit als volle Stunde von 08:00 bis 20:00 oder leer, wenn später vereinbart. Erforderlich für die Tagesbetreuung; für ein Meeting verwenden Sie eine Startstunde von 10:00 bis 18:00. |
@@ -320,6 +336,7 @@ Die Annotationen sind `readOnlyHint: false`, `destructiveHint: true` und `openWo
 | `heat` | string | Nein | `now`, `soon`, `no`, `male`, `unknown` | Läufigkeit der Hündin: now bedeutet jetzt läufig, soon bedeutet möglicherweise während des Aufenthalts, no bedeutet nicht läufig, male bedeutet ein Rüde, unknown bedeutet, dass die Person es nicht weiß. |
 | `bite` | string | Nein | `no`, `yes` | War der Hund jemals anderen Hunden gegenüber aggressiv? Erforderlich für einen Aufenthalt und für die Tagesbetreuung mit 1 bis 2 Hunden; optional für ein Meeting. Bei 1 bis 2 Hunden macht yes einen Aufenthalt nur als VIP möglich. Bei mehr als 2 Hunden wird diese Antwort ignoriert; besprechen Sie die Details telefonisch mit dem Hotel. |
 | `biteDog` | string | Nein | `no`, `yes` | Hat der Hund jemals den Hund einer anderen Person gebissen? Wird nur gefragt, wenn bite yes ist; dann erforderlich für einen Aufenthalt und für die Tagesbetreuung mit 1 bis 2 Hunden. |
+| `bath` | string | Nein | `no`, `yes` | Optionales Bad für diesen Hund während eines Aufenthalts (Shampoo, Trocknen und Bürsten, kein Scheren; einmal pro Aufenthalt, kostenlos in Varianten und Aufenthaltslängen, die es enthalten, sonst nach Größe berechnet). Nur für einen Aufenthalt mit 1 bis 2 Hunden; bei der Tagesbetreuung wird es telefonisch vereinbart und diese Antwort ignoriert. Nie raten; fragen Sie die Person. |
 
 ### Ausgabe
 

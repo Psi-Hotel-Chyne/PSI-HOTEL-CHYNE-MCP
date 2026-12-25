@@ -38,7 +38,7 @@ const answers = (...choices) => (values) => Array.isArray(values) && values.ever
 // and service-specific rules, including whether the requested dates are allowed.
 const availability = {
   service: oneOf("stay", "daycare", "meeting"),
-  variant: oneOf("classic", "premium", "suite", "vip"),
+  variant: oneOf("classic", "premium", "deluxe", "suite", "suite_premium", "vip"),
   from: isDate,
   to: isDate,
   dogs: Number.isSafeInteger,
@@ -62,6 +62,7 @@ const dogFields = {
   heat: oneOf("now", "soon", "no", "male", "unknown"),
   bite: oneOf("no", "yes"),
   biteDog: oneOf("no", "yes"),
+  bath: oneOf("no", "yes"),
 };
 const prefill = {
   service: availability.service,
