@@ -10,6 +10,11 @@ REVISIONS = (
     "2024-10-07", "2024-11-05", "2025-03-26",
     "2025-06-18", "2025-11-25", "2026-07-28",
 )
+# This revision has no initialize and no session: every request names its
+# version in the headers and in the _meta envelope of the body.
+STATELESS = "2026-07-28"
+CLIENT = {"name": "compatibility-smoke-test", "version": "1.0.0"}
+META = "io.modelcontextprotocol/"
 EXPECTED_TOOLS = {
     "get_hotel_info", "check_availability", "get_price_quote",
     "prepare_inquiry_form", "send_inquiry",
@@ -31,11 +36,17 @@ def require(condition, message):
 
 def post(method, *, revision=None, session=None, request_id=None, params=None):
     # Explicit allowlist prevents accidental invocation of any write tool.
-    require(method in {"initialize", "notifications/initialized",
+    require(method in {"initialize", "notifications/initialized", "server/discover",
                        "tools/list", "tools/call"}, "Method not allowed")
     if method == "tools/call":
         require(params == {"name": "get_hotel_info", "arguments": {}},
                 "Only the read-only hotel information tool may be called")
+    if revision == STATELESS:
+        params = {**(params or {}), "_meta": {
+            META + "protocolVersion": revision,
+            META + "clientInfo": CLIENT,
+            META + "clientCapabilities": {},
+        }}
     body = {"jsonrpc": "2.0", "method": method}
     if request_id is not None:
         body["id"] = request_id
@@ -46,6 +57,10 @@ def post(method, *, revision=None, session=None, request_id=None, params=None):
                "User-Agent": "Psi-Hotel-Chyne-MCP-Compatibility/1.0"}
     if revision:
         headers["MCP-Protocol-Version"] = revision
+    if revision == STATELESS:
+        headers["Mcp-Method"] = method
+        if method == "tools/call":
+            headers["Mcp-Name"] = params["name"]
     if session:
         headers["Mcp-Session-Id"] = session
     request = Request(ENDPOINT, data=json.dumps(body).encode("utf-8"),
@@ -68,17 +83,31 @@ def post(method, *, revision=None, session=None, request_id=None, params=None):
         return data["result"], response.headers.get("Mcp-Session-Id")
 
 
-def check(revision):
-    result, session = post("initialize", request_id=1, params={
-        "protocolVersion": revision, "capabilities": {},
-        "clientInfo": {"name": "compatibility-smoke-test", "version": "1.0.0"},
-    })
-    require(result.get("protocolVersion") == revision,
-            "Requested revision was not negotiated exactly")
+def connect(revision):
+    """Checks the greeting of the revision and returns the session, if there is one."""
+    if revision == STATELESS:
+        result, session = post("server/discover", revision=revision, request_id=1)
+        supported = result.get("supportedVersions")
+        require(isinstance(supported, list) and revision in supported,
+                "Requested revision is not among the supported versions")
+        server_info = (result.get("_meta") or {}).get(META + "serverInfo")
+    else:
+        result, session = post("initialize", request_id=1, params={
+            "protocolVersion": revision, "capabilities": {}, "clientInfo": CLIENT,
+        })
+        require(result.get("protocolVersion") == revision,
+                "Requested revision was not negotiated exactly")
+        server_info = result.get("serverInfo")
     require(isinstance(result.get("capabilities"), dict)
             and "tools" in result["capabilities"], "Missing tools capability")
-    require(isinstance(result.get("serverInfo"), dict), "Missing serverInfo")
-    post("notifications/initialized", revision=revision, session=session)
+    require(isinstance(server_info, dict), "Missing serverInfo")
+    if revision != STATELESS:
+        post("notifications/initialized", revision=revision, session=session)
+    return session
+
+
+def check(revision):
+    session = connect(revision)
     listed, _ = post("tools/list", revision=revision, session=session, request_id=2)
     tools = listed.get("tools")
     require(isinstance(tools, list), "Missing tools list")
@@ -92,7 +121,7 @@ def check(revision):
     require(not info.get("isError"), "Read-only tool returned an error")
     require(isinstance(info.get("content"), list) and bool(info["content"]),
             "Missing read-only tool result")
-    if revision == "2026-07-28":
+    if revision == STATELESS:
         require(info.get("resultType") == "complete", "Missing complete result type")
 
 
