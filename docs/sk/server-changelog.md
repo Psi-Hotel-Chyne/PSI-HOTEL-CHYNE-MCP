@@ -10,6 +10,10 @@ Zmeny ostrého MCP servera hotela na adrese `https://psihotelchyne.cz/mcp`, ktor
 
 Ostrý server zdieľa svoje číslo verzie s webovou stránkou hotela, takže čísla, ktoré tu chýbajú, sú vydania bez výraznej zmeny MCP servera. Bežiaca verzia je v `serverInfo.version` odpovede `initialize`. Ceny a dostupnosť sa menia bez novej verzie. Dátumy sú v českom čase.
 
+## 2.29.0 (2026-12-26)
+
+- Text nástroja `get_hotel_info` po novom uvádza vernostnú zľavu: 10. pobyt klienta počas jeho roka je o 10 % lacnejší, 25. pobyt o 20 % a 50. pobyt o 30 %. Neplatí pre VIP a pre dni od 23. 12. do 1. 1. a zo zliav platí len tá najvyššia. `get_price_quote` ju nezapočítava, pretože nástroje klienta nepoznajú. Schémy nástrojov sú bez zmeny.
+
 ## 2.28.0 (2026-12-26)
 
 - Text nástroja `get_hotel_info` po novom hovorí aj to, že zákazník bez účtu môže počas pobytu o to isté požiadať v dopytovom formulári na `https://psihotelchyne.cz/poptavka`. Nástroje takú žiadosť odoslať nevedia. Schémy nástrojov sú bez zmeny.

@@ -10,6 +10,10 @@
 
 Der Live-Server teilt seine Versionsnummer mit der Website des Hotels; hier fehlende Nummern sind daher Releases ohne bemerkenswerte Änderung des MCP-Servers. Die laufende Version steht in `serverInfo.version` der `initialize`-Antwort. Preise und Verfügbarkeit ändern sich ohne neue Version. Datumsangaben beziehen sich auf tschechische Zeit.
 
+## 2.29.0 (2026-12-26)
+
+- Der Text von `get_hotel_info` nennt jetzt den Treuerabatt: Der 10. Aufenthalt eines Kunden innerhalb seines Jahres ist um 10 % günstiger, der 25. um 20 % und der 50. um 30 %. Er gilt nicht für VIP und nicht für die Tage vom 23.12. bis 1.1.; von mehreren Rabatten gilt nur der höchste. `get_price_quote` berücksichtigt ihn nicht, weil die Tools den Kunden nicht kennen. Die Schemas der Tools sind unverändert.
+
 ## 2.28.0 (2026-12-26)
 
 - Der Text von `get_hotel_info` sagt jetzt auch, dass Kunden ohne Konto dasselbe während des Aufenthalts im Anfrageformular unter `https://psihotelchyne.cz/poptavka` anfragen können. Die Tools können diese Anfrage nicht senden. Die Schemas der Tools sind unverändert.
