@@ -15,31 +15,28 @@ class LiveReleaseNotes(unittest.TestCase):
     def test_exact_version_and_idempotence(self):
         old = "- Repository note\n"
         new = with_live_notes(old, "v2.27.0", self.entries)
-        self.assertIn(old, new)
+        self.assertNotIn(old, new)
         self.assertIn("- Live change", new)
         self.assertNotIn("- Other change", new)
         self.assertEqual(new, with_live_notes(new, "v2.27.0", self.entries))
         self.assertEqual(old, with_live_notes(old, "v2.27.1", self.entries))
         self.assertEqual(old, with_live_notes(old, "v2.2", self.entries))
 
-    def test_update_only_managed_block(self):
-        old = with_live_notes("Manual intro", "v2.27.0", self.entries) + "Manual footer\n"
+    def test_replace_old_combined_body(self):
+        old = "Old repository summary\n\n" + START + "\n- Stale live note\n" + END
         updated = with_live_notes(old, "v2.27.0", {"2.27.0": "- Corrected"})
-        self.assertTrue(updated.startswith("Manual intro\n\n"))
-        self.assertTrue(updated.endswith("Manual footer\n"))
+        self.assertNotIn("Old repository summary", updated)
+        self.assertNotIn("Stale live note", updated)
         self.assertIn("- Corrected", updated)
-        self.assertNotIn("- Live change", updated)
+        self.assertIn("Live server changelog (Wiki)", updated)
         self.assertEqual(updated.count(START), 1)
         self.assertEqual(updated.count(END), 1)
 
-    def test_invalid_sources_and_markers(self):
+    def test_invalid_sources(self):
         heading = "## 2.27.0 (2026-12-26)\n"
         for text in ("# empty", heading, (heading + "- note\n") * 2):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 sections(text)
-        for body in (START, END, END + START, START + START + END):
-            with self.subTest(body=body), self.assertRaises(ValueError):
-                with_live_notes(body, "v2.27.0", self.entries)
 
     def test_real_canonical_source(self):
         actual = sections(SOURCE.read_text(encoding="utf-8"))
@@ -61,7 +58,7 @@ class LiveReleaseNotes(unittest.TestCase):
         self.assertEqual(call.args, ("repos/owner/repo/releases/1", "--method", "PATCH", "--input", "-"))
         payload = json.loads(call.kwargs["payload"])
         self.assertEqual(set(payload), {"body"})
-        self.assertIn("Original", payload["body"])
+        self.assertNotIn("Original", payload["body"])
         self.assertIn("- Live change", payload["body"])
 
 

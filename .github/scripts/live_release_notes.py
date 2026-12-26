@@ -1,7 +1,8 @@
 """Share the canonical live-server changelog with GitHub Releases.
 
 The same Markdown source generates the Wiki; never scrape the rendered Wiki.
-Only a version-matched, marked block is managed. Other release text is kept.
+For matching versions the entire release body is the canonical live notes.
+Versions without live changes keep their existing notes.
 """
 import json
 import os
@@ -38,19 +39,11 @@ def sections(text):
 
 
 def with_live_notes(body, tag, entries):
-    """Return original notes plus the matching live changes, without duplicates."""
+    """Prefer live notes exclusively; keep fallback notes for unmatched tags."""
     if not tag.startswith("v") or tag[1:] not in entries:
         return body
-    block = (f"{START}\n\n## Live server changes\n\n{entries[tag[1:]]}\n\n"
-             f"[Live server changelog (Wiki)]({WIKI})\n\n{END}")
-    starts, ends = body.count(START), body.count(END)
-    if starts == ends == 0:
-        return (body.rstrip() + "\n\n" if body.strip() else "") + block + "\n"
-    if starts != 1 or ends != 1 or body.index(START) >= body.index(END):
-        raise ValueError(f"Invalid managed release notes block: {tag}")
-    before, _, tail = body.partition(START)
-    _, _, after = tail.partition(END)
-    return before + block + after
+    return (f"{START}\n\n## Live server changes\n\n{entries[tag[1:]]}\n\n"
+            f"[Live server changelog (Wiki)]({WIKI})\n\n{END}\n")
 
 
 def gh_api(*args, payload=None):
