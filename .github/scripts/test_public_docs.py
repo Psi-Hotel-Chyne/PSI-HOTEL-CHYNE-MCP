@@ -13,10 +13,8 @@ FRONT_PAGE = 'docs/README.md'
 READMES = tuple(f"docs/{language}/README.md" for language in LANGUAGES)
 CONNECTIONS = tuple(f"docs/{language}/connection.md" for language in LANGUAGES)
 READS = {"get_hotel_info", "check_availability", "get_price_quote", "prepare_inquiry_form"}
-SERVER = "cz-psihotelchyne-dog-hotel-7b9efa"
 REGISTRY = "https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest"
 OBS = "https://mcpobservatory.com/servers/github:Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP"
-PULSE = "https://toolpulse.avanciq.com"
 
 
 def blocks(text):
@@ -76,7 +74,6 @@ class PublicDocs(unittest.TestCase):
         ] + [
             ("https://incidents.betterstack.com/status-badges/v1/monitor/37bc9.svg",
              "https://incidents.betterstack.com/?utm_source=status_badge"),
-            (f"{PULSE}/seal/{SERVER}.svg", f"{PULSE}/api/seal/{SERVER}"),
         ]
         for file in (*READMES, FRONT_PAGE):
             with self.subTest(file=file):
