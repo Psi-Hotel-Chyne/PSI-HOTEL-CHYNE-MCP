@@ -8,6 +8,10 @@
 
 Starting with 2.13.2, GitHub releases, documentation and the example server use the version published in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Earlier releases used independent numbering. See the [live server changelog](server-changelog.md) for changes to the hosted tools.
 
+## 2.28.0 (2026-12-26)
+
+- The example server is unchanged; the documentation says that orders during a stay can also be sent in the inquiry form without an account.
+
 ## 2.27.0 (2026-12-26)
 
 - The example server is unchanged; the documentation describes the new sentences of `get_hotel_info` about extra services and orders during a stay.

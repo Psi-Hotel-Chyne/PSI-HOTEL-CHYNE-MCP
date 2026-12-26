@@ -10,6 +10,10 @@ Zmiany w działającym serwerze MCP hotelu pod adresem `https://psihotelchyne.cz
 
 Działający serwer dzieli numer wersji ze stroną internetową hotelu, więc numery pominięte tutaj to wydania bez istotnej zmiany serwera MCP. Działająca wersja znajduje się w `serverInfo.version` odpowiedzi `initialize`. Ceny i dostępność zmieniają się bez nowej wersji. Daty podano w czasie czeskim.
 
+## 2.28.0 (2026-12-26)
+
+- Tekst narzędzia `get_hotel_info` informuje teraz również, że klient bez konta może podczas pobytu poprosić o to samo w formularzu zapytania na `https://psihotelchyne.cz/poptavka`. Narzędzia nie mogą wysłać takiej prośby. Schematy narzędzi pozostają bez zmian.
+
 ## 2.27.0 (2026-12-26)
 
 - Tekst narzędzia `get_hotel_info` podaje teraz cenę dodatkowego spaceru poza ogrodem (200 Kč za spacer i psa) oraz wideorozmowy przez WhatsApp (50 Kč za rozmowę; w Deluxe jedna na pobyt jest w cenie, w VIP wszystkie).

@@ -10,6 +10,10 @@ Změny živého MCP serveru hotelu na adrese `https://psihotelchyne.cz/mcp`, kte
 
 Živý server sdílí číslo verze s webem hotelu, takže čísla, která zde chybí, jsou vydání bez výraznější změny MCP serveru. Běžící verze je uvedena v poli `serverInfo.version` odpovědi na `initialize`. Ceny a dostupnost se mění bez vydání nové verze. Data jsou uvedena v českém čase.
 
+## 2.28.0 (2026-12-26)
+
+- Text nástroje `get_hotel_info` nově také říká, že zákazník bez účtu může během pobytu o totéž požádat v poptávkovém formuláři na `https://psihotelchyne.cz/poptavka`. Nástroje takovou žádost odeslat neumějí. Schémata nástrojů jsou beze změny.
+
 ## 2.27.0 (2026-12-26)
 
 - Text nástroje `get_hotel_info` nově uvádí cenu procházky navíc mimo zahradu (200 Kč za procházku a psa) a videohovoru přes WhatsApp (50 Kč za hovor; u Deluxe je jeden za pobyt v ceně, u VIP všechny).
