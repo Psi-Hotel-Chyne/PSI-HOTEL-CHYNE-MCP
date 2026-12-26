@@ -10,6 +10,11 @@ Zmeny ostrého MCP servera hotela na adrese `https://psihotelchyne.cz/mcp`, ktor
 
 Ostrý server zdieľa svoje číslo verzie s webovou stránkou hotela, takže čísla, ktoré tu chýbajú, sú vydania bez výraznej zmeny MCP servera. Bežiaca verzia je v `serverInfo.version` odpovede `initialize`. Ceny a dostupnosť sa menia bez novej verzie. Dátumy sú v českom čase.
 
+## 2.27.0 (2026-12-26)
+
+- Text nástroja `get_hotel_info` po novom uvádza cenu prechádzky navyše mimo záhrady (200 Kč za prechádzku a psa) a videohovoru cez WhatsApp (50 Kč za hovor; pri Deluxe je jeden za pobyt v cene, pri VIP všetky).
+- Ten istý text hovorí, že zákazník s účtom môže počas pobytu na `https://psihotelchyne.cz/ucet` požiadať o neskorší odchod (najviac o 7 dní), videohovor, prechádzku navyše alebo kúpeľ; hotel to potvrdí e-mailom. Nástroje takú žiadosť odoslať nevedia. Schémy nástrojov sú bez zmeny.
+
 ## 2.25.0 (2026-12-25)
 
 - Permanentku na denné stráženie možno po novom objednať aj na webe hotela, na stránke `/permanentka`; uvádza to aj popis nástroja `get_hotel_info`. Nástroje samy permanentky naďalej nepredávajú.

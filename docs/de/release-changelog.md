@@ -8,6 +8,10 @@
 
 Ab 2.13.2 verwenden die GitHub-Releases, die Dokumentation und der Beispielserver die im [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) veröffentlichte Version. Frühere Releases verwendeten eine eigene Nummerierung. Änderungen an den gehosteten Werkzeugen finden Sie im [Änderungsprotokoll des Live-Servers](server-changelog.md).
 
+## 2.27.0 (2026-12-26)
+
+- Der Beispielserver bleibt unverändert; die Dokumentation beschreibt die neuen Sätze von `get_hotel_info` über Zusatzleistungen und Bestellungen während des Aufenthalts.
+
 ## 2.25.0 (2026-12-25)
 
 - Der Beispielserver bleibt unverändert; laut Dokumentation kann eine Mehrfachkarte für die Tagesbetreuung auch auf der Website des Hotels bestellt werden.

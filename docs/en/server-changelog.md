@@ -10,6 +10,11 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.27.0 (2026-12-26)
+
+- The text of `get_hotel_info` now names the price of an extra walk outside the garden (200 Kč per walk and dog) and of a WhatsApp video call (50 Kč per call; one per stay is included in Deluxe, all in VIP).
+- The same text says that a customer with an account can request a later departure (up to 7 days), a video call, an extra walk or a bath during a stay at `https://psihotelchyne.cz/ucet`; the hotel confirms it by e-mail. The tools cannot send that request. The tool schemas are unchanged.
+
 ## 2.25.0 (2026-12-25)
 
 - A day care pass can now also be ordered on the hotel's website, on the page `/permanentka`; the description of `get_hotel_info` says so. The tools still do not sell passes.

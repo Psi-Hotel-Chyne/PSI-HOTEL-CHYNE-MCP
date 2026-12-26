@@ -10,6 +10,11 @@
 
 Der Live-Server teilt seine Versionsnummer mit der Website des Hotels; hier fehlende Nummern sind daher Releases ohne bemerkenswerte Änderung des MCP-Servers. Die laufende Version steht in `serverInfo.version` der `initialize`-Antwort. Preise und Verfügbarkeit ändern sich ohne neue Version. Datumsangaben beziehen sich auf tschechische Zeit.
 
+## 2.27.0 (2026-12-26)
+
+- Der Text von `get_hotel_info` nennt jetzt den Preis für einen zusätzlichen Spaziergang außerhalb des Gartens (200 Kč pro Spaziergang und Hund) und für einen Videoanruf über WhatsApp (50 Kč pro Anruf; bei Deluxe ist einer pro Aufenthalt im Preis enthalten, bei VIP alle).
+- Derselbe Text sagt, dass Kunden mit einem Konto während des Aufenthalts unter `https://psihotelchyne.cz/ucet` eine spätere Abreise (höchstens 7 Tage), einen Videoanruf, einen zusätzlichen Spaziergang oder ein Bad anfragen können; das Hotel bestätigt es per E-Mail. Die Tools können diese Anfrage nicht senden. Die Schemas der Tools sind unverändert.
+
 ## 2.25.0 (2026-12-25)
 
 - Eine Mehrfachkarte für die Tagesbetreuung kann jetzt auch auf der Website des Hotels bestellt werden, auf der Seite `/permanentka`; das steht auch in der Beschreibung von `get_hotel_info`. Die Werkzeuge selbst verkaufen weiterhin keine Mehrfachkarten.
