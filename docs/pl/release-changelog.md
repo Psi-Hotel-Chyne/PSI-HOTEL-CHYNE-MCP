@@ -8,6 +8,10 @@
 
 Od wersji 2.13.2 wydania na GitHubie, dokumentacja i serwer przykładowy używają wersji opublikowanej w [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Wcześniejsze wydania miały niezależną numerację. Zmiany w hostowanych narzędziach opisuje [dziennik zmian działającego serwera](server-changelog.md).
 
+## 2.34.1 (2026-12-27)
+
+- Serwer przykładowy pozostaje bez zmian; dokumentacja opisuje zaliczkę, o której decyduje uzgodniona godzina przyjazdu.
+
 ## 2.29.0 (2026-12-26)
 
 - Serwer przykładowy pozostaje bez zmian; dokumentacja opisuje rabat lojalnościowy podawany przez `get_hotel_info`.

@@ -10,6 +10,10 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.34.1 (2026-12-27)
+
+- The deposit is now decided by the hour: a stay needs one when the agreed hour of arrival is more than 72 hours after the inquiry is sent; without an agreed hour whole days count as before. For an arrival exactly 3 days after today `get_price_quote` returns `deposit: null` and its text states the condition. The description of the field `deposit` in `tools/list` says so; names and types of the fields are unchanged.
+
 ## 2.29.0 (2026-12-26)
 
 - The text of `get_hotel_info` now names the loyalty discount: a client's 10th stay within their year is 10 % cheaper, the 25th 20 % and the 50th 30 %. It does not apply to VIP and to the days from 23 December to 1 January, and only the highest discount holds. `get_price_quote` does not count it, because the tools do not know the client. The tool schemas are unchanged.

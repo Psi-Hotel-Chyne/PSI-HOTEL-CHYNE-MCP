@@ -8,6 +8,10 @@
 
 Ab 2.13.2 verwenden die GitHub-Releases, die Dokumentation und der Beispielserver die im [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) veröffentlichte Version. Frühere Releases verwendeten eine eigene Nummerierung. Änderungen an den gehosteten Werkzeugen finden Sie im [Änderungsprotokoll des Live-Servers](server-changelog.md).
 
+## 2.34.1 (2026-12-27)
+
+- Der Beispielserver ist unverändert; die Dokumentation beschreibt die Anzahlung, über die die vereinbarte Ankunftszeit entscheidet.
+
 ## 2.29.0 (2026-12-26)
 
 - Der Beispielserver ist unverändert; die Dokumentation beschreibt den Treuerabatt, den `get_hotel_info` nennt.

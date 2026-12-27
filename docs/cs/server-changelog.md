@@ -10,6 +10,10 @@ Změny živého MCP serveru hotelu na adrese `https://psihotelchyne.cz/mcp`, kte
 
 Živý server sdílí číslo verze s webem hotelu, takže čísla, která zde chybí, jsou vydání bez výraznější změny MCP serveru. Běžící verze je uvedena v poli `serverInfo.version` odpovědi na `initialize`. Ceny a dostupnost se mění bez vydání nové verze. Data jsou uvedena v českém čase.
 
+## 2.34.1 (2026-12-27)
+
+- O záloze nově rozhoduje hodina: pobyt ji potřebuje, když je domluvená hodina příjezdu víc než 72 hodin po odeslání poptávky; bez domluvené hodiny se dál počítají celé dny. U příjezdu přesně 3 dny ode dneška vrací `get_price_quote` hodnotu `deposit: null` a podmínku uvádí text odpovědi. Říká to i popis pole `deposit` v `tools/list`; názvy a typy polí se nezměnily.
+
 ## 2.29.0 (2026-12-26)
 
 - Text nástroje `get_hotel_info` nově uvádí věrnostní slevu: 10. pobyt klienta během jeho roku je o 10 % levnější, 25. pobyt o 20 % a 50. pobyt o 30 %. Neplatí pro VIP a pro dny od 23. 12. do 1. 1. a ze slev platí jen ta nejvyšší. `get_price_quote` ji nezapočítává, protože nástroje klienta neznají. Schémata nástrojů jsou beze změny.

@@ -194,7 +194,7 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | `quotes` | array of objects | Indicative prices for offered rooms or the service. |
 | `notOffered` | array of objects | Rooms, or the whole service, that the hotel does not sell for these dates, this number of dogs or a dog aggressive to other dogs, each with the reason. Each item carries why, the reason in words; reason is its code. |
 | `missing` | array of objects | Dogs whose size or heat answer was not given. Their unanswered answers count as the cheapest in czk and as the most expensive in czkMax; ask the person and ask again for a firmer range. Each item carries ask, the question to put to the person. |
-| `deposit` | object or null | Deposit for a stay if the inquiry is sent and confirmed today. If at least one room has a price, null means that no deposit is asked for. If no room has a price, null tells you nothing about the deposit. Follow deposit.rule and the hotel's current terms of stay. |
+| `deposit` | object or null | Deposit for a stay if the inquiry is sent and confirmed today. If at least one room has a price, null means that no deposit is asked for, except for an arrival exactly 3 days after today, where one is asked for if the agreed hour of arrival is more than 72 hours after the inquiry is sent. If no room has a price, null tells you nothing about the deposit. Follow deposit.rule and the hotel's current terms of stay. |
 | `availability` | object | Availability for the same dates. |
 | `inquiry` | string or null | Prefilled inquiry form link, or null if unavailable. |
 

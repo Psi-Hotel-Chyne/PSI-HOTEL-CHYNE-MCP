@@ -10,6 +10,10 @@
 
 Der Live-Server teilt seine Versionsnummer mit der Website des Hotels; hier fehlende Nummern sind daher Releases ohne bemerkenswerte Änderung des MCP-Servers. Die laufende Version steht in `serverInfo.version` der `initialize`-Antwort. Preise und Verfügbarkeit ändern sich ohne neue Version. Datumsangaben beziehen sich auf tschechische Zeit.
 
+## 2.34.1 (2026-12-27)
+
+- Über die Anzahlung entscheidet jetzt die Uhrzeit: Ein Aufenthalt braucht eine, wenn die vereinbarte Ankunftszeit mehr als 72 Stunden nach dem Absenden der Anfrage liegt; ohne vereinbarte Uhrzeit zählen weiterhin ganze Tage. Bei einer Ankunft genau 3 Tage nach heute liefert `get_price_quote` `deposit: null`, und der Antworttext nennt die Bedingung. Das sagt auch die Beschreibung des Feldes `deposit` in `tools/list`; Namen und Typen der Felder sind unverändert.
+
 ## 2.29.0 (2026-12-26)
 
 - Der Text von `get_hotel_info` nennt jetzt den Treuerabatt: Der 10. Aufenthalt eines Kunden innerhalb seines Jahres ist um 10 % günstiger, der 25. um 20 % und der 50. um 30 %. Er gilt nicht für VIP und nicht für die Tage vom 23.12. bis 1.1.; von mehreren Rabatten gilt nur der höchste. `get_price_quote` berücksichtigt ihn nicht, weil die Tools den Kunden nicht kennen. Die Schemas der Tools sind unverändert.

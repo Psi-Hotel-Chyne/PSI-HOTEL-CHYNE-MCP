@@ -194,7 +194,7 @@ Anotace jsou `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: fa
 | `quotes` | array of objects | Orientační ceny pro nabízené pokoje nebo službu. |
 | `notOffered` | array of objects | Pokoje nebo celá služba, které hotel pro tyto termíny, tento počet psů nebo pro psa agresivního vůči jiným psům neprodává, vždy s důvodem. Každá položka obsahuje why, tedy důvod slovy; reason je jeho kód. |
 | `missing` | array of objects | Psi, jejichž velikost nebo odpověď ohledně hárání nebyla uvedena. Jejich nezodpovězené odpovědi se v czk započítávají jako nejlevnější a v czkMax jako nejdražší; zeptejte se zájemce a pro přesnější rozpětí se dotažte znovu. Každá položka obsahuje ask, tedy otázku, kterou máte zájemci položit. |
-| `deposit` | object or null | Záloha za pobyt, pokud se poptávka dnes odešle i potvrdí. Pokud má alespoň jeden pokoj cenu, null znamená, že se záloha nepožaduje. Pokud žádný pokoj cenu nemá, null o záloze nic nevypovídá. Řiďte se podle deposit.rule a [platných podmínek](https://psihotelchyne.cz/podminky-pobytu). |
+| `deposit` | object or null | Záloha za pobyt, pokud se poptávka dnes odešle i potvrdí. Pokud má alespoň jeden pokoj cenu, null znamená, že se záloha nepožaduje. Výjimkou je příjezd přesně 3 dny ode dneška, kde se požaduje, když je domluvená hodina příjezdu víc než 72 hodin po odeslání poptávky. Pokud žádný pokoj cenu nemá, null o záloze nic nevypovídá. Řiďte se podle deposit.rule a [platných podmínek](https://psihotelchyne.cz/podminky-pobytu). |
 | `availability` | object | Dostupnost pro stejná data. |
 | `inquiry` | string or null | Odkaz na předvyplněný poptávkový formulář, nebo null, pokud není k dispozici. |
 

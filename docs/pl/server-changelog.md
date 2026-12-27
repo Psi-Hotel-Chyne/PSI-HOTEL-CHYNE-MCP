@@ -10,6 +10,10 @@ Zmiany w działającym serwerze MCP hotelu pod adresem `https://psihotelchyne.cz
 
 Działający serwer dzieli numer wersji ze stroną internetową hotelu, więc numery pominięte tutaj to wydania bez istotnej zmiany serwera MCP. Działająca wersja znajduje się w `serverInfo.version` odpowiedzi `initialize`. Ceny i dostępność zmieniają się bez nowej wersji. Daty podano w czasie czeskim.
 
+## 2.34.1 (2026-12-27)
+
+- O zaliczce decyduje teraz godzina: pobyt jej wymaga, gdy uzgodniona godzina przyjazdu wypada ponad 72 godziny po wysłaniu zapytania; bez uzgodnionej godziny nadal liczą się całe dni. Przy przyjeździe dokładnie za 3 dni od dziś `get_price_quote` zwraca `deposit: null`, a warunek podaje tekst odpowiedzi. Mówi o tym także opis pola `deposit` w `tools/list`; nazwy i typy pól się nie zmieniły.
+
 ## 2.29.0 (2026-12-26)
 
 - Tekst narzędzia `get_hotel_info` podaje teraz rabat lojalnościowy: 10. pobyt klienta w ciągu jego roku jest tańszy o 10 %, 25. pobyt o 20 %, a 50. pobyt o 30 %. Nie dotyczy VIP ani dni od 23.12 do 1.01, a z rabatów obowiązuje tylko najwyższy. `get_price_quote` go nie uwzględnia, ponieważ narzędzia nie znają klienta. Schematy narzędzi pozostają bez zmian.
