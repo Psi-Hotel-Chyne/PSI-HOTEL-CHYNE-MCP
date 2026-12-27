@@ -10,6 +10,10 @@ Změny živého MCP serveru hotelu na adrese `https://psihotelchyne.cz/mcp`, kte
 
 Živý server sdílí číslo verze s webem hotelu, takže čísla, která zde chybí, jsou vydání bez výraznější změny MCP serveru. Běžící verze je uvedena v poli `serverInfo.version` odpovědi na `initialize`. Ceny a dostupnost se mění bez vydání nové verze. Data jsou uvedena v českém čase.
 
+## 2.37.3 (2026-12-27)
+
+- V `send_inquiry` se nově přijme `newsletterOptOut` poslané jako text `"true"` nebo `"false"` a `dogs` poslané jako seznam zapsaný v textu JSON; dřív volání skončilo chybou `bad_value`. Jiný text se dál odmítne a seznam poslaný jako text má stejné meze jako seznam poslaný přímo. Totéž platí pro `dogs` v `prepare_inquiry_form`. `tools/list` je beze změny.
+
 ## 2.34.2 (2026-12-27)
 
 - Celé číslo poslané jako text (`"1"`) se nově přijme jako číslo v `dogCount` u `send_inquiry` a `prepare_inquiry_form` a v `dogs` u `check_availability` a `get_price_quote`; dřív volání skončilo chybou `bad_value`. Meze se nezměnily. Chybějící `dogCount` nebo `confirmedByUser` se nově odmítne jako `required`, ne jako `bad_value`. `tools/list` je beze změny.

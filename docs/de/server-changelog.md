@@ -10,6 +10,10 @@
 
 Der Live-Server teilt seine Versionsnummer mit der Website des Hotels; hier fehlende Nummern sind daher Releases ohne bemerkenswerte Änderung des MCP-Servers. Die laufende Version steht in `serverInfo.version` der `initialize`-Antwort. Preise und Verfügbarkeit ändern sich ohne neue Version. Datumsangaben beziehen sich auf tschechische Zeit.
 
+## 2.37.3 (2026-12-27)
+
+- In `send_inquiry` werden jetzt `newsletterOptOut` als Text `"true"` oder `"false"` und `dogs` als JSON-Text der Liste angenommen; vorher wurde der Aufruf mit `bad_value` abgelehnt. Anderer Text wird weiterhin abgelehnt, und eine als Text gesendete Liste hat dieselben Grenzen wie eine direkt gesendete. Dasselbe gilt für `dogs` in `prepare_inquiry_form`. `tools/list` ist unverändert.
+
 ## 2.34.2 (2026-12-27)
 
 - Eine als Text gesendete Ganzzahl (`"1"`) wird jetzt als Zahl angenommen, in `dogCount` von `send_inquiry` und `prepare_inquiry_form` sowie in `dogs` von `check_availability` und `get_price_quote`; vorher wurde der Aufruf mit `bad_value` abgelehnt. Die Grenzen sind unverändert. Ein fehlendes `dogCount` oder `confirmedByUser` wird jetzt als `required` abgelehnt, nicht als `bad_value`. `tools/list` ist unverändert.

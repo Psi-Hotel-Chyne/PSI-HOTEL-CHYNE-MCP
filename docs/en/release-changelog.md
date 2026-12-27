@@ -8,6 +8,10 @@
 
 Starting with 2.13.2, GitHub releases, documentation and the example server use the version published in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Earlier releases used independent numbering. See the [live server changelog](server-changelog.md) for changes to the hosted tools.
 
+## 2.37.3 (2026-12-27)
+
+- The example server is unchanged; the server changelog describes that the live server accepts a yes or no and the list of dogs sent as text.
+
 ## 2.36.0 (2026-12-27)
 
 - The example server is unchanged; the home page of the documentation names Psí hotel Chýně as its author.

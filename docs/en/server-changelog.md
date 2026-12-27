@@ -10,6 +10,10 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.37.3 (2026-12-27)
+
+- In `send_inquiry`, `newsletterOptOut` sent as the text `"true"` or `"false"` and `dogs` sent as a JSON text of the list are now accepted; before, the call was refused with `bad_value`. Any other text is still refused, and a list sent as text has the same limits as one sent directly. The same holds for `dogs` in `prepare_inquiry_form`. `tools/list` is unchanged.
+
 ## 2.34.2 (2026-12-27)
 
 - A whole number sent as text (`"1"`) is now accepted as that number in `dogCount` of `send_inquiry` and `prepare_inquiry_form` and in `dogs` of `check_availability` and `get_price_quote`; before, the call was refused with `bad_value`. The limits are unchanged. A missing `dogCount` or `confirmedByUser` is now refused as `required`, not as `bad_value`. `tools/list` is unchanged.
