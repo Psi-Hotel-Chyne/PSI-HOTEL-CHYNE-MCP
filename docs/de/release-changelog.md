@@ -8,6 +8,10 @@
 
 Ab 2.13.2 verwenden die GitHub-Releases, die Dokumentation und der Beispielserver die im [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) veröffentlichte Version. Frühere Releases verwendeten eine eigene Nummerierung. Änderungen an den gehosteten Werkzeugen finden Sie im [Änderungsprotokoll des Live-Servers](server-changelog.md).
 
+## 2.36.0 (2026-12-27)
+
+- Der Beispielserver ist unverändert; die Startseite der Dokumentation nennt Psí hotel Chýně als Autor.
+
 ## 2.35.0 (2026-12-27)
 
 - Der Beispielserver ist unverändert; das Server-Changelog beschreibt, dass der Live-Server eine als Text gesendete Ganzzahl annimmt.

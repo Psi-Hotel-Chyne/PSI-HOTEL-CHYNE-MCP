@@ -8,6 +8,10 @@
 
 Od verze 2.13.2 používají vydání na GitHubu, dokumentace i ukázkový server verzi publikovanou v registru [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Starší vydání používala samostatné číslování. Změny hostovaných nástrojů najdete v [přehledu změn živého serveru](server-changelog.md).
 
+## 2.36.0 (2026-12-27)
+
+- Ukázkový server je beze změny; úvodní stránka dokumentace uvádí jako autora Psí hotel Chýně.
+
 ## 2.35.0 (2026-12-27)
 
 - Ukázkový server je beze změny; changelog serveru popisuje, že živý server přijme celé číslo poslané jako text.

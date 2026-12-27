@@ -86,5 +86,5 @@ Einen schrittweisen Gesprächsablauf finden Sie im [Leitfaden für KI-Agenten](a
 
 Copyright © 2026 Psí hotel Chýně. Lizenziert unter der GNU Affero General Public License, ausschließlich Version 3, siehe [LICENSE](../../LICENSE): Wer eine Kopie weitergibt, verändert oder nicht, gibt den Empfängern den Quellcode unter derselben Lizenz. Wer andere eine veränderte Version über ein Netzwerk nutzen lässt, bietet diesen Nutzern den Quellcode an. Name, Logo und Fotos des Hotels sind nicht lizenziert. Zusätzliche Bedingungen, die Bedingungen für die Nutzung des Live-Servers und die Haftungsgrenzen stehen in [NOTICE.md](../NOTICE.md).
 
-Erstellt von Clamier.
+Erstellt von Psí hotel Chýně.
 Mit Werkzeugen: Claude, Codex und Google sowie mein Gehirn.

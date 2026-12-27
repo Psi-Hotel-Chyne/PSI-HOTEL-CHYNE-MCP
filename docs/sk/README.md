@@ -86,5 +86,5 @@ Postup rozhovoru krok za krokom nájdete v [sprievodcovi pre AI agentov](agent-g
 
 Copyright © 2026 Psí hotel Chýně. Licencované podľa GNU Affero General Public License, iba verzia 3, pozri [LICENSE](../../LICENSE): kto zdieľa kópiu, zmenenú alebo nezmenenú, dáva svojim príjemcom zdrojový kód pod tou istou licenciou. Kto umožní iným používať zmenenú verziu cez sieť, ponúkne zdrojový kód týmto používateľom. Názov, logo a fotografie hotela nie sú licencované. Doplňujúce podmienky, podmienky používania ostrého servera a obmedzenia zodpovednosti sú v [NOTICE.md](../NOTICE.md).
 
-Autor: Clamier.
+Autor: Psí hotel Chýně.
 Prostredníctvom nástrojov: Claude, Codex a Google a môj mozog.

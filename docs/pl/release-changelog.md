@@ -8,6 +8,10 @@
 
 Od wersji 2.13.2 wydania na GitHubie, dokumentacja i serwer przykładowy używają wersji opublikowanej w [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Wcześniejsze wydania miały niezależną numerację. Zmiany w hostowanych narzędziach opisuje [dziennik zmian działającego serwera](server-changelog.md).
 
+## 2.36.0 (2026-12-27)
+
+- Serwer przykładowy pozostaje bez zmian; strona główna dokumentacji podaje jako autora Psí hotel Chýně.
+
 ## 2.35.0 (2026-12-27)
 
 - Serwer przykładowy pozostaje bez zmian; changelog serwera opisuje, że działający serwer przyjmuje liczbę całkowitą wysłaną jako tekst.

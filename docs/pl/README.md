@@ -86,5 +86,5 @@ Opis rozmowy krok po kroku znajduje się w [przewodniku dla agentów AI](agent-g
 
 Copyright © 2026 Psí hotel Chýně. Utwór jest udostępniany na licencji GNU Affero General Public License, wyłącznie w wersji 3, zob. [LICENSE](../../LICENSE): każdy, kto rozpowszechnia kopię, zmienioną lub nie, przekazuje jej odbiorcom kod źródłowy na tej samej licencji. Każdy, kto pozwala innym korzystać ze zmienionej wersji przez sieć, udostępnia tym użytkownikom kod źródłowy. Nazwa, logo i zdjęcia hotelu nie są objęte licencją. Dodatkowe warunki, warunki korzystania z działającego serwera i ograniczenia odpowiedzialności znajdują się w [NOTICE.md](../NOTICE.md).
 
-Wykonane przez Clamier.
+Wykonane przez Psí hotel Chýně.
 Za pomocą narzędzi: Claude, Codex i Google oraz mój mózg.

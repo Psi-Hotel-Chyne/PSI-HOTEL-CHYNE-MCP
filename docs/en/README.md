@@ -86,5 +86,5 @@ For a step-by-step conversation, see the [guide for AI agents](agent-guide.md).
 
 Copyright © 2026 Psí hotel Chýně. Licensed under the GNU Affero General Public License, version 3 only, see [LICENSE](../../LICENSE): whoever shares a copy, changed or not, gives its recipients the source code under the same licence. Whoever lets others use a changed version over a network offers the source code to those users. The name, logo and photos of the hotel are not licensed. Additional terms, the terms for using the live server and the limits of liability are in [NOTICE.md](../NOTICE.md).
 
-Made by Clamier.
+Made by Psí hotel Chýně.
 Via Tools: Claude, Codex and Google and my brain.
