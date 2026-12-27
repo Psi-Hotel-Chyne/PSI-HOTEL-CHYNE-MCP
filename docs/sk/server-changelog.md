@@ -10,6 +10,10 @@ Zmeny ostrého MCP servera hotela na adrese `https://psihotelchyne.cz/mcp`, ktor
 
 Ostrý server zdieľa svoje číslo verzie s webovou stránkou hotela, takže čísla, ktoré tu chýbajú, sú vydania bez výraznej zmeny MCP servera. Bežiaca verzia je v `serverInfo.version` odpovede `initialize`. Ceny a dostupnosť sa menia bez novej verzie. Dátumy sú v českom čase.
 
+## 2.34.2 (2026-12-27)
+
+- Celé číslo poslané ako text (`"1"`) sa po novom prijme ako číslo v `dogCount` pri `send_inquiry` a `prepare_inquiry_form` a v `dogs` pri `check_availability` a `get_price_quote`; predtým volanie skončilo chybou `bad_value`. Limity sa nezmenili. Chýbajúce `dogCount` alebo `confirmedByUser` sa po novom odmietne ako `required`, nie ako `bad_value`. `tools/list` je bez zmeny.
+
 ## 2.34.1 (2026-12-27)
 
 - O zálohe po novom rozhoduje hodina: pobyt ju potrebuje, keď je dohodnutá hodina príchodu viac než 72 hodín po odoslaní dopytu; bez dohodnutej hodiny sa naďalej počítajú celé dni. Pri príchode presne 3 dni odo dneška vracia `get_price_quote` hodnotu `deposit: null` a podmienku uvádza text odpovede. Hovorí to aj opis poľa `deposit` v `tools/list`; názvy a typy polí sa nezmenili.

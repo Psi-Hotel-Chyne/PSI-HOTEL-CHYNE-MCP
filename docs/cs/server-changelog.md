@@ -10,6 +10,10 @@ Změny živého MCP serveru hotelu na adrese `https://psihotelchyne.cz/mcp`, kte
 
 Živý server sdílí číslo verze s webem hotelu, takže čísla, která zde chybí, jsou vydání bez výraznější změny MCP serveru. Běžící verze je uvedena v poli `serverInfo.version` odpovědi na `initialize`. Ceny a dostupnost se mění bez vydání nové verze. Data jsou uvedena v českém čase.
 
+## 2.34.2 (2026-12-27)
+
+- Celé číslo poslané jako text (`"1"`) se nově přijme jako číslo v `dogCount` u `send_inquiry` a `prepare_inquiry_form` a v `dogs` u `check_availability` a `get_price_quote`; dřív volání skončilo chybou `bad_value`. Meze se nezměnily. Chybějící `dogCount` nebo `confirmedByUser` se nově odmítne jako `required`, ne jako `bad_value`. `tools/list` je beze změny.
+
 ## 2.34.1 (2026-12-27)
 
 - O záloze nově rozhoduje hodina: pobyt ji potřebuje, když je domluvená hodina příjezdu víc než 72 hodin po odeslání poptávky; bez domluvené hodiny se dál počítají celé dny. U příjezdu přesně 3 dny ode dneška vrací `get_price_quote` hodnotu `deposit: null` a podmínku uvádí text odpovědi. Říká to i popis pole `deposit` v `tools/list`; názvy a typy polí se nezměnily.

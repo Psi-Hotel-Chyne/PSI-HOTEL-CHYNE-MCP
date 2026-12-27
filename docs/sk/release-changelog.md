@@ -8,6 +8,10 @@
 
 Od verzie 2.13.2 vydania na GitHube, dokumentácia a ukážkový server používajú verziu zverejnenú v [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Skoršie vydania používali nezávislé číslovanie. Zmeny hostovaných nástrojov nájdete v [zozname zmien ostrého servera](server-changelog.md).
 
+## 2.35.0 (2026-12-27)
+
+- Ukážkový server je bez zmeny; changelog servera opisuje, že ostrý server prijme celé číslo poslané ako text.
+
 ## 2.34.1 (2026-12-27)
 
 - Ukážkový server je bez zmeny; dokumentácia opisuje zálohu, o ktorej rozhoduje dohodnutá hodina príchodu.

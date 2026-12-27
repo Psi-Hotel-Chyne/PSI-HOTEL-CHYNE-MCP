@@ -10,6 +10,10 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.34.2 (2026-12-27)
+
+- A whole number sent as text (`"1"`) is now accepted as that number in `dogCount` of `send_inquiry` and `prepare_inquiry_form` and in `dogs` of `check_availability` and `get_price_quote`; before, the call was refused with `bad_value`. The limits are unchanged. A missing `dogCount` or `confirmedByUser` is now refused as `required`, not as `bad_value`. `tools/list` is unchanged.
+
 ## 2.34.1 (2026-12-27)
 
 - The deposit is now decided by the hour: a stay needs one when the agreed hour of arrival is more than 72 hours after the inquiry is sent; without an agreed hour whole days count as before. For an arrival exactly 3 days after today `get_price_quote` returns `deposit: null` and its text states the condition. The description of the field `deposit` in `tools/list` says so; names and types of the fields are unchanged.
