@@ -1,26 +1,24 @@
-# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
-# CodeRabbit reviews the standing pull request of main into coderabbit-base (never merged).
-language: "en-US"
+# CodeRabbit, configuration version 3. It reviews the standing pull request of main into coderabbit-base (never merged);
+# .github/workflows/coderabbit-review.yml asks for each review. What to look at: .coderabbit/instructions/.
+version: 3
 inheritance: true
 reviews:
-  profile: "chill"
   auto_review:
     enabled: true
-    auto_incremental_review: true
-    auto_pause_after_reviewed_commits: 0
+    incremental_review: true
+    pause_after_reviewed_commits: 0
     drafts: false
     base_branches:
       - "^coderabbit-base$"
-  path_instructions:
-    - path: "docs/**/*.md"
-      instructions: >-
-        The folders docs/en, docs/cs, docs/sk, docs/pl, docs/de and docs/uk are translations of each other.
-        Report a fact, value, link or version that one language has and another lacks or states differently.
-        Field names, tool names and machine-readable values stay the same in every language.
-    - path: "docs/*/connection.md"
-      instructions: >-
-        Report any runnable example that calls send_inquiry or /api/ai/inquiry on the live server:
-        it could store a real inquiry at the hotel.
-    - path: "example-server/**"
-      instructions: >-
-        The example server only simulates send_inquiry. Report code that would send data to the live server.
+  output:
+    summary:
+      placement: "walkthrough"
+    walkthrough:
+      collapse: true
+      related_issues: false
+      related_prs: false
+    metadata:
+      labels:
+        mode: "off"
+      reviewers:
+        mode: "off"
