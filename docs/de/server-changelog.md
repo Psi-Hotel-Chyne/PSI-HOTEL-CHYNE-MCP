@@ -10,6 +10,11 @@
 
 Der Live-Server teilt seine Versionsnummer mit der Website des Hotels; hier fehlende Nummern sind daher Releases ohne bemerkenswerte Änderung des MCP-Servers. Die laufende Version steht in `serverInfo.version` der `initialize`-Antwort. Preise und Verfügbarkeit ändern sich ohne neue Version. Datumsangaben beziehen sich auf tschechische Zeit.
 
+## 2.42.0 (2026-12-28)
+
+- Bei `check_availability` und `get_price_quote` enthält der Link `inquiry` jetzt auch die gesendete Antwort zur Aggression und die Antworten zur Läufigkeit `now`, `soon` und `male`. Das Formular fragt nicht mehr danach. `tools/list` bleibt unverändert.
+- Ein Formularlink mit `via=ai` öffnet jetzt eine Übersicht der Anfrage mit dem Preis. Die Person prüft sie dort und ergänzt danach nur, was fehlt.
+
 ## 2.37.3 (2026-12-27)
 
 - In `send_inquiry` werden jetzt `newsletterOptOut` als Text `"true"` oder `"false"` und `dogs` als JSON-Text der Liste angenommen; vorher wurde der Aufruf mit `bad_value` abgelehnt. Anderer Text wird weiterhin abgelehnt, und eine als Text gesendete Liste hat dieselben Grenzen wie eine direkt gesendete. Dasselbe gilt für `dogs` in `prepare_inquiry_form`. `tools/list` ist unverändert.

@@ -18,7 +18,7 @@ def check(conclusion, app=APP, status="completed"):
 class Review(unittest.TestCase):
     def test_state(self):
         for expected, checks, days in (
-                ("ask", [], 0),
+                ("ask", [{**check("success"), "app": None}], 0),            # a check of no app
                 ("ask", [check("success", app="github-actions")], 0),       # our own tests are no review
                 ("ask", [check("skipped")], 0),                             # CodeRabbit skipped it or met its limit
                 ("reviewed", [check("skipped"), check("success")], 0),

@@ -8,6 +8,10 @@
 
 Od verzie 2.13.2 vydania na GitHube, dokumentácia a ukážkový server používajú verziu zverejnenú v [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Skoršie vydania používali nezávislé číslovanie. Zmeny hostovaných nástrojov nájdete v [zozname zmien ostrého servera](server-changelog.md).
 
+## 2.42.0 (2026-12-28)
+
+- Ukážkový server je bez zmeny; changelog servera opisuje prehľad s cenou, na ktorom sa otvorí odkaz na formulár s `via=ai`.
+
 ## 2.37.3 (2026-12-27)
 
 - Ukážkový server je bez zmeny; changelog servera opisuje, že ostrý server prijme `newsletterOptOut` poslané ako text `"true"` alebo `"false"` a zoznam psov poslaný ako text JSON.

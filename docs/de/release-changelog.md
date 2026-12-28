@@ -8,6 +8,10 @@
 
 Ab 2.13.2 verwenden die GitHub-Releases, die Dokumentation und der Beispielserver die im [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) veröffentlichte Version. Frühere Releases verwendeten eine eigene Nummerierung. Änderungen an den gehosteten Werkzeugen finden Sie im [Änderungsprotokoll des Live-Servers](server-changelog.md).
 
+## 2.42.0 (2026-12-28)
+
+- Der Beispielserver ist unverändert; das Server-Changelog beschreibt die Übersicht mit dem Preis, die ein Formularlink mit `via=ai` öffnet.
+
 ## 2.37.3 (2026-12-27)
 
 - Der Beispielserver ist unverändert; das Server-Changelog beschreibt, dass der Live-Server `newsletterOptOut` als Text `"true"` oder `"false"` und die Hundeliste als JSON-Text annimmt.

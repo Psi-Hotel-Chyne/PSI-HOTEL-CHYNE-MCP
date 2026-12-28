@@ -24,7 +24,7 @@ def api(path, *args, token=None):
 
 def state(checks, committed, now):
     """'reviewed', 'running', 'old' or 'ask' for one commit and the checks on it."""
-    runs = [run for run in checks if run["app"]["slug"] == APP]
+    runs = [run for run in checks if (run["app"] or {}).get("slug") == APP]
     if any(run["conclusion"] == "success" for run in runs):
         return "reviewed"
     if any(run["status"] != "completed" for run in runs):

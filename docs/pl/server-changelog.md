@@ -10,6 +10,11 @@ Zmiany w działającym serwerze MCP hotelu pod adresem `https://psihotelchyne.cz
 
 Działający serwer dzieli numer wersji ze stroną internetową hotelu, więc numery pominięte tutaj to wydania bez istotnej zmiany serwera MCP. Działająca wersja znajduje się w `serverInfo.version` odpowiedzi `initialize`. Ceny i dostępność zmieniają się bez nowej wersji. Daty podano w czasie czeskim.
 
+## 2.42.0 (2026-12-28)
+
+- W `check_availability` i `get_price_quote` link `inquiry` zawiera teraz także przesłaną odpowiedź o agresji oraz odpowiedzi o cieczce `now`, `soon` i `male`. Formularz nie pyta już o nie ponownie. `tools/list` pozostaje bez zmian.
+- Link do formularza z `via=ai` otwiera teraz podsumowanie zapytania z ceną. Osoba sprawdza je i uzupełnia tylko to, czego brakuje.
+
 ## 2.37.3 (2026-12-27)
 
 - W `send_inquiry` przyjmowane są teraz `newsletterOptOut` wysłane jako tekst `"true"` lub `"false"` oraz `dogs` wysłane jako lista zapisana w tekście JSON; wcześniej wywołanie było odrzucane z `bad_value`. Inny tekst nadal jest odrzucany, a lista wysłana jako tekst ma te same limity co lista wysłana bezpośrednio. To samo dotyczy `dogs` w `prepare_inquiry_form`. `tools/list` pozostaje bez zmian.
