@@ -1,0 +1,4 @@
+# Line endings: LF in git and on disk, only batch files need CRLF (VSE-233). Files already on disk change at their next checkout.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
