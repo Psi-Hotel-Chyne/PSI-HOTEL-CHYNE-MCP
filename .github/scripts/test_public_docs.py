@@ -74,6 +74,8 @@ class PublicDocs(unittest.TestCase):
         ] + [
             ("https://incidents.betterstack.com/status-badges/v1/monitor/37bc9.svg",
              "https://incidents.betterstack.com/?utm_source=status_badge"),
+            ("https://img.shields.io/coderabbit/prs/github/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP",
+             "https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/pulls"),
         ]
         for file in (*READMES, FRONT_PAGE):
             with self.subTest(file=file):
