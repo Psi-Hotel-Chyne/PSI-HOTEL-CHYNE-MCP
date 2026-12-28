@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
   checks: read
-  pull-requests: write
+  pull-requests: read
 
 concurrency:
   group: coderabbit-review
@@ -21,6 +21,9 @@ jobs:
   ask:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment:            # holds the secret, open to the branch main only
+      name: coderabbit
+      deployment: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,4 +34,5 @@ jobs:
       - name: Ask for the review
         env:
           GH_TOKEN: ${{ github.token }}
+          CODERABBIT_REVIEW_TOKEN: ${{ secrets.CODERABBIT_REVIEW_TOKEN }}
         run: python3 .github/scripts/coderabbit_review.py
