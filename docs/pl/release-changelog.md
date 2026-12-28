@@ -10,7 +10,7 @@ Od wersji 2.13.2 wydania na GitHubie, dokumentacja i serwer przykładowy używaj
 
 ## 2.37.3 (2026-12-27)
 
-- Serwer przykładowy pozostaje bez zmian; changelog serwera opisuje, że działający serwer przyjmuje tak lub nie oraz listę psów wysłane jako tekst.
+- Serwer przykładowy pozostaje bez zmian; changelog serwera opisuje, że działający serwer przyjmuje `newsletterOptOut` wysłane jako tekst `"true"` lub `"false"` oraz listę psów wysłaną jako tekst JSON.
 
 ## 2.36.0 (2026-12-27)
 

@@ -10,7 +10,7 @@ Starting with 2.13.2, GitHub releases, documentation and the example server use 
 
 ## 2.37.3 (2026-12-27)
 
-- The example server is unchanged; the server changelog describes that the live server accepts a yes or no and the list of dogs sent as text.
+- The example server is unchanged; the server changelog describes that the live server accepts `newsletterOptOut` sent as the text `"true"` or `"false"` and the list of dogs sent as JSON text.
 
 ## 2.36.0 (2026-12-27)
 

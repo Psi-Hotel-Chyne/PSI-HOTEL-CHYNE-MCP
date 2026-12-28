@@ -10,7 +10,7 @@ Ab 2.13.2 verwenden die GitHub-Releases, die Dokumentation und der Beispielserve
 
 ## 2.37.3 (2026-12-27)
 
-- Der Beispielserver ist unverändert; das Server-Changelog beschreibt, dass der Live-Server ein Ja oder Nein und die Hundeliste als Text annimmt.
+- Der Beispielserver ist unverändert; das Server-Changelog beschreibt, dass der Live-Server `newsletterOptOut` als Text `"true"` oder `"false"` und die Hundeliste als JSON-Text annimmt.
 
 ## 2.36.0 (2026-12-27)
 

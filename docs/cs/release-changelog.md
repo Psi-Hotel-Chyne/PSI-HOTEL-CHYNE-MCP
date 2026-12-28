@@ -10,7 +10,7 @@ Od verze 2.13.2 používají vydání na GitHubu, dokumentace i ukázkový serve
 
 ## 2.37.3 (2026-12-27)
 
-- Ukázkový server je beze změny; changelog serveru popisuje, že živý server přijme ano či ne a seznam psů poslané jako text.
+- Ukázkový server je beze změny; changelog serveru popisuje, že živý server přijme `newsletterOptOut` poslané jako text `"true"` nebo `"false"` a seznam psů poslaný jako text JSON.
 
 ## 2.36.0 (2026-12-27)
 
