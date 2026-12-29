@@ -8,6 +8,10 @@
 
 Ab 2.13.2 verwenden die GitHub-Releases, die Dokumentation und der Beispielserver die im [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) veröffentlichte Version. Frühere Releases verwendeten eine eigene Nummerierung. Änderungen an den gehosteten Werkzeugen finden Sie im [Änderungsprotokoll des Live-Servers](server-changelog.md).
 
+## 2.45.0 (2026-12-29)
+
+- Die Werkzeugübersicht führt die zwei neuen Zuschlagsfelder von `get_hotel_info` auf. Der Beispielserver verhält sich unverändert.
+
 ## 2.43.0 (2026-12-29)
 
 - Der Beispielserver akzeptiert für jeden Hund die optionale Antwort `neutered`, wie der Live-Server.

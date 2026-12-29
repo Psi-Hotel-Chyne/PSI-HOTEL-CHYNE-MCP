@@ -42,6 +42,8 @@ This tool accepts an empty object.
 | `lengthDiscounts` | array of objects | Long-stay discount tiers, empty when inactive. Does not apply to VIP or season days, and never stacks with a promo code. |
 | `season` | object | The season runs from fromMonthDay to toMonthDay inclusive, across the turn of the year. |
 | `heatSurchargeCzkPerDogPerDay` | number | |
+| `intactMaleSurchargeCzkPerDogPerDay` | number | Surcharge for an intact male dog per day of a stay, in CZK; it never applies to a female. VIP includes it and day care does not charge it. 0 means no such surcharge. |
+| `puppySurchargeCzkPerDogPerDay` | number | Surcharge for a puppy up to 12 months per day of a stay, in CZK, on top of the size surcharge and never together with the intact male one. VIP includes it and day care does not charge it. 0 means no such surcharge. |
 | `padCzk` | number | Price of one pad for a bitch in heat, in CZK. |
 | `padsPerDayMin` | number | Fewest pads a bitch in heat needs per day. |
 | `padsPerDayMax` | number | Most pads a bitch in heat needs per day. |

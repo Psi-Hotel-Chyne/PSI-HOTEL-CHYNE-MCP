@@ -10,6 +10,10 @@ Zmeny ostrého MCP servera hotela na adrese `https://psihotelchyne.cz/mcp`, ktor
 
 Ostrý server zdieľa svoje číslo verzie s webovou stránkou hotela, takže čísla, ktoré tu chýbajú, sú vydania bez výraznej zmeny MCP servera. Bežiaca verzia je v `serverInfo.version` odpovede `initialize`. Ceny a dostupnosť sa menia bez novej verzie. Dátumy sú v českom čase.
 
+## 2.45.0 (2026-12-29)
+
+- `get_hotel_info` má dve nové polia, `intactMaleSurchargeCzkPerDogPerDay` a `puppySurchargeCzkPerDogPerDay`. Tieto sumy predtým stáli len v texte odpovede.
+
 ## 2.43.0 (2026-12-29)
 
 - `send_inquiry` a `prepare_inquiry_form` prijímajú pri každom psovi (samcovi) nepovinnú odpoveď `neutered` (`yes` alebo `no`), takže sa na kastráciu formulár človeka už nepýta. V `tools/list` je to nové pole, nič ďalšie sa v ňom nezmenilo.

@@ -10,6 +10,10 @@ Změny živého MCP serveru hotelu na adrese `https://psihotelchyne.cz/mcp`, kte
 
 Živý server sdílí číslo verze s webem hotelu, takže čísla, která zde chybí, jsou vydání bez výraznější změny MCP serveru. Běžící verze je uvedena v poli `serverInfo.version` odpovědi na `initialize`. Ceny a dostupnost se mění bez vydání nové verze. Data jsou uvedena v českém čase.
 
+## 2.45.0 (2026-12-29)
+
+- `get_hotel_info` má dvě nová pole, `intactMaleSurchargeCzkPerDogPerDay` a `puppySurchargeCzkPerDogPerDay`. Tyto částky dřív stály jen v textu odpovědi.
+
 ## 2.43.0 (2026-12-29)
 
 - `send_inquiry` a `prepare_inquiry_form` přijímají u každého psa (samce) nepovinnou odpověď `neutered` (`yes` nebo `no`), takže se na kastraci formulář člověka už neptá. V `tools/list` je to nové pole, nic dalšího se v něm nezměnilo.

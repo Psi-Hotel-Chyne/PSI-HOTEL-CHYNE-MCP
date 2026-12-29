@@ -42,6 +42,8 @@ Tento nástroj prijíma prázdny objekt.
 | `lengthDiscounts` | array of objects | Stupne zľavy za dlhší pobyt, prázdne, keď zľava neplatí. Nevzťahuje sa na VIP ani na dni sezóny a nikdy sa nesčítava so zľavovým kódom. |
 | `season` | object | Sezóna trvá od fromMonthDay do toMonthDay vrátane, aj cez prelom roka. |
 | `heatSurchargeCzkPerDogPerDay` | number | |
+| `intactMaleSurchargeCzkPerDogPerDay` | number | Príplatok za nekastrovaného samca za deň pobytu v CZK; na suku sa nikdy nevzťahuje. VIP ho má v cene a denné opatrovanie ho neúčtuje. 0 znamená, že taký príplatok nie je. |
+| `puppySurchargeCzkPerDogPerDay` | number | Príplatok za šteňa do 12 mesiacov za deň pobytu v CZK, k tomu príplatok za veľkosť, nikdy nie zároveň s príplatkom za nekastrovaného samca. VIP ho má v cene a denné opatrovanie ho neúčtuje. 0 znamená, že taký príplatok nie je. |
 | `padCzk` | number | Cena jednej vložky pre suku v háraní, v CZK. |
 | `padsPerDayMin` | number | Najmenší počet vložiek, ktoré suka v háraní potrebuje za deň. |
 | `padsPerDayMax` | number | Najväčší počet vložiek, ktoré suka v háraní potrebuje za deň. |

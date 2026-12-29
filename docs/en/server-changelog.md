@@ -10,6 +10,10 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.45.0 (2026-12-29)
+
+- `get_hotel_info` has two new fields, `intactMaleSurchargeCzkPerDogPerDay` and `puppySurchargeCzkPerDogPerDay`. These amounts used to stand only in the text of the answer.
+
 ## 2.43.0 (2026-12-29)
 
 - `send_inquiry` and `prepare_inquiry_form` take an optional answer `neutered` (`yes` or `no`) for each male dog, so the form does not ask the person about it again. This is a new field in `tools/list`; nothing else in it has changed.

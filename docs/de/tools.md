@@ -42,6 +42,8 @@ Dieses Werkzeug akzeptiert ein leeres Objekt.
 | `lengthDiscounts` | array of objects | Stufen des Rabatts für längere Aufenthalte, leer, wenn er nicht gilt. Gilt nicht für VIP und nicht für Saisontage und wird nie mit einem Aktionscode kombiniert. |
 | `season` | object | Die Saison reicht von fromMonthDay bis einschließlich toMonthDay, auch über den Jahreswechsel hinweg. |
 | `heatSurchargeCzkPerDogPerDay` | number | |
+| `intactMaleSurchargeCzkPerDogPerDay` | number | Zuschlag für einen nicht kastrierten Rüden pro Aufenthaltstag in CZK; für eine Hündin gilt er nie. Bei VIP ist er im Preis enthalten, bei der Tagesbetreuung fällt er nicht an. 0 bedeutet, dass es keinen solchen Zuschlag gibt. |
+| `puppySurchargeCzkPerDogPerDay` | number | Zuschlag für einen Welpen bis 12 Monate pro Aufenthaltstag in CZK, zusätzlich zum Größenzuschlag und nie zusammen mit dem Zuschlag für einen nicht kastrierten Rüden. Bei VIP ist er im Preis enthalten, bei der Tagesbetreuung fällt er nicht an. 0 bedeutet, dass es keinen solchen Zuschlag gibt. |
 | `padCzk` | number | Preis einer Binde für eine läufige Hündin in CZK. |
 | `padsPerDayMin` | number | Wenigste Binden, die eine läufige Hündin pro Tag braucht. |
 | `padsPerDayMax` | number | Meiste Binden, die eine läufige Hündin pro Tag braucht. |

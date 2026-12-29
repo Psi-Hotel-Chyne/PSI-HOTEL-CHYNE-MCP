@@ -42,6 +42,8 @@ To narzędzie przyjmuje pusty obiekt.
 | `lengthDiscounts` | array of objects | Progi zniżki za dłuższy pobyt, puste, gdy zniżka nie obowiązuje. Nie dotyczy VIP ani dni sezonu i nigdy nie łączy się z kodem rabatowym. |
 | `season` | object | Sezon trwa od fromMonthDay do toMonthDay włącznie, przez przełom roku. |
 | `heatSurchargeCzkPerDogPerDay` | number | |
+| `intactMaleSurchargeCzkPerDogPerDay` | number | Dopłata za niewykastrowanego samca za dzień pobytu w CZK; nigdy nie dotyczy suki. VIP ma ją w cenie, a opieka dzienna jej nie nalicza. 0 oznacza brak takiej dopłaty. |
+| `puppySurchargeCzkPerDogPerDay` | number | Dopłata za szczenię do 12 miesięcy za dzień pobytu w CZK, oprócz dopłaty za wielkość, nigdy razem z dopłatą za niewykastrowanego samca. VIP ma ją w cenie, a opieka dzienna jej nie nalicza. 0 oznacza brak takiej dopłaty. |
 | `padCzk` | number | Cena jednej podkładki dla suki w cieczce, w CZK. |
 | `padsPerDayMin` | number | Najmniejsza liczba podkładek, jakiej suka w cieczce potrzebuje dziennie. |
 | `padsPerDayMax` | number | Największa liczba podkładek, jakiej suka w cieczce potrzebuje dziennie. |
