@@ -10,6 +10,11 @@
 
 Der Live-Server teilt seine Versionsnummer mit der Website des Hotels; hier fehlende Nummern sind daher Releases ohne bemerkenswerte Änderung des MCP-Servers. Die laufende Version steht in `serverInfo.version` der `initialize`-Antwort. Preise und Verfügbarkeit ändern sich ohne neue Version. Datumsangaben beziehen sich auf tschechische Zeit.
 
+## 2.43.0 (2026-12-29)
+
+- `send_inquiry` und `prepare_inquiry_form` nehmen für jeden Rüden eine optionale Antwort `neutered` (`yes` oder `no`) an, sodass das Formular die Person nicht mehr nach der Kastration fragt. In `tools/list` ist das ein neues Feld, sonst hat sich dort nichts geändert.
+- Ein Formularlink mit einem weiteren Aufenthalt (`term2_date_from` usw.), dessen Datum fehlt oder nicht angenommen wird, verliert diesen Aufenthalt nicht mehr; das Formular fragt nach dem Datum.
+
 ## 2.42.0 (2026-12-28)
 
 - Bei `check_availability` und `get_price_quote` enthält der Link `inquiry` jetzt auch die gesendete Antwort zur Aggression und die Antworten zur Läufigkeit `now`, `soon` und `male`. Das Formular fragt nicht mehr danach. `tools/list` bleibt unverändert.

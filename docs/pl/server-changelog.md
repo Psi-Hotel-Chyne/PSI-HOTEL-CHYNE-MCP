@@ -10,6 +10,11 @@ Zmiany w działającym serwerze MCP hotelu pod adresem `https://psihotelchyne.cz
 
 Działający serwer dzieli numer wersji ze stroną internetową hotelu, więc numery pominięte tutaj to wydania bez istotnej zmiany serwera MCP. Działająca wersja znajduje się w `serverInfo.version` odpowiedzi `initialize`. Ceny i dostępność zmieniają się bez nowej wersji. Daty podano w czasie czeskim.
 
+## 2.43.0 (2026-12-29)
+
+- `send_inquiry` i `prepare_inquiry_form` przyjmują dla każdego samca opcjonalną odpowiedź `neutered` (`yes` lub `no`), więc formularz nie pyta już osoby o kastrację. W `tools/list` to nowe pole, nic innego się w nim nie zmieniło.
+- Link do formularza z kolejnym terminem (`term2_date_from` i podobne), w którym brakuje daty lub formularz jej nie przyjmuje, nie traci już tego terminu; formularz pyta o datę.
+
 ## 2.42.0 (2026-12-28)
 
 - W `check_availability` i `get_price_quote` link `inquiry` zawiera teraz także przesłaną odpowiedź o agresji oraz odpowiedzi o cieczce `now`, `soon` i `male`. Formularz nie pyta już o nie ponownie. `tools/list` pozostaje bez zmian.

@@ -10,6 +10,11 @@ Zmeny ostrého MCP servera hotela na adrese `https://psihotelchyne.cz/mcp`, ktor
 
 Ostrý server zdieľa svoje číslo verzie s webovou stránkou hotela, takže čísla, ktoré tu chýbajú, sú vydania bez výraznej zmeny MCP servera. Bežiaca verzia je v `serverInfo.version` odpovede `initialize`. Ceny a dostupnosť sa menia bez novej verzie. Dátumy sú v českom čase.
 
+## 2.43.0 (2026-12-29)
+
+- `send_inquiry` a `prepare_inquiry_form` prijímajú pri každom psovi (samcovi) nepovinnú odpoveď `neutered` (`yes` alebo `no`), takže sa na kastráciu formulár človeka už nepýta. V `tools/list` je to nové pole, nič ďalšie sa v ňom nezmenilo.
+- Odkaz na formulár s ďalším termínom (`term2_date_from` a podobne), ktorému dátum chýba alebo ho formulár neprijme, už o tento termín nepríde; formulár sa na dátum opýta.
+
 ## 2.42.0 (2026-12-28)
 
 - Pri `check_availability` a `get_price_quote` nesie odkaz `inquiry` po novom aj odpoveď o agresivite a odpovede o háraní `now`, `soon` a `male`, ktoré ste poslali. Formulár sa na ne človeka už nepýta. `tools/list` sa nemení.

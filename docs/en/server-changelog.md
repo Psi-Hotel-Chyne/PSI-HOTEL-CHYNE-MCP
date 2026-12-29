@@ -10,6 +10,11 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.43.0 (2026-12-29)
+
+- `send_inquiry` and `prepare_inquiry_form` take an optional answer `neutered` (`yes` or `no`) for each male dog, so the form does not ask the person about it again. This is a new field in `tools/list`; nothing else in it has changed.
+- A form link that names a further stay (`term2_date_from` and so on) with a date missing or not accepted no longer loses that stay; the form asks for the date.
+
 ## 2.42.0 (2026-12-28)
 
 - In `check_availability` and `get_price_quote` the `inquiry` link now also carries the answer about aggression and the heat answers `now`, `soon` and `male` that you sent, so the form does not ask the person about them again. `tools/list` is unchanged.

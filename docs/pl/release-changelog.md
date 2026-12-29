@@ -8,6 +8,10 @@
 
 Od wersji 2.13.2 wydania na GitHubie, dokumentacja i serwer przykładowy używają wersji opublikowanej w [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Wcześniejsze wydania miały niezależną numerację. Zmiany w hostowanych narzędziach opisuje [dziennik zmian działającego serwera](server-changelog.md).
 
+## 2.43.0 (2026-12-29)
+
+- Serwer przykładowy przyjmuje opcjonalną odpowiedź `neutered` dla każdego psa, tak jak działający serwer.
+
 ## 2.42.0 (2026-12-28)
 
 - Serwer przykładowy pozostaje bez zmian; changelog serwera opisuje podsumowanie z ceną, które otwiera link do formularza z `via=ai`.
