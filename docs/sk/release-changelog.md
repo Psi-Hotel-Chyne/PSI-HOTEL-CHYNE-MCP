@@ -8,6 +8,11 @@
 
 Od verzie 2.13.2 vydania na GitHube, dokumentácia a ukážkový server používajú verziu zverejnenú v [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Skoršie vydania používali nezávislé číslovanie. Zmeny hostovaných nástrojov nájdete v [zozname zmien ostrého servera](server-changelog.md).
 
+## 2.45.7 (2026-12-31)
+
+- Ukážkový server používa verziu 1.32.3 knižnice MCP SDK a správa sa rovnako.
+- Popis nástrojov už netvrdí, že kastrácia je mimo vstupnej schémy; pole `neutered` existuje od verzie 2.43.0. Záznam 2.42.0 v zozname zmien servera uvádza, že odpovede o háraní prijíma len `get_price_quote`.
+
 ## 2.45.0 (2026-12-29)
 
 - Prehľad nástrojov uvádza dve nové polia príplatkov v `get_hotel_info`. Ukážkový server sa správa rovnako.

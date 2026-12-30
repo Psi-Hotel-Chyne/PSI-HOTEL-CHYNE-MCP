@@ -10,6 +10,10 @@ Zmeny ostrého MCP servera hotela na adrese `https://psihotelchyne.cz/mcp`, ktor
 
 Ostrý server zdieľa svoje číslo verzie s webovou stránkou hotela, takže čísla, ktoré tu chýbajú, sú vydania bez výraznej zmeny MCP servera. Bežiaca verzia je v `serverInfo.version` odpovede `initialize`. Ceny a dostupnosť sa menia bez novej verzie. Dátumy sú v českom čase.
 
+## 2.45.7 (2026-12-31)
+
+- `tools/list` uvádza pri celých číslach `minimum` a `maximum` a opakované časti odpovede vypisuje celé namiesto `$ref`. Prijímajú sa rovnaké otázky a odpovede sa nemenia.
+
 ## 2.45.0 (2026-12-29)
 
 - `get_hotel_info` má dve nové polia, `intactMaleSurchargeCzkPerDogPerDay` a `puppySurchargeCzkPerDogPerDay`. Tieto sumy predtým stáli len v texte odpovede.
@@ -21,7 +25,7 @@ Ostrý server zdieľa svoje číslo verzie s webovou stránkou hotela, takže č
 
 ## 2.42.0 (2026-12-28)
 
-- Pri `check_availability` a `get_price_quote` nesie odkaz `inquiry` po novom aj odpoveď o agresivite a odpovede o háraní `now`, `soon` a `male`, ktoré ste poslali. Formulár sa na ne človeka už nepýta. `tools/list` sa nemení.
+- Pri `check_availability` a `get_price_quote` nesie odkaz `inquiry` po novom aj odpoveď o agresivite, ktorú ste poslali, pri `get_price_quote` aj odpovede o háraní `now`, `soon` a `male`. Formulár sa na ne človeka už nepýta. `tools/list` sa nemení.
 - Odkaz na formulár s `via=ai` sa po novom otvorí na prehľade dopytu s cenou. Človek ho tam skontroluje a potom doplní len to, čo chýba.
 
 ## 2.37.3 (2026-12-27)

@@ -266,7 +266,7 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 
 Use this tool if the person wants to submit the inquiry themselves or has not clearly agreed to share contact details. Ask one question at a time and offer the available choices. Skip anything already answered. Only ask about times, additional stays and a promo code if requested.
 
-The link contains the supplied dog details and promo code in its URL. Keep it private. The person can add further dates, neutering and the end date of a season directly in the form. These fields are outside the tool's input schema. The form checks availability when opened. The hotel checks the promotion when the inquiry is sent.
+The link contains the supplied dog details and promo code in its URL. Keep it private. The person can add further dates and the end date of a season directly in the form. These fields are outside the tool's input schema. The form checks availability when opened. The hotel checks the promotion when the inquiry is sent.
 
 ### Parameters
 

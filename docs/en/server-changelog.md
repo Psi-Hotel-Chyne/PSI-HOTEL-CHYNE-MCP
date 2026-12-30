@@ -10,6 +10,10 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.45.7 (2026-12-31)
+
+- `tools/list` gives whole numbers a `minimum` and a `maximum` and writes repeated parts of an answer in full instead of `$ref`. The same questions are accepted and the answers stay the same.
+
 ## 2.45.0 (2026-12-29)
 
 - `get_hotel_info` has two new fields, `intactMaleSurchargeCzkPerDogPerDay` and `puppySurchargeCzkPerDogPerDay`. These amounts used to stand only in the text of the answer.
@@ -21,7 +25,7 @@ The live server shares its version number with the hotel's website, so numbers m
 
 ## 2.42.0 (2026-12-28)
 
-- In `check_availability` and `get_price_quote` the `inquiry` link now also carries the answer about aggression and the heat answers `now`, `soon` and `male` that you sent, so the form does not ask the person about them again. `tools/list` is unchanged.
+- In `check_availability` and `get_price_quote` the `inquiry` link now also carries the answer about aggression that you sent, in `get_price_quote` also the heat answers `now`, `soon` and `male`, so the form does not ask the person about them again. `tools/list` is unchanged.
 - A form link with `via=ai` now opens on an overview of the enquiry with the price. The person checks it there and then fills in only what is missing.
 
 ## 2.37.3 (2026-12-27)

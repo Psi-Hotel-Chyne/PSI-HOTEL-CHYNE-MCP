@@ -266,7 +266,7 @@ Anotace jsou `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: fa
 
 Tento nástroj použijte, pokud zájemce chce poptávku odeslat sám nebo nedal jasný souhlas se sdílením kontaktních údajů. Pokládejte vždy jednu otázku a nabídněte dostupné možnosti. Přeskočte vše, co již bylo zodpovězeno. Na časy, další pobyty a promo kód se ptejte pouze na vyžádání.
 
-Odkaz obsahuje poskytnuté údaje o psech a promo kód přímo v URL adrese. Uchovejte jej v soukromí. Zájemce může další data, kastraci a datum ukončení hárání doplnit přímo ve formuláři. Tato pole jsou mimo vstupní schéma nástroje. Formulář při otevření zkontroluje dostupnost. Hotel ověří slevovou akci při odeslání poptávky.
+Odkaz obsahuje poskytnuté údaje o psech a promo kód přímo v URL adrese. Uchovejte jej v soukromí. Zájemce může další data a datum ukončení hárání doplnit přímo ve formuláři. Tato pole jsou mimo vstupní schéma nástroje. Formulář při otevření zkontroluje dostupnost. Hotel ověří slevovou akci při odeslání poptávky.
 
 ### Parametry
 

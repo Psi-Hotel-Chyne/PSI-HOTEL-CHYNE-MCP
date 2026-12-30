@@ -10,6 +10,10 @@
 
 Der Live-Server teilt seine Versionsnummer mit der Website des Hotels; hier fehlende Nummern sind daher Releases ohne bemerkenswerte Änderung des MCP-Servers. Die laufende Version steht in `serverInfo.version` der `initialize`-Antwort. Preise und Verfügbarkeit ändern sich ohne neue Version. Datumsangaben beziehen sich auf tschechische Zeit.
 
+## 2.45.7 (2026-12-31)
+
+- `tools/list` gibt bei ganzen Zahlen `minimum` und `maximum` an und schreibt wiederholte Teile einer Antwort aus, statt `$ref` zu verwenden. Es werden dieselben Fragen angenommen, die Antworten bleiben gleich.
+
 ## 2.45.0 (2026-12-29)
 
 - `get_hotel_info` hat zwei neue Felder, `intactMaleSurchargeCzkPerDogPerDay` und `puppySurchargeCzkPerDogPerDay`. Diese Beträge standen bisher nur im Text der Antwort.
@@ -21,7 +25,7 @@ Der Live-Server teilt seine Versionsnummer mit der Website des Hotels; hier fehl
 
 ## 2.42.0 (2026-12-28)
 
-- Bei `check_availability` und `get_price_quote` enthält der Link `inquiry` jetzt auch die gesendete Antwort zur Aggression und die Antworten zur Läufigkeit `now`, `soon` und `male`. Das Formular fragt nicht mehr danach. `tools/list` bleibt unverändert.
+- Bei `check_availability` und `get_price_quote` enthält der Link `inquiry` jetzt auch die gesendete Antwort zur Aggression, bei `get_price_quote` außerdem die Antworten zur Läufigkeit `now`, `soon` und `male`. Das Formular fragt nicht mehr danach. `tools/list` bleibt unverändert.
 - Ein Formularlink mit `via=ai` öffnet jetzt eine Übersicht der Anfrage mit dem Preis. Die Person prüft sie dort und ergänzt danach nur, was fehlt.
 
 ## 2.37.3 (2026-12-27)

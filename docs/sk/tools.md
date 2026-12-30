@@ -266,7 +266,7 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 
 Tento nástroj použite, ak osoba chce dopyt odoslať sama alebo nedala jasný súhlas s poskytnutím kontaktných údajov. Pýtajte sa po jednej otázke a ponúkajte dostupné možnosti. Všetko, čo už bolo zodpovedané, vynechajte. Na časy, ďalšie pobyty a propagačný kód sa pýtajte iba vtedy, ak o to požiadala.
 
-Odkaz obsahuje v svojej URL dodané údaje o psovi a propagačný kód. Uchovajte ho v súkromí. Osoba môže priamo vo formulári doplniť ďalšie dátumy, kastráciu a dátum ukončenia hárania. Tieto polia sú mimo vstupnej schémy nástroja. Formulár pri otvorení skontroluje dostupnosť. Hotel skontroluje akciu pri odoslaní dopytu.
+Odkaz obsahuje v svojej URL dodané údaje o psovi a propagačný kód. Uchovajte ho v súkromí. Osoba môže priamo vo formulári doplniť ďalšie dátumy a dátum ukončenia hárania. Tieto polia sú mimo vstupnej schémy nástroja. Formulár pri otvorení skontroluje dostupnosť. Hotel skontroluje akciu pri odoslaní dopytu.
 
 ### Parametre
 

@@ -266,7 +266,7 @@ Adnotacje to `readOnlyHint: true`, `destructiveHint: false` i `openWorldHint: fa
 
 Należy użyć tego narzędzia, jeśli osoba chce sama wysłać zapytanie albo nie zgodziła się wyraźnie na udostępnienie danych kontaktowych. Należy zadawać jedno pytanie naraz i podawać dostępne opcje. Należy pomijać to, co już zostało odpowiedziane. O godziny, dodatkowe pobyty i kod promocyjny należy pytać tylko wtedy, gdy osoba o to poprosi.
 
-Link zawiera w swoim adresie URL podane dane psów i kod promocyjny. Należy zachować go w poufności. Osoba może dodać kolejne daty, informację o kastracji i datę zakończenia cieczki bezpośrednio w formularzu. Te pola są poza schematem wejściowym narzędzia. Formularz sprawdza dostępność przy otwarciu. Hotel sprawdza promocję przy wysłaniu zapytania.
+Link zawiera w swoim adresie URL podane dane psów i kod promocyjny. Należy zachować go w poufności. Osoba może dodać kolejne daty i datę zakończenia cieczki bezpośrednio w formularzu. Te pola są poza schematem wejściowym narzędzia. Formularz sprawdza dostępność przy otwarciu. Hotel sprawdza promocję przy wysłaniu zapytania.
 
 ### Parametry
 

@@ -10,6 +10,10 @@ Zmiany w działającym serwerze MCP hotelu pod adresem `https://psihotelchyne.cz
 
 Działający serwer dzieli numer wersji ze stroną internetową hotelu, więc numery pominięte tutaj to wydania bez istotnej zmiany serwera MCP. Działająca wersja znajduje się w `serverInfo.version` odpowiedzi `initialize`. Ceny i dostępność zmieniają się bez nowej wersji. Daty podano w czasie czeskim.
 
+## 2.45.7 (2026-12-31)
+
+- `tools/list` podaje dla liczb całkowitych `minimum` i `maximum`, a powtarzające się części odpowiedzi wypisuje w całości zamiast `$ref`. Przyjmowane są te same pytania, a odpowiedzi się nie zmieniają.
+
 ## 2.45.0 (2026-12-29)
 
 - `get_hotel_info` ma dwa nowe pola, `intactMaleSurchargeCzkPerDogPerDay` i `puppySurchargeCzkPerDogPerDay`. Te kwoty były wcześniej tylko w tekście odpowiedzi.
@@ -21,7 +25,7 @@ Działający serwer dzieli numer wersji ze stroną internetową hotelu, więc nu
 
 ## 2.42.0 (2026-12-28)
 
-- W `check_availability` i `get_price_quote` link `inquiry` zawiera teraz także przesłaną odpowiedź o agresji oraz odpowiedzi o cieczce `now`, `soon` i `male`. Formularz nie pyta już o nie ponownie. `tools/list` pozostaje bez zmian.
+- W `check_availability` i `get_price_quote` link `inquiry` zawiera teraz także przesłaną odpowiedź o agresji, a w `get_price_quote` również odpowiedzi o cieczce `now`, `soon` i `male`. Formularz nie pyta już o nie ponownie. `tools/list` pozostaje bez zmian.
 - Link do formularza z `via=ai` otwiera teraz podsumowanie zapytania z ceną. Osoba sprawdza je i uzupełnia tylko to, czego brakuje.
 
 ## 2.37.3 (2026-12-27)

@@ -10,6 +10,10 @@ Změny živého MCP serveru hotelu na adrese `https://psihotelchyne.cz/mcp`, kte
 
 Živý server sdílí číslo verze s webem hotelu, takže čísla, která zde chybí, jsou vydání bez výraznější změny MCP serveru. Běžící verze je uvedena v poli `serverInfo.version` odpovědi na `initialize`. Ceny a dostupnost se mění bez vydání nové verze. Data jsou uvedena v českém čase.
 
+## 2.45.7 (2026-12-31)
+
+- `tools/list` uvádí u celých čísel `minimum` a `maximum` a opakované části odpovědi vypisuje celé místo `$ref`. Přijímají se stejné dotazy a odpovědi se nemění.
+
 ## 2.45.0 (2026-12-29)
 
 - `get_hotel_info` má dvě nová pole, `intactMaleSurchargeCzkPerDogPerDay` a `puppySurchargeCzkPerDogPerDay`. Tyto částky dřív stály jen v textu odpovědi.
@@ -21,7 +25,7 @@ Změny živého MCP serveru hotelu na adrese `https://psihotelchyne.cz/mcp`, kte
 
 ## 2.42.0 (2026-12-28)
 
-- U `check_availability` a `get_price_quote` nese odkaz `inquiry` nově i odpověď o agresivitě a odpovědi o hárání `now`, `soon` a `male`, které jste poslali. Formulář se na ně člověka už neptá. `tools/list` se nemění.
+- U `check_availability` a `get_price_quote` nese odkaz `inquiry` nově i odpověď o agresivitě, kterou jste poslali, u `get_price_quote` také odpovědi o hárání `now`, `soon` a `male`. Formulář se na ně člověka už neptá. `tools/list` se nemění.
 - Odkaz na formulář s `via=ai` se nově otevře na přehledu poptávky s cenou. Člověk ho tam zkontroluje a potom doplní jen to, co chybí.
 
 ## 2.37.3 (2026-12-27)

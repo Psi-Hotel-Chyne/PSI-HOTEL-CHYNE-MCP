@@ -266,7 +266,7 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 
 Verwenden Sie dieses Werkzeug, wenn die Person die Anfrage selbst absenden möchte oder nicht eindeutig zugestimmt hat, Kontaktdaten weiterzugeben. Stellen Sie jeweils eine Frage und bieten Sie die verfügbaren Möglichkeiten an. Überspringen Sie alles, was bereits beantwortet ist. Fragen Sie nur nach Uhrzeiten, zusätzlichen Aufenthalten und einem Aktionscode, wenn dies gewünscht wird.
 
-Der Link enthält die angegebenen Hundedetails und den Aktionscode in seiner URL. Behandeln Sie ihn vertraulich. Die Person kann weitere Daten, die Kastration und das Enddatum einer Läufigkeit direkt im Formular ergänzen. Diese Felder liegen außerhalb des Eingabeschemas des Werkzeugs. Das Formular prüft die Verfügbarkeit beim Öffnen. Das Hotel prüft die Aktion, wenn die Anfrage gesendet wird.
+Der Link enthält die angegebenen Hundedetails und den Aktionscode in seiner URL. Behandeln Sie ihn vertraulich. Die Person kann weitere Daten und das Enddatum einer Läufigkeit direkt im Formular ergänzen. Diese Felder liegen außerhalb des Eingabeschemas des Werkzeugs. Das Formular prüft die Verfügbarkeit beim Öffnen. Das Hotel prüft die Aktion, wenn die Anfrage gesendet wird.
 
 ### Parameter
 

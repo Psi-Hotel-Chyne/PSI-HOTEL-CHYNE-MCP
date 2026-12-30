@@ -8,6 +8,11 @@
 
 Ab 2.13.2 verwenden die GitHub-Releases, die Dokumentation und der Beispielserver die im [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) veröffentlichte Version. Frühere Releases verwendeten eine eigene Nummerierung. Änderungen an den gehosteten Werkzeugen finden Sie im [Änderungsprotokoll des Live-Servers](server-changelog.md).
 
+## 2.45.7 (2026-12-31)
+
+- Der Beispielserver nutzt Version 1.32.3 des MCP SDK und verhält sich unverändert.
+- Die Werkzeugreferenz sagt nicht mehr, dass die Kastration außerhalb des Eingabeschemas liegt; das Feld `neutered` gibt es seit 2.43.0. Der Eintrag 2.42.0 im Änderungsprotokoll des Servers sagt, dass nur `get_price_quote` die Antworten zur Läufigkeit annimmt.
+
 ## 2.45.0 (2026-12-29)
 
 - Die Werkzeugübersicht führt die zwei neuen Zuschlagsfelder von `get_hotel_info` auf. Der Beispielserver verhält sich unverändert.
