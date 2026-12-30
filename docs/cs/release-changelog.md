@@ -11,7 +11,7 @@ Od verze 2.13.2 používají vydání na GitHubu, dokumentace i ukázkový serve
 ## 2.45.7 (2026-12-31)
 
 - Ukázkový server používá verzi 1.32.3 knihovny MCP SDK a chová se stejně.
-- Popis nástrojů už netvrdí, že kastrace je mimo vstupní schéma; pole `neutered` existuje od verze 2.43.0. Záznam 2.42.0 v seznamu změn serveru uvádí, že odpovědi o hárání přijímá jen `get_price_quote`.
+- Popis nástrojů už netvrdí, že kastrace je mimo vstupní schéma; pole `neutered` existuje od verze 2.43.0. Záznam 2.42.0 v seznamu změn serveru uvádí, že z nástrojů `check_availability` a `get_price_quote` přijímá odpovědi o hárání jen druhý.
 
 ## 2.45.0 (2026-12-29)
 

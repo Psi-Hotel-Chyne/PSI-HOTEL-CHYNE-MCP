@@ -11,7 +11,7 @@ Od wersji 2.13.2 wydania na GitHubie, dokumentacja i serwer przykładowy używaj
 ## 2.45.7 (2026-12-31)
 
 - Serwer przykładowy używa wersji 1.32.3 biblioteki MCP SDK i działa tak samo.
-- Opis narzędzi nie podaje już, że kastracja jest poza schematem wejściowym; pole `neutered` istnieje od wersji 2.43.0. Wpis 2.42.0 na liście zmian serwera podaje, że odpowiedzi o cieczce przyjmuje tylko `get_price_quote`.
+- Opis narzędzi nie podaje już, że kastracja jest poza schematem wejściowym; pole `neutered` istnieje od wersji 2.43.0. Wpis 2.42.0 na liście zmian serwera podaje, że z narzędzi `check_availability` i `get_price_quote` odpowiedzi o cieczce przyjmuje tylko drugie.
 
 ## 2.45.0 (2026-12-29)
 

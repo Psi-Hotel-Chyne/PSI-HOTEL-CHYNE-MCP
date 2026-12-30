@@ -11,7 +11,7 @@ Starting with 2.13.2, GitHub releases, documentation and the example server use 
 ## 2.45.7 (2026-12-31)
 
 - The example server uses version 1.32.3 of the MCP SDK and behaves the same.
-- The reference of tools no longer says that neutering is outside the input schema; `neutered` has been a field since 2.43.0. The 2.42.0 entry of the server changelog says that only `get_price_quote` takes the heat answers.
+- The reference of tools no longer says that neutering is outside the input schema; `neutered` has been a field since 2.43.0. The 2.42.0 entry of the server changelog says that of `check_availability` and `get_price_quote` only the second takes the heat answers.
 
 ## 2.45.0 (2026-12-29)
 

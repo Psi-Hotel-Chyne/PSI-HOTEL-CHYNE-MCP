@@ -11,7 +11,7 @@ Ab 2.13.2 verwenden die GitHub-Releases, die Dokumentation und der Beispielserve
 ## 2.45.7 (2026-12-31)
 
 - Der Beispielserver nutzt Version 1.32.3 des MCP SDK und verhält sich unverändert.
-- Die Werkzeugreferenz sagt nicht mehr, dass die Kastration außerhalb des Eingabeschemas liegt; das Feld `neutered` gibt es seit 2.43.0. Der Eintrag 2.42.0 im Änderungsprotokoll des Servers sagt, dass nur `get_price_quote` die Antworten zur Läufigkeit annimmt.
+- Die Werkzeugreferenz sagt nicht mehr, dass die Kastration außerhalb des Eingabeschemas liegt; das Feld `neutered` gibt es seit 2.43.0. Der Eintrag 2.42.0 im Änderungsprotokoll des Servers sagt, dass von `check_availability` und `get_price_quote` nur das zweite Werkzeug die Antworten zur Läufigkeit annimmt.
 
 ## 2.45.0 (2026-12-29)
 
