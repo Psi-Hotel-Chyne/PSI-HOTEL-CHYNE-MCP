@@ -20,7 +20,7 @@ permissions:
 jobs:
   test:
     if: startsWith(github.ref, 'refs/tags/')
-    uses: ./.github/workflows/test.yml
+    uses: ./.github/workflows/test.yml # zizmor: ignore[self-repository] the workflow of this very commit is meant
 
   release:
     concurrency: release-${{ github.ref }}
