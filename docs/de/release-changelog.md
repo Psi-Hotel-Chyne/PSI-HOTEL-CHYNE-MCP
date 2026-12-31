@@ -8,6 +8,31 @@
 
 Ab 2.13.2 verwenden die GitHub-Releases, die Dokumentation und der Beispielserver die im [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) veröffentlichte Version. Frühere Releases verwendeten eine eigene Nummerierung. Änderungen an den gehosteten Werkzeugen finden Sie im [Änderungsprotokoll des Live-Servers](server-changelog.md).
 
+## 2.47.0 (2026-12-31)
+
+- Die Werkzeugreferenz beschreibt die Sprache des Formularlinks und was `czkMax` enthalten kann. Der Beispielserver verhält sich unverändert.
+
+## 2.45.7 (2026-12-31)
+
+- Der Beispielserver nutzt Version 1.32.3 des MCP SDK und verhält sich unverändert.
+- Die Werkzeugreferenz sagt nicht mehr, dass die Kastration außerhalb des Eingabeschemas liegt; das Feld `neutered` gibt es seit 2.43.0. Der Eintrag 2.42.0 im Änderungsprotokoll des Servers sagt, dass von `check_availability` und `get_price_quote` nur das zweite Werkzeug die Antworten zur Läufigkeit annimmt.
+
+## 2.45.0 (2026-12-29)
+
+- Die Werkzeugübersicht führt die zwei neuen Zuschlagsfelder von `get_hotel_info` auf. Der Beispielserver verhält sich unverändert.
+
+## 2.43.0 (2026-12-29)
+
+- Der Beispielserver akzeptiert für jeden Hund die optionale Antwort `neutered`, wie der Live-Server.
+
+## 2.42.0 (2026-12-28)
+
+- Der Beispielserver ist unverändert; das Server-Changelog beschreibt die Übersicht mit dem Preis, die ein Formularlink mit `via=ai` öffnet.
+
+## 2.37.3 (2026-12-27)
+
+- Der Beispielserver ist unverändert; das Server-Changelog beschreibt, dass der Live-Server `newsletterOptOut` als Text `"true"` oder `"false"` und die Hundeliste als JSON-Text annimmt.
+
 ## 2.36.0 (2026-12-27)
 
 - Der Beispielserver ist unverändert; die Startseite der Dokumentation nennt Psí hotel Chýně als Autor.

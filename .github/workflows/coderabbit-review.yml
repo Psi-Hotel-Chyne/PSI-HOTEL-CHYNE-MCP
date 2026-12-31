@@ -1,0 +1,38 @@
+# Ask CodeRabbit to review what was pushed to main; the scheduled run asks again after a review limit.
+name: CodeRabbit review
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: read
+  pull-requests: read
+
+concurrency:
+  group: coderabbit-review
+  cancel-in-progress: true
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:            # holds the secret, open to the branch main only
+      name: coderabbit
+      deployment: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Wait for further pushes, a newer one takes over
+        if: github.event_name == 'push'
+        run: sleep 180
+      - name: Ask for the review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODERABBIT_REVIEW_TOKEN: ${{ secrets.CODERABBIT_REVIEW_TOKEN }}
+        run: python3 .github/scripts/coderabbit_review.py

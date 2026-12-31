@@ -59,6 +59,7 @@ const dogFields = {
   breed: linkText(80),
   size: oneOf("small", "medium", "large", "giant"),
   sex: oneOf("male", "female"),
+  neutered: oneOf("no", "yes"),
   heat: oneOf("now", "soon", "no", "male", "unknown"),
   bite: oneOf("no", "yes"),
   biteDog: oneOf("no", "yes"),

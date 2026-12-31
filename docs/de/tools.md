@@ -42,6 +42,8 @@ Dieses Werkzeug akzeptiert ein leeres Objekt.
 | `lengthDiscounts` | array of objects | Stufen des Rabatts für längere Aufenthalte, leer, wenn er nicht gilt. Gilt nicht für VIP und nicht für Saisontage und wird nie mit einem Aktionscode kombiniert. |
 | `season` | object | Die Saison reicht von fromMonthDay bis einschließlich toMonthDay, auch über den Jahreswechsel hinweg. |
 | `heatSurchargeCzkPerDogPerDay` | number | |
+| `intactMaleSurchargeCzkPerDogPerDay` | number | Zuschlag für einen nicht kastrierten Rüden pro Aufenthaltstag in CZK; für eine Hündin gilt er nie. Bei VIP ist er im Preis enthalten, bei der Tagesbetreuung fällt er nicht an. 0 bedeutet, dass es keinen solchen Zuschlag gibt. |
+| `puppySurchargeCzkPerDogPerDay` | number | Zuschlag für einen Welpen bis 12 Monate pro Aufenthaltstag in CZK, zusätzlich zum Größenzuschlag und nie zusammen mit dem Zuschlag für einen nicht kastrierten Rüden. Bei VIP ist er im Preis enthalten, bei der Tagesbetreuung fällt er nicht an. 0 bedeutet, dass es keinen solchen Zuschlag gibt. |
 | `padCzk` | number | Preis einer Binde für eine läufige Hündin in CZK. |
 | `padsPerDayMin` | number | Wenigste Binden, die eine läufige Hündin pro Tag braucht. |
 | `padsPerDayMax` | number | Meiste Binden, die eine läufige Hündin pro Tag braucht. |
@@ -206,7 +208,7 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 | `depositCzk` | number or null | Niedrigste Richtanzahlung in CZK für dieses Zimmer, wenn die Anfrage heute gesendet und bestätigt wird. Verwenden Sie den zurückgegebenen Betrag und deposit.rule. Null, wenn keine Anzahlung verlangt wird. |
 | `depositCzkMax` | number or null | Höchste Richtanzahlung in CZK für dieses Zimmer, wenn die Anfrage heute gesendet und bestätigt wird. Verwenden Sie den zurückgegebenen Betrag. Berechnen Sie sie nicht aus czkMax. Zuschläge für einen unkastrierten Rüden und für einen Welpen sind darin nicht enthalten und erhöhen die tatsächliche Anzahlung. Null, wenn keine Anzahlung verlangt wird. |
 | `czk` | number | Niedrigster Richtpreis des gesamten Aufenthalts in CZK. Eine unbeantwortete Größen- oder Läufigkeitsantwort zählt als die günstigste Variante. Der Preis ist eine Spanne von czk bis czkMax; das Hotel bestätigt den endgültigen Preis. |
-| `czkMax` | number | Höchster Richtpreis des gesamten Aufenthalts in CZK. Eine unbeantwortete Größen- oder Läufigkeitsantwort zählt als die teuerste Variante. Gleich czk, wenn range false ist. |
+| `czkMax` | number | Höchster Richtpreis des gesamten Aufenthalts in CZK. Eine unbeantwortete Größen- oder Läufigkeitsantwort zählt als die teuerste Variante. Er kann auch einen Zuschlag für einen unkastrierten Rüden oder einen Welpen enthalten, nach dem diese Frage nicht fragt, und daher höher als czk sein, auch wenn missing leer ist. Gleich czk, wenn range false ist. |
 | `range` | boolean | Ob der Höchstpreis den Mindestpreis übersteigt. |
 | `days` | number | Anzahl der berechneten Tage. |
 | `unitCzk` | number | Grundpreis in CZK pro Tag: pro berechnetem Zimmer bei einem Aufenthalt (ein Zimmer kann mehr als einen Hund abdecken), pro Hund bei der Tagesbetreuung und null bei einem kostenlosen Meeting. |
@@ -264,7 +266,7 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 
 Verwenden Sie dieses Werkzeug, wenn die Person die Anfrage selbst absenden möchte oder nicht eindeutig zugestimmt hat, Kontaktdaten weiterzugeben. Stellen Sie jeweils eine Frage und bieten Sie die verfügbaren Möglichkeiten an. Überspringen Sie alles, was bereits beantwortet ist. Fragen Sie nur nach Uhrzeiten, zusätzlichen Aufenthalten und einem Aktionscode, wenn dies gewünscht wird.
 
-Der Link enthält die angegebenen Hundedetails und den Aktionscode in seiner URL. Behandeln Sie ihn vertraulich. Die Person kann weitere Daten, die Kastration und das Enddatum einer Läufigkeit direkt im Formular ergänzen. Diese Felder liegen außerhalb des Eingabeschemas des Werkzeugs. Das Formular prüft die Verfügbarkeit beim Öffnen. Das Hotel prüft die Aktion, wenn die Anfrage gesendet wird.
+Der Link enthält die angegebenen Hundedetails und den Aktionscode in seiner URL. Behandeln Sie ihn vertraulich. Die Person kann weitere Daten und das Enddatum einer Läufigkeit direkt im Formular ergänzen. Diese Felder liegen außerhalb des Eingabeschemas des Werkzeugs. Das Formular prüft die Verfügbarkeit beim Öffnen. Das Hotel prüft die Aktion, wenn die Anfrage gesendet wird.
 
 ### Parameter
 
@@ -289,6 +291,7 @@ Der Link enthält die angegebenen Hundedetails und den Aktionscode in seiner URL
 | `breed` | string | Ja | Bis zu 80 Zeichen | Rasse des Hundes, wie die Person sie angegeben hat. |
 | `size` | string | Nein | `small`, `medium`, `large`, `giant` | Größe nach Gewicht, nicht nach Rasse: small: bis einschließlich 10 kg; medium: über 10 kg und bis einschließlich 20 kg; large: über 20 kg und bis einschließlich 30 kg; giant: über 30 kg. Erforderlich für einen Aufenthalt mit 1 bis 2 Hunden, es sei denn, die Rasse bestimmt die Größe; ein Mischling oder eine Rasse, deren Standard eine Größenstufe überschreitet, tut das nicht, fragen Sie daher im Zweifel nach dem Gewicht und senden Sie die Größe. Eine Größe unterhalb des Rassestandards gilt als fehlend. Für die Tagesbetreuung oder ein Meeting nicht erforderlich. |
 | `sex` | string | Nein | `male`, `female` | Geschlecht des Hundes. Ein Rüde wird bei der Preisberechnung wie heat: male behandelt. |
+| `neutered` | string | Nein | `no`, `yes` | Ist dieser Rüde kastriert? Wird nur mit dem Geschlecht male gelesen; das Formular fragt nur bei einem Aufenthalt danach. Ein nicht kastrierter Rüde kann pro Aufenthaltstag mehr kosten, fragen Sie daher die Person und raten Sie nie. |
 | `heat` | string | Nein | `now`, `soon`, `no`, `male`, `unknown` | Läufigkeit der Hündin: now bedeutet jetzt läufig, soon bedeutet möglicherweise während des Aufenthalts, no bedeutet nicht läufig, male bedeutet ein Rüde, unknown bedeutet, dass die Person es nicht weiß. |
 | `bite` | string | Nein | `no`, `yes` | War der Hund jemals anderen Hunden gegenüber aggressiv? Erforderlich für einen Aufenthalt und für die Tagesbetreuung mit 1 bis 2 Hunden; optional für ein Meeting. Bei 1 bis 2 Hunden macht yes einen Aufenthalt nur als VIP möglich. Bei mehr als 2 Hunden wird diese Antwort ignoriert; besprechen Sie die Details telefonisch mit dem Hotel. |
 | `biteDog` | string | Nein | `no`, `yes` | Hat der Hund jemals den Hund einer anderen Person gebissen? Wird nur gefragt, wenn bite yes ist; dann erforderlich für einen Aufenthalt und für die Tagesbetreuung mit 1 bis 2 Hunden. |
@@ -301,7 +304,7 @@ Der Link enthält die angegebenen Hundedetails und den Aktionscode in seiner URL
 | `inquiry` | string | Link zum Hotelformular mit den übernommenen Aufenthaltsdetails. Es wurde nichts gesendet. |
 | `omitted` | array of strings | Pfade der angegebenen Felder, die der Formularlink nicht übernehmen konnte. Prüfen Sie diese im Formular. |
 
-Beispielsweise hat der Link keinen language-Parameter. Wenn Sie `language` angeben, erscheint es in `omitted`. Hundepfade verwenden nullbasierte Indizes, etwa `dogs[0].biteDog`.
+Der Link öffnet das Formular in der mit `language` angegebenen Sprache, sonst auf Tschechisch. Hundepfade verwenden nullbasierte Indizes, etwa `dogs[0].biteDog`.
 
 ## `send_inquiry`
 
@@ -342,6 +345,7 @@ Die Annotationen sind `readOnlyHint: false`, `destructiveHint: true` und `openWo
 | `breed` | string | Ja | Bis zu 80 Zeichen | Rasse des Hundes, wie die Person sie angegeben hat. |
 | `size` | string | Nein | `small`, `medium`, `large`, `giant` | Größe nach Gewicht, nicht nach Rasse: small: bis einschließlich 10 kg; medium: über 10 kg und bis einschließlich 20 kg; large: über 20 kg und bis einschließlich 30 kg; giant: über 30 kg. Erforderlich für einen Aufenthalt mit 1 bis 2 Hunden, es sei denn, die Rasse bestimmt die Größe; ein Mischling oder eine Rasse, deren Standard eine Größenstufe überschreitet, tut das nicht, fragen Sie daher im Zweifel nach dem Gewicht und senden Sie die Größe. Eine Größe unterhalb des Rassestandards gilt als fehlend. Für die Tagesbetreuung oder ein Meeting nicht erforderlich. |
 | `sex` | string | Nein | `male`, `female` | Geschlecht des Hundes. Ein Rüde wird bei der Preisberechnung wie heat: male behandelt. |
+| `neutered` | string | Nein | `no`, `yes` | Ist dieser Rüde kastriert? Wird nur mit dem Geschlecht male gelesen; das Formular fragt nur bei einem Aufenthalt danach. Ein nicht kastrierter Rüde kann pro Aufenthaltstag mehr kosten, fragen Sie daher die Person und raten Sie nie. |
 | `heat` | string | Nein | `now`, `soon`, `no`, `male`, `unknown` | Läufigkeit der Hündin: now bedeutet jetzt läufig, soon bedeutet möglicherweise während des Aufenthalts, no bedeutet nicht läufig, male bedeutet ein Rüde, unknown bedeutet, dass die Person es nicht weiß. |
 | `bite` | string | Nein | `no`, `yes` | War der Hund jemals anderen Hunden gegenüber aggressiv? Erforderlich für einen Aufenthalt und für die Tagesbetreuung mit 1 bis 2 Hunden; optional für ein Meeting. Bei 1 bis 2 Hunden macht yes einen Aufenthalt nur als VIP möglich. Bei mehr als 2 Hunden wird diese Antwort ignoriert; besprechen Sie die Details telefonisch mit dem Hotel. |
 | `biteDog` | string | Nein | `no`, `yes` | Hat der Hund jemals den Hund einer anderen Person gebissen? Wird nur gefragt, wenn bite yes ist; dann erforderlich für einen Aufenthalt und für die Tagesbetreuung mit 1 bis 2 Hunden. |

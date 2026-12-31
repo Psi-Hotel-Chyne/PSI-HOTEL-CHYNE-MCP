@@ -20,7 +20,7 @@ permissions:
 jobs:
   test:
     if: startsWith(github.ref, 'refs/tags/')
-    uses: ./.github/workflows/test.yml
+    uses: ./.github/workflows/test.yml # zizmor: ignore[self-repository] the workflow of this very commit is meant
 
   release:
     concurrency: release-${{ github.ref }}
@@ -35,6 +35,15 @@ jobs:
           persist-credentials: false
       - name: Verify tag and extract release notes
         run: python3 .github/scripts/release_notes.py "$GITHUB_REF_NAME" > "$RUNNER_TEMP/release-notes.md"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          package-manager-cache: false
+          node-version: 24
+      # The packages of the example server from its lock file (CycloneDX); nothing is installed and no script of a package runs.
+      - name: List the packages (SBOM)
+        run: npm sbom --package-lock-only --sbom-format cyclonedx > "$RUNNER_TEMP/psi-hotel-chyne-mcp-example-${GITHUB_REF_NAME#v}.cdx.json"
+        working-directory: example-server
+      # A published release cannot be changed any more, so the file goes in with its creation.
       - name: Publish verified release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -48,7 +57,8 @@ jobs:
           fi
           gh release create "$tag" --verify-tag --title "$tag" \
             --notes-file "$RUNNER_TEMP/release-notes.md" \
-            --repo "$GITHUB_REPOSITORY" "${flags[@]}"
+            --repo "$GITHUB_REPOSITORY" "${flags[@]}" \
+            "$RUNNER_TEMP/psi-hotel-chyne-mcp-example-${tag#v}.cdx.json"
 
   sync-live-notes:
     if: github.ref == 'refs/heads/main'

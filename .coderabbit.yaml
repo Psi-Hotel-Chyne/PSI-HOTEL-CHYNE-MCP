@@ -1,0 +1,24 @@
+# CodeRabbit, configuration version 3. It reviews the standing pull request of main into coderabbit-base (never merged);
+# .github/workflows/coderabbit-review.yml asks for each review. What to look at: .coderabbit/instructions/.
+version: 3
+inheritance: true
+reviews:
+  auto_review:
+    enabled: true
+    incremental_review: true
+    pause_after_reviewed_commits: 0
+    drafts: false
+    base_branches:
+      - "^coderabbit-base$"
+  output:
+    summary:
+      placement: "walkthrough"
+    walkthrough:
+      collapse: true
+      related_issues: false
+      related_prs: false
+    metadata:
+      labels:
+        mode: "off"
+      reviewers:
+        mode: "off"

@@ -10,6 +10,34 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.47.0 (2026-12-31)
+
+- `prepare_inquiry_form` now links to the form in the `language` you supply. Until now the link always opened the Czech form and `language` was listed in `omitted`.
+- `get_price_quote` for a meeting without a dog (`dogs` 0) now answers with a price of 0 CZK instead of an empty `quotes`.
+- The description of `czkMax` says that the upper price can include a surcharge for an intact male or a puppy. This is the only change in `tools/list`.
+
+## 2.45.7 (2026-12-31)
+
+- `tools/list` gives whole numbers a `minimum` and a `maximum` and writes repeated parts of an answer in full instead of `$ref`. The same questions are accepted and the answers stay the same.
+
+## 2.45.0 (2026-12-29)
+
+- `get_hotel_info` has two new fields, `intactMaleSurchargeCzkPerDogPerDay` and `puppySurchargeCzkPerDogPerDay`. These amounts used to stand only in the text of the answer.
+
+## 2.43.0 (2026-12-29)
+
+- `send_inquiry` and `prepare_inquiry_form` take an optional answer `neutered` (`yes` or `no`) for each male dog, so the form does not ask the person about it again. This is a new field in `tools/list`; nothing else in it has changed.
+- A form link that names a further stay (`term2_date_from` and so on) with a date missing or not accepted no longer loses that stay; the form asks for the date.
+
+## 2.42.0 (2026-12-28)
+
+- In `check_availability` and `get_price_quote` the `inquiry` link now also carries the answer about aggression that you sent, in `get_price_quote` also the heat answers `now`, `soon` and `male`, so the form does not ask the person about them again. `tools/list` is unchanged.
+- A form link with `via=ai` now opens on an overview of the enquiry with the price. The person checks it there and then fills in only what is missing.
+
+## 2.37.3 (2026-12-27)
+
+- In `send_inquiry`, `newsletterOptOut` sent as the text `"true"` or `"false"` and `dogs` sent as a JSON text of the list are now accepted; before, the call was refused with `bad_value`. Any other text is still refused, and a list sent as text has the same limits as one sent directly. The same holds for `dogs` in `prepare_inquiry_form`. `tools/list` is unchanged.
+
 ## 2.34.2 (2026-12-27)
 
 - A whole number sent as text (`"1"`) is now accepted as that number in `dogCount` of `send_inquiry` and `prepare_inquiry_form` and in `dogs` of `check_availability` and `get_price_quote`; before, the call was refused with `bad_value`. The limits are unchanged. A missing `dogCount` or `confirmedByUser` is now refused as `required`, not as `bad_value`. `tools/list` is unchanged.

@@ -10,6 +10,34 @@ Změny živého MCP serveru hotelu na adrese `https://psihotelchyne.cz/mcp`, kte
 
 Živý server sdílí číslo verze s webem hotelu, takže čísla, která zde chybí, jsou vydání bez výraznější změny MCP serveru. Běžící verze je uvedena v poli `serverInfo.version` odpovědi na `initialize`. Ceny a dostupnost se mění bez vydání nové verze. Data jsou uvedena v českém čase.
 
+## 2.47.0 (2026-12-31)
+
+- `prepare_inquiry_form` nyní odkazuje na formulář v jazyce zadaném v `language`. Dosud odkaz vždy otevřel český formulář a `language` bylo uvedeno v poli `omitted`.
+- `get_price_quote` u schůzky bez psa (`dogs` 0) nyní vrací cenu 0 Kč místo prázdného pole `quotes`.
+- Popis pole `czkMax` uvádí, že horní cena může obsahovat příplatek za nekastrovaného psa nebo za štěně. Je to jediná změna v `tools/list`.
+
+## 2.45.7 (2026-12-31)
+
+- `tools/list` uvádí u celých čísel `minimum` a `maximum` a opakované části odpovědi vypisuje celé místo `$ref`. Přijímají se stejné dotazy a odpovědi se nemění.
+
+## 2.45.0 (2026-12-29)
+
+- `get_hotel_info` má dvě nová pole, `intactMaleSurchargeCzkPerDogPerDay` a `puppySurchargeCzkPerDogPerDay`. Tyto částky dřív stály jen v textu odpovědi.
+
+## 2.43.0 (2026-12-29)
+
+- `send_inquiry` a `prepare_inquiry_form` přijímají u každého psa (samce) nepovinnou odpověď `neutered` (`yes` nebo `no`), takže se na kastraci formulář člověka už neptá. V `tools/list` je to nové pole, nic dalšího se v něm nezměnilo.
+- Odkaz na formulář s dalším termínem (`term2_date_from` a podobně), kterému datum chybí nebo ho formulář nepřijme, už o ten termín nepřijde; formulář se na datum zeptá.
+
+## 2.42.0 (2026-12-28)
+
+- U `check_availability` a `get_price_quote` nese odkaz `inquiry` nově i odpověď o agresivitě, kterou jste poslali, u `get_price_quote` také odpovědi o hárání `now`, `soon` a `male`. Formulář se na ně člověka už neptá. `tools/list` se nemění.
+- Odkaz na formulář s `via=ai` se nově otevře na přehledu poptávky s cenou. Člověk ho tam zkontroluje a potom doplní jen to, co chybí.
+
+## 2.37.3 (2026-12-27)
+
+- V `send_inquiry` se nově přijme `newsletterOptOut` poslané jako text `"true"` nebo `"false"` a `dogs` poslané jako seznam zapsaný v textu JSON; dřív volání skončilo chybou `bad_value`. Jiný text se dál odmítne a seznam poslaný jako text má stejné meze jako seznam poslaný přímo. Totéž platí pro `dogs` v `prepare_inquiry_form`. `tools/list` je beze změny.
+
 ## 2.34.2 (2026-12-27)
 
 - Celé číslo poslané jako text (`"1"`) se nově přijme jako číslo v `dogCount` u `send_inquiry` a `prepare_inquiry_form` a v `dogs` u `check_availability` a `get_price_quote`; dřív volání skončilo chybou `bad_value`. Meze se nezměnily. Chybějící `dogCount` nebo `confirmedByUser` se nově odmítne jako `required`, ne jako `bad_value`. `tools/list` je beze změny.

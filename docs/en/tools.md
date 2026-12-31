@@ -42,6 +42,8 @@ This tool accepts an empty object.
 | `lengthDiscounts` | array of objects | Long-stay discount tiers, empty when inactive. Does not apply to VIP or season days, and never stacks with a promo code. |
 | `season` | object | The season runs from fromMonthDay to toMonthDay inclusive, across the turn of the year. |
 | `heatSurchargeCzkPerDogPerDay` | number | |
+| `intactMaleSurchargeCzkPerDogPerDay` | number | Surcharge for an intact male dog per day of a stay, in CZK; it never applies to a female. VIP includes it and day care does not charge it. 0 means no such surcharge. |
+| `puppySurchargeCzkPerDogPerDay` | number | Surcharge for a puppy up to 12 months per day of a stay, in CZK, on top of the size surcharge and never together with the intact male one. VIP includes it and day care does not charge it. 0 means no such surcharge. |
 | `padCzk` | number | Price of one pad for a bitch in heat, in CZK. |
 | `padsPerDayMin` | number | Fewest pads a bitch in heat needs per day. |
 | `padsPerDayMax` | number | Most pads a bitch in heat needs per day. |
@@ -206,7 +208,7 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | `depositCzk` | number or null | Lowest indicative deposit in CZK for this room if the inquiry is sent and confirmed today. Use the returned amount and deposit.rule. Null when no deposit is requested. |
 | `depositCzkMax` | number or null | Highest indicative deposit in CZK for this room if the inquiry is sent and confirmed today. Use the returned amount. Do not calculate it from czkMax. Surcharges for an intact male or a puppy are not counted in it and raise the real deposit. Null when no deposit is requested. |
 | `czk` | number | Lowest indicative price of the whole stay in CZK. An unanswered size or heat answer counts as the cheapest one. The price is a range from czk to czkMax; the hotel confirms the final price. |
-| `czkMax` | number | Highest indicative price of the whole stay in CZK. An unanswered size or heat answer counts as the most expensive one. Equal to czk when range is false. |
+| `czkMax` | number | Highest indicative price of the whole stay in CZK. An unanswered size or heat answer counts as the most expensive one. It can also include a surcharge for an intact male or a puppy, which this question does not ask about, so it can exceed czk even when missing is empty. Equal to czk when range is false. |
 | `range` | boolean | Whether the maximum exceeds the minimum price. |
 | `days` | number | Number of charged days. |
 | `unitCzk` | number | Base price in CZK per day: per charged room for a stay (a room can cover more than one dog), per dog for daycare, and zero for a free meeting. |
@@ -264,7 +266,7 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 
 Use this tool if the person wants to submit the inquiry themselves or has not clearly agreed to share contact details. Ask one question at a time and offer the available choices. Skip anything already answered. Only ask about times, additional stays and a promo code if requested.
 
-The link contains the supplied dog details and promo code in its URL. Keep it private. The person can add further dates, neutering and the end date of a season directly in the form. These fields are outside the tool's input schema. The form checks availability when opened. The hotel checks the promotion when the inquiry is sent.
+The link contains the supplied dog details and promo code in its URL. Keep it private. The person can add further dates and the end date of a season directly in the form. These fields are outside the tool's input schema. The form checks availability when opened. The hotel checks the promotion when the inquiry is sent.
 
 ### Parameters
 
@@ -289,6 +291,7 @@ The link contains the supplied dog details and promo code in its URL. Keep it pr
 | `breed` | string | Yes | Up to 80 characters | Dog's breed as reported by the person. |
 | `size` | string | No | `small`, `medium`, `large`, `giant` | Size by weight, not breed: small: up to 10 kg inclusive; medium: over 10 kg and up to 20 kg inclusive; large: over 20 kg and up to 30 kg inclusive; giant: over 30 kg. Required for a stay with 1 to 2 dogs unless the breed sets the size; a crossbreed or a breed whose standard spans a size limit does not, so when in doubt ask for the weight and send the size. A size below the breed's standard counts as missing. Not required for daycare or a meeting. |
 | `sex` | string | No | `male`, `female` | Dog's sex. A male is treated as heat: male for pricing. |
+| `neutered` | string | No | `no`, `yes` | Is this male dog neutered (castrated)? Read only with sex male; the form asks it for a stay only. An intact male can cost more per day of a stay, so ask the person and never guess it. |
 | `heat` | string | No | `now`, `soon`, `no`, `male`, `unknown` | Female's season: now means in heat now, soon means possibly during the stay, no means not in heat, male means a male dog, unknown means the person does not know. |
 | `bite` | string | No | `no`, `yes` | Has the dog ever been aggressive to other dogs? Required for a stay and for daycare with 1 to 2 dogs; optional for a meeting. For 1 to 2 dogs, yes makes a stay VIP only. Above 2 dogs this answer is ignored; discuss details with the hotel by phone. |
 | `biteDog` | string | No | `no`, `yes` | Has the dog ever bitten another person's dog? Asked only after bite is yes; then required for a stay and for daycare with 1 to 2 dogs. |
@@ -301,7 +304,7 @@ The link contains the supplied dog details and promo code in its URL. Keep it pr
 | `inquiry` | string | Link to the hotel form with the accepted stay details. Nothing has been sent. |
 | `omitted` | array of strings | Paths of supplied fields the form link could not carry. Check these in the form. |
 
-For example, the link has no language parameter. If you supply `language`, it appears in `omitted`. Dog paths use zero-based indices, such as `dogs[0].biteDog`.
+The link opens the form in the `language` you supply, otherwise in Czech. Dog paths use zero-based indices, such as `dogs[0].biteDog`.
 
 ## `send_inquiry`
 
@@ -342,6 +345,7 @@ Annotations are `readOnlyHint: false`, `destructiveHint: true`, and `openWorldHi
 | `breed` | string | Yes | Up to 80 characters | Dog's breed as reported by the person. |
 | `size` | string | No | `small`, `medium`, `large`, `giant` | Size by weight, not breed: small: up to 10 kg inclusive; medium: over 10 kg and up to 20 kg inclusive; large: over 20 kg and up to 30 kg inclusive; giant: over 30 kg. Required for a stay with 1 to 2 dogs unless the breed sets the size; a crossbreed or a breed whose standard spans a size limit does not, so when in doubt ask for the weight and send the size. A size below the breed's standard counts as missing. Not required for daycare or a meeting. |
 | `sex` | string | No | `male`, `female` | Dog's sex. A male is treated as heat: male for pricing. |
+| `neutered` | string | No | `no`, `yes` | Is this male dog neutered (castrated)? Read only with sex male; the form asks it for a stay only. An intact male can cost more per day of a stay, so ask the person and never guess it. |
 | `heat` | string | No | `now`, `soon`, `no`, `male`, `unknown` | Female's season: now means in heat now, soon means possibly during the stay, no means not in heat, male means a male dog, unknown means the person does not know. |
 | `bite` | string | No | `no`, `yes` | Has the dog ever been aggressive to other dogs? Required for a stay and for daycare with 1 to 2 dogs; optional for a meeting. For 1 to 2 dogs, yes makes a stay VIP only. Above 2 dogs this answer is ignored; discuss details with the hotel by phone. |
 | `biteDog` | string | No | `no`, `yes` | Has the dog ever bitten another person's dog? Asked only after bite is yes; then required for a stay and for daycare with 1 to 2 dogs. |

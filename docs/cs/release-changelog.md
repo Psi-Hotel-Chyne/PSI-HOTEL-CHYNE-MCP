@@ -8,6 +8,31 @@
 
 Od verze 2.13.2 používají vydání na GitHubu, dokumentace i ukázkový server verzi publikovanou v registru [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Starší vydání používala samostatné číslování. Změny hostovaných nástrojů najdete v [přehledu změn živého serveru](server-changelog.md).
 
+## 2.47.0 (2026-12-31)
+
+- Popis nástrojů vysvětluje jazyk odkazu na formulář a co může obsahovat `czkMax`. Ukázkový server se chová stejně.
+
+## 2.45.7 (2026-12-31)
+
+- Ukázkový server používá verzi 1.32.3 knihovny MCP SDK a chová se stejně.
+- Popis nástrojů už netvrdí, že kastrace je mimo vstupní schéma; pole `neutered` existuje od verze 2.43.0. Záznam 2.42.0 v seznamu změn serveru uvádí, že z nástrojů `check_availability` a `get_price_quote` přijímá odpovědi o hárání jen druhý.
+
+## 2.45.0 (2026-12-29)
+
+- Přehled nástrojů uvádí dvě nová pole příplatků v `get_hotel_info`. Ukázkový server se chová stejně.
+
+## 2.43.0 (2026-12-29)
+
+- Ukázkový server přijímá u každého psa nepovinnou odpověď `neutered`, stejně jako živý server.
+
+## 2.42.0 (2026-12-28)
+
+- Ukázkový server je beze změny; changelog serveru popisuje přehled s cenou, na kterém se otevře odkaz na formulář s `via=ai`.
+
+## 2.37.3 (2026-12-27)
+
+- Ukázkový server je beze změny; changelog serveru popisuje, že živý server přijme `newsletterOptOut` poslané jako text `"true"` nebo `"false"` a seznam psů poslaný jako text JSON.
+
 ## 2.36.0 (2026-12-27)
 
 - Ukázkový server je beze změny; úvodní stránka dokumentace uvádí jako autora Psí hotel Chýně.

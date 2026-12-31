@@ -42,6 +42,8 @@ Tento nástroj prijíma prázdny objekt.
 | `lengthDiscounts` | array of objects | Stupne zľavy za dlhší pobyt, prázdne, keď zľava neplatí. Nevzťahuje sa na VIP ani na dni sezóny a nikdy sa nesčítava so zľavovým kódom. |
 | `season` | object | Sezóna trvá od fromMonthDay do toMonthDay vrátane, aj cez prelom roka. |
 | `heatSurchargeCzkPerDogPerDay` | number | |
+| `intactMaleSurchargeCzkPerDogPerDay` | number | Príplatok za nekastrovaného samca za deň pobytu v CZK; na suku sa nikdy nevzťahuje. VIP ho má v cene a denné opatrovanie ho neúčtuje. 0 znamená, že taký príplatok nie je. |
+| `puppySurchargeCzkPerDogPerDay` | number | Príplatok za šteňa do 12 mesiacov za deň pobytu v CZK, k tomu príplatok za veľkosť, nikdy nie zároveň s príplatkom za nekastrovaného samca. VIP ho má v cene a denné opatrovanie ho neúčtuje. 0 znamená, že taký príplatok nie je. |
 | `padCzk` | number | Cena jednej vložky pre suku v háraní, v CZK. |
 | `padsPerDayMin` | number | Najmenší počet vložiek, ktoré suka v háraní potrebuje za deň. |
 | `padsPerDayMax` | number | Najväčší počet vložiek, ktoré suka v háraní potrebuje za deň. |
@@ -206,7 +208,7 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 | `depositCzk` | number or null | Najnižšia orientačná záloha v CZK pre túto izbu, ak sa dopyt dnes odošle aj potvrdí. Použite vrátenú sumu a deposit.rule. Null, keď sa žiadna záloha nežiada. |
 | `depositCzkMax` | number or null | Najvyššia orientačná záloha v CZK pre túto izbu, ak sa dopyt dnes odošle aj potvrdí. Použite vrátenú sumu. Nevypočítavajte ju z czkMax. Príplatky za nekastrovaného psa a za šteňa v nej nie sú započítané a skutočnú zálohu zvyšujú. Null, keď sa žiadna záloha nežiada. |
 | `czk` | number | Najnižšia orientačná cena celého pobytu v CZK. Nezodpovedaná veľkosť alebo odpoveď o háraní sa počíta ako najlacnejšia. Cena je rozsah od czk po czkMax; konečnú cenu potvrdzuje hotel. |
-| `czkMax` | number | Najvyššia orientačná cena celého pobytu v CZK. Nezodpovedaná veľkosť alebo odpoveď o háraní sa počíta ako najdrahšia. Rovná sa czk, keď je range false. |
+| `czkMax` | number | Najvyššia orientačná cena celého pobytu v CZK. Nezodpovedaná veľkosť alebo odpoveď o háraní sa počíta ako najdrahšia. Môže obsahovať aj príplatok za nekastrovaného psa alebo za šteňa, na ktoré sa táto otázka nepýta, takže môže byť vyššia než czk, aj keď je missing prázdne. Rovná sa czk, keď je range false. |
 | `range` | boolean | Či maximum prevyšuje minimálnu cenu. |
 | `days` | number | Počet účtovaných dní. |
 | `unitCzk` | number | Základná cena v CZK za deň: za účtovanú izbu pri pobyte (izba môže pokryť viac ako jedného psa), za psa pri dennej starostlivosti a nula pri bezplatnom stretnutí. |
@@ -264,7 +266,7 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 
 Tento nástroj použite, ak osoba chce dopyt odoslať sama alebo nedala jasný súhlas s poskytnutím kontaktných údajov. Pýtajte sa po jednej otázke a ponúkajte dostupné možnosti. Všetko, čo už bolo zodpovedané, vynechajte. Na časy, ďalšie pobyty a propagačný kód sa pýtajte iba vtedy, ak o to požiadala.
 
-Odkaz obsahuje v svojej URL dodané údaje o psovi a propagačný kód. Uchovajte ho v súkromí. Osoba môže priamo vo formulári doplniť ďalšie dátumy, kastráciu a dátum ukončenia hárania. Tieto polia sú mimo vstupnej schémy nástroja. Formulár pri otvorení skontroluje dostupnosť. Hotel skontroluje akciu pri odoslaní dopytu.
+Odkaz obsahuje v svojej URL dodané údaje o psovi a propagačný kód. Uchovajte ho v súkromí. Osoba môže priamo vo formulári doplniť ďalšie dátumy a dátum ukončenia hárania. Tieto polia sú mimo vstupnej schémy nástroja. Formulár pri otvorení skontroluje dostupnosť. Hotel skontroluje akciu pri odoslaní dopytu.
 
 ### Parametre
 
@@ -289,6 +291,7 @@ Odkaz obsahuje v svojej URL dodané údaje o psovi a propagačný kód. Uchovajt
 | `breed` | string | Áno | Najviac 80 znakov | Plemeno psa, ako ho uviedla osoba. |
 | `size` | string | Nie | `small`, `medium`, `large`, `giant` | Veľkosť podľa hmotnosti, nie podľa plemena: small: do 10 kg vrátane; medium: nad 10 kg do 20 kg vrátane; large: nad 20 kg do 30 kg vrátane; giant: nad 30 kg. Povinné pri pobyte s 1 až 2 psami, pokiaľ veľkosť neurčuje plemeno; kríženec ani plemeno, ktorého štandard presahuje hranicu veľkosti, ju neurčuje, preto v prípade pochybností požiadajte o hmotnosť a pošlite veľkosť. Veľkosť pod štandardom plemena sa počíta ako chýbajúca. Nepovinné pri dennej starostlivosti a stretnutí. |
 | `sex` | string | Nie | `male`, `female` | Pohlavie psa. Pes sa pri výpočte ceny považuje za heat: male. |
+| `neutered` | string | Nie | `no`, `yes` | Je tento pes (samec) kastrovaný? Číta sa len s pohlavím male; formulár sa na to pýta len pri pobyte. Nekastrovaný pes môže stáť za deň pobytu viac, preto sa osoby opýtajte a nikdy to nehádajte. |
 | `heat` | string | Nie | `now`, `soon`, `no`, `male`, `unknown` | Háranie suky: now znamená práve v háraní, soon znamená možno počas pobytu, no znamená nie v háraní, male znamená psa, unknown znamená, že osoba nevie. |
 | `bite` | string | Nie | `no`, `yes` | Bol pes niekedy agresívny voči iným psom? Povinné pri pobyte a pri dennej starostlivosti s 1 až 2 psami; nepovinné pri stretnutí. Pri 1 až 2 psoch hodnota yes znamená, že pobyt je iba VIP. Pri viac ako 2 psoch sa táto odpoveď ignoruje; podrobnosti dohodnite s hotelom telefonicky. |
 | `biteDog` | string | Nie | `no`, `yes` | Uhryzol pes niekedy psa inej osoby? Pýta sa iba vtedy, keď je bite yes; potom je povinné pri pobyte a pri dennej starostlivosti s 1 až 2 psami. |
@@ -301,7 +304,7 @@ Odkaz obsahuje v svojej URL dodané údaje o psovi a propagačný kód. Uchovajt
 | `inquiry` | string | Odkaz na formulár hotela s prijatými údajmi o pobyte. Nič nebolo odoslané. |
 | `omitted` | array of strings | Cesty dodaných polí, ktoré odkaz na formulár nemohol preniesť. Skontrolujte ich vo formulári. |
 
-Napríklad odkaz nemá parameter jazyka. Ak dodáte `language`, objaví sa v `omitted`. Cesty psov používajú indexy od nuly, napríklad `dogs[0].biteDog`.
+Odkaz otvorí formulár v jazyku zadanom v `language`, inak v češtine. Cesty psov používajú indexy od nuly, napríklad `dogs[0].biteDog`.
 
 ## `send_inquiry`
 
@@ -342,6 +345,7 @@ Anotácie sú `readOnlyHint: false`, `destructiveHint: true` a `openWorldHint: f
 | `breed` | string | Áno | Najviac 80 znakov | Plemeno psa, ako ho uviedla osoba. |
 | `size` | string | Nie | `small`, `medium`, `large`, `giant` | Veľkosť podľa hmotnosti, nie podľa plemena: small: do 10 kg vrátane; medium: nad 10 kg do 20 kg vrátane; large: nad 20 kg do 30 kg vrátane; giant: nad 30 kg. Povinné pri pobyte s 1 až 2 psami, pokiaľ veľkosť neurčuje plemeno; kríženec ani plemeno, ktorého štandard presahuje hranicu veľkosti, ju neurčuje, preto v prípade pochybností požiadajte o hmotnosť a pošlite veľkosť. Veľkosť pod štandardom plemena sa počíta ako chýbajúca. Nepovinné pri dennej starostlivosti a stretnutí. |
 | `sex` | string | Nie | `male`, `female` | Pohlavie psa. Pes sa pri výpočte ceny považuje za heat: male. |
+| `neutered` | string | Nie | `no`, `yes` | Je tento pes (samec) kastrovaný? Číta sa len s pohlavím male; formulár sa na to pýta len pri pobyte. Nekastrovaný pes môže stáť za deň pobytu viac, preto sa osoby opýtajte a nikdy to nehádajte. |
 | `heat` | string | Nie | `now`, `soon`, `no`, `male`, `unknown` | Háranie suky: now znamená práve v háraní, soon znamená možno počas pobytu, no znamená nie v háraní, male znamená psa, unknown znamená, že osoba nevie. |
 | `bite` | string | Nie | `no`, `yes` | Bol pes niekedy agresívny voči iným psom? Povinné pri pobyte a pri dennej starostlivosti s 1 až 2 psami; nepovinné pri stretnutí. Pri 1 až 2 psoch hodnota yes znamená, že pobyt je iba VIP. Pri viac ako 2 psoch sa táto odpoveď ignoruje; podrobnosti dohodnite s hotelom telefonicky. |
 | `biteDog` | string | Nie | `no`, `yes` | Uhryzol pes niekedy psa inej osoby? Pýta sa iba vtedy, keď je bite yes; potom je povinné pri pobyte a pri dennej starostlivosti s 1 až 2 psami. |

@@ -74,6 +74,14 @@ class PublicDocs(unittest.TestCase):
         ] + [
             ("https://incidents.betterstack.com/status-badges/v1/monitor/37bc9.svg",
              "https://incidents.betterstack.com/?utm_source=status_badge"),
+            ("https://img.shields.io/coderabbit/prs/github/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP",
+             "https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/pulls"),
+            ("https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/actions/workflows/security.yml/badge.svg?branch=main",
+             "https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/actions/workflows/security.yml"),
+            ("https://api.scorecard.dev/projects/github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/badge",
+             "https://scorecard.dev/viewer/?uri=github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP"),
+            ("https://toolpulse.avanciq.com/seal/cz-psihotelchyne-dog-hotel-7b9efa.svg",
+             "https://toolpulse.avanciq.com/s/cz-psihotelchyne-dog-hotel-7b9efa/"),
         ]
         for file in (*READMES, FRONT_PAGE):
             with self.subTest(file=file):

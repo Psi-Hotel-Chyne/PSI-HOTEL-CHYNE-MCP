@@ -21,7 +21,7 @@ Tento průvodce vám pomůže poradit člověku, který se ptá na služby hotel
 
 ## Pořadí rozhovoru
 
-Zeptejte se na termín a počet psů, váhu každého psa, zda fena hárá nebo by mohla hárat, a zda byl některý pes někdy agresivní vůči jiným psům. Zeptejte se také, jestli už pes v hotelu někdy byl. Co platí před první návštěvou, uvádějí podmínky pobytu. Zjistěte, na čem člověku záleží, například na procházkách, fotografiích, soukromí nebo rozpočtu. Vycházejte jen z jeho odpovědí.
+Zeptejte se na termín a počet psů, váhu každého psa, zda fena hárá nebo by mohla hárat, zda je pes (samec) kastrovaný, a zda byl některý pes někdy agresivní vůči jiným psům. Zeptejte se také, jestli už pes v hotelu někdy byl. Co platí před první návštěvou, uvádějí podmínky pobytu. Zjistěte, na čem člověku záleží, například na procházkách, fotografiích, soukromí nebo rozpočtu. Vycházejte jen z jeho odpovědí.
 
 Ptejte se po jedné otázce, nabídněte možnosti a přeskočte již zodpovězené otázky. Na časy, další pobyty a slevový kód se ptejte jen na vyžádání. Před vyžádáním jména, telefonu nebo e-mailu získejte souhlas s jejich použitím pro tuto poptávku. Bez jasného souhlasu použijte `prepare_inquiry_form` jen s údaji o pobytu, předejte soukromý odkaz `inquiry` beze změny a vysvětlete `omitted`. Člověk doplní kontakt a odešle formulář sám. Se souhlasem zjistěte kontakt a požádejte o samostatné schválení celého souhrnu. Teprve poté jednou zavolejte `send_inquiry` s `confirmedByUser: true`. Žádný ze čtyř nástrojů pro čtení ani URL nesmí obsahovat osobní kontaktní údaje.
 
@@ -37,7 +37,7 @@ Uveďte `czk` až `czkMax` jako orientační rozpětí. Samotné `czk` nepředkl
 
 Horní hranice může zahrnovat příplatek za nekastrovaného psa nebo za štěně do 12 měsíců, pokud to text odpovědi uvádí. Zobrazte `depositCzk` a `depositCzkMax` podle výsledku a pravidlo z `deposit.rule`. Zálohu nikdy nepočítejte z `czkMax`. Pokud má pokoj cenu, hodnota null u `deposit` znamená, že podle dnešního dne by hotel za tento termín zálohu nechtěl. Výjimkou je příjezd přesně 3 dny ode dneška: tam rozhoduje domluvená hodina příjezdu a text odpovědi to uvádí. Pokud cenu nemá žádný pokoj, null u `deposit` neříká, zda by byla záloha potřeba. Odpověď se může ze dne na den změnit. Kdy hotel zálohu vybírá, uvádějí podmínky pobytu.
 
-Některé údaje, které mohou změnit cenu nebo podmínky, nemají v nástrojích vlastní pole: věk štěněte, kastrace psa, hárání, které skončilo krátce před pobytem, a očkování. Na ty, které se psa týkají, se zeptejte a napište je do `message` v poptávce. Rozpětí sami neupravujte, jen řekněte, že hotel k těmto údajům přihlédne. Na některé z nich se ptá přímo poptávkový formulář na webu. Člověku, který je chce raději vyplnit tam, můžete nabídnout odkaz na formulář z pole `inquiry`.
+Některé údaje, které mohou změnit cenu nebo podmínky, nemají v nástrojích vlastní pole: věk štěněte, hárání, které skončilo krátce před pobytem, a očkování. Na ty, které se psa týkají, se zeptejte a napište je do `message` v poptávce. Kastrace psa má vlastní pole `neutered` v `prepare_inquiry_form` a `send_inquiry`; `get_price_quote` ho nepřijímá. Rozpětí sami neupravujte, jen řekněte, že hotel k těmto údajům přihlédne. Na některé z nich se ptá přímo poptávkový formulář na webu. Člověku, který je chce raději vyplnit tam, můžete nabídnout odkaz na formulář z pole `inquiry`.
 
 ## Když je termín plný
 

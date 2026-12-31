@@ -10,6 +10,34 @@ Zmiany w działającym serwerze MCP hotelu pod adresem `https://psihotelchyne.cz
 
 Działający serwer dzieli numer wersji ze stroną internetową hotelu, więc numery pominięte tutaj to wydania bez istotnej zmiany serwera MCP. Działająca wersja znajduje się w `serverInfo.version` odpowiedzi `initialize`. Ceny i dostępność zmieniają się bez nowej wersji. Daty podano w czasie czeskim.
 
+## 2.47.0 (2026-12-31)
+
+- `prepare_inquiry_form` prowadzi teraz do formularza w języku podanym w `language`. Dotąd link zawsze otwierał czeski formularz, a `language` pojawiało się w `omitted`.
+- `get_price_quote` dla spotkania bez psa (`dogs` 0) zwraca teraz cenę 0 CZK zamiast pustego `quotes`.
+- Opis pola `czkMax` podaje, że górna cena może obejmować dopłatę za niekastrowanego samca lub za szczenię. To jedyna zmiana w `tools/list`.
+
+## 2.45.7 (2026-12-31)
+
+- `tools/list` podaje dla liczb całkowitych `minimum` i `maximum`, a powtarzające się części odpowiedzi wypisuje w całości zamiast `$ref`. Przyjmowane są te same pytania, a odpowiedzi się nie zmieniają.
+
+## 2.45.0 (2026-12-29)
+
+- `get_hotel_info` ma dwa nowe pola, `intactMaleSurchargeCzkPerDogPerDay` i `puppySurchargeCzkPerDogPerDay`. Te kwoty były wcześniej tylko w tekście odpowiedzi.
+
+## 2.43.0 (2026-12-29)
+
+- `send_inquiry` i `prepare_inquiry_form` przyjmują dla każdego samca opcjonalną odpowiedź `neutered` (`yes` lub `no`), więc formularz nie pyta już osoby o kastrację. W `tools/list` to nowe pole, nic innego się w nim nie zmieniło.
+- Link do formularza z kolejnym terminem (`term2_date_from` i podobne), w którym brakuje daty lub formularz jej nie przyjmuje, nie traci już tego terminu; formularz pyta o datę.
+
+## 2.42.0 (2026-12-28)
+
+- W `check_availability` i `get_price_quote` link `inquiry` zawiera teraz także przesłaną odpowiedź o agresji, a w `get_price_quote` również odpowiedzi o cieczce `now`, `soon` i `male`. Formularz nie pyta już o nie ponownie. `tools/list` pozostaje bez zmian.
+- Link do formularza z `via=ai` otwiera teraz podsumowanie zapytania z ceną. Osoba sprawdza je i uzupełnia tylko to, czego brakuje.
+
+## 2.37.3 (2026-12-27)
+
+- W `send_inquiry` przyjmowane są teraz `newsletterOptOut` wysłane jako tekst `"true"` lub `"false"` oraz `dogs` wysłane jako lista zapisana w tekście JSON; wcześniej wywołanie było odrzucane z `bad_value`. Inny tekst nadal jest odrzucany, a lista wysłana jako tekst ma te same limity co lista wysłana bezpośrednio. To samo dotyczy `dogs` w `prepare_inquiry_form`. `tools/list` pozostaje bez zmian.
+
 ## 2.34.2 (2026-12-27)
 
 - Liczba całkowita wysłana jako tekst (`"1"`) jest teraz przyjmowana jako liczba w `dogCount` narzędzi `send_inquiry` i `prepare_inquiry_form` oraz w `dogs` narzędzi `check_availability` i `get_price_quote`; wcześniej wywołanie było odrzucane z `bad_value`. Limity się nie zmieniły. Brak `dogCount` lub `confirmedByUser` jest teraz odrzucany jako `required`, a nie `bad_value`. `tools/list` pozostaje bez zmian.

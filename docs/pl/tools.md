@@ -42,6 +42,8 @@ To narzędzie przyjmuje pusty obiekt.
 | `lengthDiscounts` | array of objects | Progi zniżki za dłuższy pobyt, puste, gdy zniżka nie obowiązuje. Nie dotyczy VIP ani dni sezonu i nigdy nie łączy się z kodem rabatowym. |
 | `season` | object | Sezon trwa od fromMonthDay do toMonthDay włącznie, przez przełom roku. |
 | `heatSurchargeCzkPerDogPerDay` | number | |
+| `intactMaleSurchargeCzkPerDogPerDay` | number | Dopłata za niewykastrowanego samca za dzień pobytu w CZK; nigdy nie dotyczy suki. VIP ma ją w cenie, a opieka dzienna jej nie nalicza. 0 oznacza brak takiej dopłaty. |
+| `puppySurchargeCzkPerDogPerDay` | number | Dopłata za szczenię do 12 miesięcy za dzień pobytu w CZK, oprócz dopłaty za wielkość, nigdy razem z dopłatą za niewykastrowanego samca. VIP ma ją w cenie, a opieka dzienna jej nie nalicza. 0 oznacza brak takiej dopłaty. |
 | `padCzk` | number | Cena jednej podkładki dla suki w cieczce, w CZK. |
 | `padsPerDayMin` | number | Najmniejsza liczba podkładek, jakiej suka w cieczce potrzebuje dziennie. |
 | `padsPerDayMax` | number | Największa liczba podkładek, jakiej suka w cieczce potrzebuje dziennie. |
@@ -206,7 +208,7 @@ Adnotacje to `readOnlyHint: true`, `destructiveHint: false` i `openWorldHint: fa
 | `depositCzk` | number or null | Najniższa orientacyjna zaliczka w CZK dla tego pokoju, gdyby zapytanie zostało dzisiaj wysłane i potwierdzone. Należy użyć zwróconej kwoty i deposit.rule. Null, gdy zaliczka nie jest wymagana. |
 | `depositCzkMax` | number or null | Najwyższa orientacyjna zaliczka w CZK dla tego pokoju, gdyby zapytanie zostało dzisiaj wysłane i potwierdzone. Należy użyć zwróconej kwoty. Nie należy obliczać jej z czkMax. Dopłaty za niekastrowanego samca i za szczenię nie są w niej uwzględnione i podnoszą rzeczywistą zaliczkę. Null, gdy zaliczka nie jest wymagana. |
 | `czk` | number | Najniższa orientacyjna cena całego pobytu w CZK. Brak odpowiedzi o wielkości lub cieczce liczy się jako najtańsza. Cena to zakres od czk do czkMax; ostateczną cenę potwierdza hotel. |
-| `czkMax` | number | Najwyższa orientacyjna cena całego pobytu w CZK. Brak odpowiedzi o wielkości lub cieczce liczy się jako najdroższa. Równa czk, gdy range ma wartość false. |
+| `czkMax` | number | Najwyższa orientacyjna cena całego pobytu w CZK. Brak odpowiedzi o wielkości lub cieczce liczy się jako najdroższa. Może też obejmować dopłatę za niekastrowanego samca lub za szczenię, o które to pytanie nie pyta, więc może być wyższa niż czk, nawet gdy missing jest puste. Równa czk, gdy range ma wartość false. |
 | `range` | boolean | Czy maksimum przekracza cenę minimalną. |
 | `days` | number | Liczba naliczonych dni. |
 | `unitCzk` | number | Cena bazowa w CZK za dzień: za naliczony pokój przy pobycie (pokój może obejmować więcej niż jednego psa), za psa przy opiece dziennej i zero za bezpłatne spotkanie. |
@@ -264,7 +266,7 @@ Adnotacje to `readOnlyHint: true`, `destructiveHint: false` i `openWorldHint: fa
 
 Należy użyć tego narzędzia, jeśli osoba chce sama wysłać zapytanie albo nie zgodziła się wyraźnie na udostępnienie danych kontaktowych. Należy zadawać jedno pytanie naraz i podawać dostępne opcje. Należy pomijać to, co już zostało odpowiedziane. O godziny, dodatkowe pobyty i kod promocyjny należy pytać tylko wtedy, gdy osoba o to poprosi.
 
-Link zawiera w swoim adresie URL podane dane psów i kod promocyjny. Należy zachować go w poufności. Osoba może dodać kolejne daty, informację o kastracji i datę zakończenia cieczki bezpośrednio w formularzu. Te pola są poza schematem wejściowym narzędzia. Formularz sprawdza dostępność przy otwarciu. Hotel sprawdza promocję przy wysłaniu zapytania.
+Link zawiera w swoim adresie URL podane dane psów i kod promocyjny. Należy zachować go w poufności. Osoba może dodać kolejne daty i datę zakończenia cieczki bezpośrednio w formularzu. Te pola są poza schematem wejściowym narzędzia. Formularz sprawdza dostępność przy otwarciu. Hotel sprawdza promocję przy wysłaniu zapytania.
 
 ### Parametry
 
@@ -289,6 +291,7 @@ Link zawiera w swoim adresie URL podane dane psów i kod promocyjny. Należy zac
 | `breed` | string | Tak | Do 80 znaków | Rasa psa podana przez osobę. |
 | `size` | string | Nie | `small`, `medium`, `large`, `giant` | Wielkość według wagi, nie rasy: small: do 10 kg włącznie; medium: powyżej 10 kg i do 20 kg włącznie; large: powyżej 20 kg i do 30 kg włącznie; giant: powyżej 30 kg. Wymagana przy pobycie z 1 do 2 psów, chyba że rasa określa wielkość; mieszaniec ani rasa, której wzorzec obejmuje granicę wielkości, tego nie robi, więc w razie wątpliwości należy zapytać o wagę i podać wielkość. Wielkość poniżej wzorca rasy liczy się jako brakująca. Niewymagana przy opiece dziennej ani przy spotkaniu. |
 | `sex` | string | Nie | `male`, `female` | Płeć psa. Przy wycenie pies płci męskiej jest traktowany tak, jakby odpowiedź heat miała wartość male. |
+| `neutered` | string | Nie | `no`, `yes` | Czy ten pies (samiec) jest wykastrowany? Odczytywane tylko przy płci male; formularz pyta o to tylko przy pobycie. Niewykastrowany samiec może kosztować więcej za dzień pobytu, dlatego należy zapytać osobę i nigdy nie zgadywać. |
 | `heat` | string | Nie | `now`, `soon`, `no`, `male`, `unknown` | Cieczka suki: now oznacza cieczkę teraz, soon oznacza możliwą cieczkę w czasie pobytu, no oznacza brak cieczki, male oznacza psa płci męskiej, unknown oznacza, że osoba nie wie. |
 | `bite` | string | Nie | `no`, `yes` | Czy pies kiedykolwiek był agresywny wobec innych psów? Wymagane przy pobycie i przy opiece dziennej z 1 do 2 psów; opcjonalne przy spotkaniu. Przy 1 do 2 psów yes oznacza pobyt tylko w VIP. Powyżej 2 psów ta odpowiedź jest ignorowana; szczegóły należy omówić z hotelem telefonicznie. |
 | `biteDog` | string | Nie | `no`, `yes` | Czy pies kiedykolwiek ugryzł psa innej osoby? Pytanie zadawane tylko wtedy, gdy bite ma wartość yes; wtedy wymagane przy pobycie i przy opiece dziennej z 1 do 2 psów. |
@@ -301,7 +304,7 @@ Link zawiera w swoim adresie URL podane dane psów i kod promocyjny. Należy zac
 | `inquiry` | string | Link do formularza hotelu z przyjętymi danymi pobytu. Nic nie zostało wysłane. |
 | `omitted` | array of strings | Ścieżki podanych pól, których link do formularza nie mógł przenieść. Należy je sprawdzić w formularzu. |
 
-Na przykład link nie ma parametru language. Jeśli zostanie podany `language`, pojawi się w `omitted`. Ścieżki psów używają indeksów od zera, na przykład `dogs[0].biteDog`.
+Link otwiera formularz w języku podanym w `language`, a bez niego po czesku. Ścieżki psów używają indeksów od zera, na przykład `dogs[0].biteDog`.
 
 ## `send_inquiry`
 
@@ -342,6 +345,7 @@ Adnotacje to `readOnlyHint: false`, `destructiveHint: true` i `openWorldHint: fa
 | `breed` | string | Tak | Do 80 znaków | Rasa psa podana przez osobę. |
 | `size` | string | Nie | `small`, `medium`, `large`, `giant` | Wielkość według wagi, nie rasy: small: do 10 kg włącznie; medium: powyżej 10 kg i do 20 kg włącznie; large: powyżej 20 kg i do 30 kg włącznie; giant: powyżej 30 kg. Wymagana przy pobycie z 1 do 2 psów, chyba że rasa określa wielkość; mieszaniec ani rasa, której wzorzec obejmuje granicę wielkości, tego nie robi, więc w razie wątpliwości należy zapytać o wagę i podać wielkość. Wielkość poniżej wzorca rasy liczy się jako brakująca. Niewymagana przy opiece dziennej ani przy spotkaniu. |
 | `sex` | string | Nie | `male`, `female` | Płeć psa. Przy wycenie pies płci męskiej jest traktowany tak, jakby odpowiedź heat miała wartość male. |
+| `neutered` | string | Nie | `no`, `yes` | Czy ten pies (samiec) jest wykastrowany? Odczytywane tylko przy płci male; formularz pyta o to tylko przy pobycie. Niewykastrowany samiec może kosztować więcej za dzień pobytu, dlatego należy zapytać osobę i nigdy nie zgadywać. |
 | `heat` | string | Nie | `now`, `soon`, `no`, `male`, `unknown` | Cieczka suki: now oznacza cieczkę teraz, soon oznacza możliwą cieczkę w czasie pobytu, no oznacza brak cieczki, male oznacza psa płci męskiej, unknown oznacza, że osoba nie wie. |
 | `bite` | string | Nie | `no`, `yes` | Czy pies kiedykolwiek był agresywny wobec innych psów? Wymagane przy pobycie i przy opiece dziennej z 1 do 2 psów; opcjonalne przy spotkaniu. Przy 1 do 2 psów yes oznacza pobyt tylko w VIP. Powyżej 2 psów ta odpowiedź jest ignorowana; szczegóły należy omówić z hotelem telefonicznie. |
 | `biteDog` | string | Nie | `no`, `yes` | Czy pies kiedykolwiek ugryzł psa innej osoby? Pytanie zadawane tylko wtedy, gdy bite ma wartość yes; wtedy wymagane przy pobycie i przy opiece dziennej z 1 do 2 psów. |

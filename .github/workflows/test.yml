@@ -29,6 +29,8 @@ jobs:
         run: python3 .github/scripts/test_wiki_generator.py
       - name: Generate the Wiki for validation
         run: python3 .github/scripts/wiki_generator.py "$RUNNER_TEMP/mcp-wiki"
+      - name: Test when a CodeRabbit review is asked for
+        run: python3 .github/scripts/test_coderabbit_review.py
       - name: Test release checks with offline registry fixtures
         run: python3 .github/scripts/test_release_notes.py
       - name: Test live changelog integration
@@ -54,4 +56,8 @@ jobs:
       - run: npm ci --ignore-scripts
         working-directory: example-server
       - run: npm test
+        working-directory: example-server
+      # The release makes this file only once its tag stands; here it is seen earlier that it can be made.
+      - name: List the packages (SBOM)
+        run: npm sbom --package-lock-only --sbom-format cyclonedx > "$RUNNER_TEMP/sbom.cdx.json"
         working-directory: example-server
