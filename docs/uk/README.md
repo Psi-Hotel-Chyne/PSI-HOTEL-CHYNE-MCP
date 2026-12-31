@@ -12,6 +12,7 @@
 [![CodeRabbit pull request reviews](https://img.shields.io/coderabbit/prs/github/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/pulls)
 
 [![MCP Observatory: known vulnerabilities](https://mcpobservatory.com/servers/github:Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/badge/vulns-square.svg)](https://mcpobservatory.com/servers/github:Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/security)
+[![Security checks: packages, secrets, workflows](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/actions/workflows/security.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/badge)](https://scorecard.dev/viewer/?uri=github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP)
 [![Toolpulse seal](https://toolpulse.avanciq.com/seal/cz-psihotelchyne-dog-hotel-7b9efa.svg)](https://toolpulse.avanciq.com/s/cz-psihotelchyne-dog-hotel-7b9efa/)
 [![MCP Registry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0.1%2Fservers%2Fcz.psihotelchyne%252Fdog-hotel%2Fversions%2Flatest&query=%24.server.version&label=MCP+Registry&color=2ea44f&prefix=v)](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest)
