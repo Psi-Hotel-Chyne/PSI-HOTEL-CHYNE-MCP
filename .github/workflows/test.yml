@@ -57,3 +57,7 @@ jobs:
         working-directory: example-server
       - run: npm test
         working-directory: example-server
+      # The release makes this file only once its tag stands; here it is seen earlier that it can be made.
+      - name: List the packages (SBOM)
+        run: npm sbom --package-lock-only --sbom-format cyclonedx > "$RUNNER_TEMP/sbom.cdx.json"
+        working-directory: example-server
