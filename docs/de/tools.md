@@ -208,7 +208,7 @@ Die Annotationen sind `readOnlyHint: true`, `destructiveHint: false` und `openWo
 | `depositCzk` | number or null | Niedrigste Richtanzahlung in CZK für dieses Zimmer, wenn die Anfrage heute gesendet und bestätigt wird. Verwenden Sie den zurückgegebenen Betrag und deposit.rule. Null, wenn keine Anzahlung verlangt wird. |
 | `depositCzkMax` | number or null | Höchste Richtanzahlung in CZK für dieses Zimmer, wenn die Anfrage heute gesendet und bestätigt wird. Verwenden Sie den zurückgegebenen Betrag. Berechnen Sie sie nicht aus czkMax. Zuschläge für einen unkastrierten Rüden und für einen Welpen sind darin nicht enthalten und erhöhen die tatsächliche Anzahlung. Null, wenn keine Anzahlung verlangt wird. |
 | `czk` | number | Niedrigster Richtpreis des gesamten Aufenthalts in CZK. Eine unbeantwortete Größen- oder Läufigkeitsantwort zählt als die günstigste Variante. Der Preis ist eine Spanne von czk bis czkMax; das Hotel bestätigt den endgültigen Preis. |
-| `czkMax` | number | Höchster Richtpreis des gesamten Aufenthalts in CZK. Eine unbeantwortete Größen- oder Läufigkeitsantwort zählt als die teuerste Variante. Gleich czk, wenn range false ist. |
+| `czkMax` | number | Höchster Richtpreis des gesamten Aufenthalts in CZK. Eine unbeantwortete Größen- oder Läufigkeitsantwort zählt als die teuerste Variante. Er kann auch einen Zuschlag für einen unkastrierten Rüden oder einen Welpen enthalten, nach dem diese Frage nicht fragt, und daher höher als czk sein, auch wenn missing leer ist. Gleich czk, wenn range false ist. |
 | `range` | boolean | Ob der Höchstpreis den Mindestpreis übersteigt. |
 | `days` | number | Anzahl der berechneten Tage. |
 | `unitCzk` | number | Grundpreis in CZK pro Tag: pro berechnetem Zimmer bei einem Aufenthalt (ein Zimmer kann mehr als einen Hund abdecken), pro Hund bei der Tagesbetreuung und null bei einem kostenlosen Meeting. |
@@ -304,7 +304,7 @@ Der Link enthält die angegebenen Hundedetails und den Aktionscode in seiner URL
 | `inquiry` | string | Link zum Hotelformular mit den übernommenen Aufenthaltsdetails. Es wurde nichts gesendet. |
 | `omitted` | array of strings | Pfade der angegebenen Felder, die der Formularlink nicht übernehmen konnte. Prüfen Sie diese im Formular. |
 
-Beispielsweise hat der Link keinen language-Parameter. Wenn Sie `language` angeben, erscheint es in `omitted`. Hundepfade verwenden nullbasierte Indizes, etwa `dogs[0].biteDog`.
+Der Link öffnet das Formular in der mit `language` angegebenen Sprache, sonst auf Tschechisch. Hundepfade verwenden nullbasierte Indizes, etwa `dogs[0].biteDog`.
 
 ## `send_inquiry`
 

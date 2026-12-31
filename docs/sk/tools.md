@@ -208,7 +208,7 @@ Anotácie sú `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: f
 | `depositCzk` | number or null | Najnižšia orientačná záloha v CZK pre túto izbu, ak sa dopyt dnes odošle aj potvrdí. Použite vrátenú sumu a deposit.rule. Null, keď sa žiadna záloha nežiada. |
 | `depositCzkMax` | number or null | Najvyššia orientačná záloha v CZK pre túto izbu, ak sa dopyt dnes odošle aj potvrdí. Použite vrátenú sumu. Nevypočítavajte ju z czkMax. Príplatky za nekastrovaného psa a za šteňa v nej nie sú započítané a skutočnú zálohu zvyšujú. Null, keď sa žiadna záloha nežiada. |
 | `czk` | number | Najnižšia orientačná cena celého pobytu v CZK. Nezodpovedaná veľkosť alebo odpoveď o háraní sa počíta ako najlacnejšia. Cena je rozsah od czk po czkMax; konečnú cenu potvrdzuje hotel. |
-| `czkMax` | number | Najvyššia orientačná cena celého pobytu v CZK. Nezodpovedaná veľkosť alebo odpoveď o háraní sa počíta ako najdrahšia. Rovná sa czk, keď je range false. |
+| `czkMax` | number | Najvyššia orientačná cena celého pobytu v CZK. Nezodpovedaná veľkosť alebo odpoveď o háraní sa počíta ako najdrahšia. Môže obsahovať aj príplatok za nekastrovaného psa alebo za šteňa, na ktoré sa táto otázka nepýta, takže môže byť vyššia než czk, aj keď je missing prázdne. Rovná sa czk, keď je range false. |
 | `range` | boolean | Či maximum prevyšuje minimálnu cenu. |
 | `days` | number | Počet účtovaných dní. |
 | `unitCzk` | number | Základná cena v CZK za deň: za účtovanú izbu pri pobyte (izba môže pokryť viac ako jedného psa), za psa pri dennej starostlivosti a nula pri bezplatnom stretnutí. |
@@ -304,7 +304,7 @@ Odkaz obsahuje v svojej URL dodané údaje o psovi a propagačný kód. Uchovajt
 | `inquiry` | string | Odkaz na formulár hotela s prijatými údajmi o pobyte. Nič nebolo odoslané. |
 | `omitted` | array of strings | Cesty dodaných polí, ktoré odkaz na formulár nemohol preniesť. Skontrolujte ich vo formulári. |
 
-Napríklad odkaz nemá parameter jazyka. Ak dodáte `language`, objaví sa v `omitted`. Cesty psov používajú indexy od nuly, napríklad `dogs[0].biteDog`.
+Odkaz otvorí formulár v jazyku zadanom v `language`, inak v češtine. Cesty psov používajú indexy od nuly, napríklad `dogs[0].biteDog`.
 
 ## `send_inquiry`
 

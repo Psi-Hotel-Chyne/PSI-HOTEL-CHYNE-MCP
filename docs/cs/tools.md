@@ -208,7 +208,7 @@ Anotace jsou `readOnlyHint: true`, `destructiveHint: false` a `openWorldHint: fa
 | `depositCzk` | number or null | Nejnižší orientační záloha v CZK za tento pokoj, pokud se poptávka dnes odešle i potvrdí. Použijte vrácenou částku a deposit.rule. Null, pokud se záloha nepožaduje. |
 | `depositCzkMax` | number or null | Nejvyšší orientační záloha v CZK za tento pokoj, pokud se poptávka dnes odešle i potvrdí. Použijte vrácenou částku. Nepočítejte ji z czkMax. Příplatky za nekastrovaného psa a za štěně v ní nejsou započteny a skutečnou zálohu zvyšují. Null, pokud se záloha nepožaduje. |
 | `czk` | number | Nejnižší orientační cena celého pobytu v CZK. Nezodpovězená velikost nebo odpověď ohledně hárání se započítává jako nejlevnější varianta. Cena je rozpětí od czk do czkMax; konečnou cenu potvrdí hotel. |
-| `czkMax` | number | Nejvyšší orientační cena celého pobytu v CZK. Nezodpovězená velikost nebo odpověď ohledně hárání se započítává jako nejdražší varianta. Rovná se czk, když je range false. |
+| `czkMax` | number | Nejvyšší orientační cena celého pobytu v CZK. Nezodpovězená velikost nebo odpověď ohledně hárání se započítává jako nejdražší varianta. Může obsahovat i příplatek za nekastrovaného psa nebo za štěně, na které se tento dotaz neptá, takže může být vyšší než czk, i když je missing prázdné. Rovná se czk, když je range false. |
 | `range` | boolean | Zda maximální cena převyšuje minimální cenu. |
 | `days` | number | Počet účtovaných dnů. |
 | `unitCzk` | number | Základní cena v CZK za den: za účtovaný pokoj u pobytu (pokoj může zahrnovat více než jednoho psa), za psa u denního hlídání a nula u bezplatné schůzky. |
@@ -304,7 +304,7 @@ Odkaz obsahuje poskytnuté údaje o psech a promo kód přímo v URL adrese. Uch
 | `inquiry` | string | Odkaz na hotelový formulář s přijatými údaji o pobytu. Nic nebylo odesláno. |
 | `omitted` | array of strings | Cesty poskytnutých polí, které odkaz na formulář nemohl přenést. Zkontrolujte je přímo ve formuláři. |
 
-Odkaz například neobsahuje parametr jazyka. Pokud zadáte `language`, objeví se v poli `omitted`. Cesty u psů používají indexování od nuly, například `dogs[0].biteDog`.
+Odkaz otevře formulář v jazyce zadaném v `language`, jinak v češtině. Cesty u psů používají indexování od nuly, například `dogs[0].biteDog`.
 
 ## `send_inquiry`
 

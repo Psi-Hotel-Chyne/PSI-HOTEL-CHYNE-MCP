@@ -8,6 +8,10 @@
 
 Starting with 2.13.2, GitHub releases, documentation and the example server use the version published in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Earlier releases used independent numbering. See the [live server changelog](server-changelog.md) for changes to the hosted tools.
 
+## 2.47.0 (2026-12-31)
+
+- The reference of tools describes the language of the form link and what `czkMax` can include. The example server behaves the same.
+
 ## 2.45.7 (2026-12-31)
 
 - The example server uses version 1.32.3 of the MCP SDK and behaves the same.

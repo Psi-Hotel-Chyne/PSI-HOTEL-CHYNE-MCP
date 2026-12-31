@@ -208,7 +208,7 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | `depositCzk` | number or null | Lowest indicative deposit in CZK for this room if the inquiry is sent and confirmed today. Use the returned amount and deposit.rule. Null when no deposit is requested. |
 | `depositCzkMax` | number or null | Highest indicative deposit in CZK for this room if the inquiry is sent and confirmed today. Use the returned amount. Do not calculate it from czkMax. Surcharges for an intact male or a puppy are not counted in it and raise the real deposit. Null when no deposit is requested. |
 | `czk` | number | Lowest indicative price of the whole stay in CZK. An unanswered size or heat answer counts as the cheapest one. The price is a range from czk to czkMax; the hotel confirms the final price. |
-| `czkMax` | number | Highest indicative price of the whole stay in CZK. An unanswered size or heat answer counts as the most expensive one. Equal to czk when range is false. |
+| `czkMax` | number | Highest indicative price of the whole stay in CZK. An unanswered size or heat answer counts as the most expensive one. It can also include a surcharge for an intact male or a puppy, which this question does not ask about, so it can exceed czk even when missing is empty. Equal to czk when range is false. |
 | `range` | boolean | Whether the maximum exceeds the minimum price. |
 | `days` | number | Number of charged days. |
 | `unitCzk` | number | Base price in CZK per day: per charged room for a stay (a room can cover more than one dog), per dog for daycare, and zero for a free meeting. |
@@ -304,7 +304,7 @@ The link contains the supplied dog details and promo code in its URL. Keep it pr
 | `inquiry` | string | Link to the hotel form with the accepted stay details. Nothing has been sent. |
 | `omitted` | array of strings | Paths of supplied fields the form link could not carry. Check these in the form. |
 
-For example, the link has no language parameter. If you supply `language`, it appears in `omitted`. Dog paths use zero-based indices, such as `dogs[0].biteDog`.
+The link opens the form in the `language` you supply, otherwise in Czech. Dog paths use zero-based indices, such as `dogs[0].biteDog`.
 
 ## `send_inquiry`
 

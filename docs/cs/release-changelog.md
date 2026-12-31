@@ -8,6 +8,10 @@
 
 Od verze 2.13.2 používají vydání na GitHubu, dokumentace i ukázkový server verzi publikovanou v registru [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Starší vydání používala samostatné číslování. Změny hostovaných nástrojů najdete v [přehledu změn živého serveru](server-changelog.md).
 
+## 2.47.0 (2026-12-31)
+
+- Popis nástrojů vysvětluje jazyk odkazu na formulář a co může obsahovat `czkMax`. Ukázkový server se chová stejně.
+
 ## 2.45.7 (2026-12-31)
 
 - Ukázkový server používá verzi 1.32.3 knihovny MCP SDK a chová se stejně.

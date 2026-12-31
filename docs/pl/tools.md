@@ -208,7 +208,7 @@ Adnotacje to `readOnlyHint: true`, `destructiveHint: false` i `openWorldHint: fa
 | `depositCzk` | number or null | Najniższa orientacyjna zaliczka w CZK dla tego pokoju, gdyby zapytanie zostało dzisiaj wysłane i potwierdzone. Należy użyć zwróconej kwoty i deposit.rule. Null, gdy zaliczka nie jest wymagana. |
 | `depositCzkMax` | number or null | Najwyższa orientacyjna zaliczka w CZK dla tego pokoju, gdyby zapytanie zostało dzisiaj wysłane i potwierdzone. Należy użyć zwróconej kwoty. Nie należy obliczać jej z czkMax. Dopłaty za niekastrowanego samca i za szczenię nie są w niej uwzględnione i podnoszą rzeczywistą zaliczkę. Null, gdy zaliczka nie jest wymagana. |
 | `czk` | number | Najniższa orientacyjna cena całego pobytu w CZK. Brak odpowiedzi o wielkości lub cieczce liczy się jako najtańsza. Cena to zakres od czk do czkMax; ostateczną cenę potwierdza hotel. |
-| `czkMax` | number | Najwyższa orientacyjna cena całego pobytu w CZK. Brak odpowiedzi o wielkości lub cieczce liczy się jako najdroższa. Równa czk, gdy range ma wartość false. |
+| `czkMax` | number | Najwyższa orientacyjna cena całego pobytu w CZK. Brak odpowiedzi o wielkości lub cieczce liczy się jako najdroższa. Może też obejmować dopłatę za niekastrowanego samca lub za szczenię, o które to pytanie nie pyta, więc może być wyższa niż czk, nawet gdy missing jest puste. Równa czk, gdy range ma wartość false. |
 | `range` | boolean | Czy maksimum przekracza cenę minimalną. |
 | `days` | number | Liczba naliczonych dni. |
 | `unitCzk` | number | Cena bazowa w CZK za dzień: za naliczony pokój przy pobycie (pokój może obejmować więcej niż jednego psa), za psa przy opiece dziennej i zero za bezpłatne spotkanie. |
@@ -304,7 +304,7 @@ Link zawiera w swoim adresie URL podane dane psów i kod promocyjny. Należy zac
 | `inquiry` | string | Link do formularza hotelu z przyjętymi danymi pobytu. Nic nie zostało wysłane. |
 | `omitted` | array of strings | Ścieżki podanych pól, których link do formularza nie mógł przenieść. Należy je sprawdzić w formularzu. |
 
-Na przykład link nie ma parametru language. Jeśli zostanie podany `language`, pojawi się w `omitted`. Ścieżki psów używają indeksów od zera, na przykład `dogs[0].biteDog`.
+Link otwiera formularz w języku podanym w `language`, a bez niego po czesku. Ścieżki psów używają indeksów od zera, na przykład `dogs[0].biteDog`.
 
 ## `send_inquiry`
 

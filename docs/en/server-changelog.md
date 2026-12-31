@@ -10,6 +10,12 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.47.0 (2026-12-31)
+
+- `prepare_inquiry_form` now links to the form in the `language` you supply. Until now the link always opened the Czech form and `language` was listed in `omitted`.
+- `get_price_quote` for a meeting without a dog (`dogs` 0) now answers with a price of 0 CZK instead of an empty `quotes`.
+- The description of `czkMax` says that the upper price can include a surcharge for an intact male or a puppy. This is the only change in `tools/list`.
+
 ## 2.45.7 (2026-12-31)
 
 - `tools/list` gives whole numbers a `minimum` and a `maximum` and writes repeated parts of an answer in full instead of `$ref`. The same questions are accepted and the answers stay the same.

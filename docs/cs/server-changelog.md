@@ -10,6 +10,12 @@ Změny živého MCP serveru hotelu na adrese `https://psihotelchyne.cz/mcp`, kte
 
 Živý server sdílí číslo verze s webem hotelu, takže čísla, která zde chybí, jsou vydání bez výraznější změny MCP serveru. Běžící verze je uvedena v poli `serverInfo.version` odpovědi na `initialize`. Ceny a dostupnost se mění bez vydání nové verze. Data jsou uvedena v českém čase.
 
+## 2.47.0 (2026-12-31)
+
+- `prepare_inquiry_form` nyní odkazuje na formulář v jazyce zadaném v `language`. Dosud odkaz vždy otevřel český formulář a `language` bylo uvedeno v poli `omitted`.
+- `get_price_quote` u schůzky bez psa (`dogs` 0) nyní vrací cenu 0 Kč místo prázdného pole `quotes`.
+- Popis pole `czkMax` uvádí, že horní cena může obsahovat příplatek za nekastrovaného psa nebo za štěně. Je to jediná změna v `tools/list`.
+
 ## 2.45.7 (2026-12-31)
 
 - `tools/list` uvádí u celých čísel `minimum` a `maximum` a opakované části odpovědi vypisuje celé místo `$ref`. Přijímají se stejné dotazy a odpovědi se nemění.

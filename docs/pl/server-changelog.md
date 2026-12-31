@@ -10,6 +10,12 @@ Zmiany w działającym serwerze MCP hotelu pod adresem `https://psihotelchyne.cz
 
 Działający serwer dzieli numer wersji ze stroną internetową hotelu, więc numery pominięte tutaj to wydania bez istotnej zmiany serwera MCP. Działająca wersja znajduje się w `serverInfo.version` odpowiedzi `initialize`. Ceny i dostępność zmieniają się bez nowej wersji. Daty podano w czasie czeskim.
 
+## 2.47.0 (2026-12-31)
+
+- `prepare_inquiry_form` prowadzi teraz do formularza w języku podanym w `language`. Dotąd link zawsze otwierał czeski formularz, a `language` pojawiało się w `omitted`.
+- `get_price_quote` dla spotkania bez psa (`dogs` 0) zwraca teraz cenę 0 CZK zamiast pustego `quotes`.
+- Opis pola `czkMax` podaje, że górna cena może obejmować dopłatę za niekastrowanego samca lub za szczenię. To jedyna zmiana w `tools/list`.
+
 ## 2.45.7 (2026-12-31)
 
 - `tools/list` podaje dla liczb całkowitych `minimum` i `maximum`, a powtarzające się części odpowiedzi wypisuje w całości zamiast `$ref`. Przyjmowane są te same pytania, a odpowiedzi się nie zmieniają.

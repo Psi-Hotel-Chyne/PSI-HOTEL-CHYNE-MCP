@@ -8,6 +8,10 @@
 
 Od wersji 2.13.2 wydania na GitHubie, dokumentacja i serwer przykładowy używają wersji opublikowanej w [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest). Wcześniejsze wydania miały niezależną numerację. Zmiany w hostowanych narzędziach opisuje [dziennik zmian działającego serwera](server-changelog.md).
 
+## 2.47.0 (2026-12-31)
+
+- Opis narzędzi wyjaśnia język linku do formularza i to, co może obejmować `czkMax`. Serwer przykładowy działa tak samo.
+
 ## 2.45.7 (2026-12-31)
 
 - Serwer przykładowy używa wersji 1.32.3 biblioteki MCP SDK i działa tak samo.

@@ -10,6 +10,12 @@
 
 Der Live-Server teilt seine Versionsnummer mit der Website des Hotels; hier fehlende Nummern sind daher Releases ohne bemerkenswerte Änderung des MCP-Servers. Die laufende Version steht in `serverInfo.version` der `initialize`-Antwort. Preise und Verfügbarkeit ändern sich ohne neue Version. Datumsangaben beziehen sich auf tschechische Zeit.
 
+## 2.47.0 (2026-12-31)
+
+- `prepare_inquiry_form` verlinkt jetzt auf das Formular in der mit `language` angegebenen Sprache. Bisher öffnete der Link immer das tschechische Formular, und `language` stand in `omitted`.
+- `get_price_quote` antwortet für ein Kennenlerntreffen ohne Hund (`dogs` 0) jetzt mit einem Preis von 0 CZK statt mit leerem `quotes`.
+- Die Beschreibung von `czkMax` sagt, dass der obere Preis einen Zuschlag für einen unkastrierten Rüden oder einen Welpen enthalten kann. Das ist die einzige Änderung in `tools/list`.
+
 ## 2.45.7 (2026-12-31)
 
 - `tools/list` gibt bei ganzen Zahlen `minimum` und `maximum` an und schreibt wiederholte Teile einer Antwort aus, statt `$ref` zu verwenden. Es werden dieselben Fragen angenommen, die Antworten bleiben gleich.
